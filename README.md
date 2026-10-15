@@ -21,11 +21,53 @@ O pipeline vai da engenharia de dados em PySpark até a estimação e comparaç�
 Os nomes em `MAIÚSCULAS` são constantes de [`src/tgb/config.py`](src/tgb/config.py). Nenhum script
 usa caminho absoluto.
 
+## Mapa do projeto e diagnóstico
+
+Três documentos na raiz descrevem, passo a passo, tudo o que o pipeline faz hoje. Eles foram
+montados a partir da leitura do código, das saídas salvas nos notebooks e de `reports/`, sem
+reexecutar o pipeline:
+
+| Arquivo | Conteúdo | Como abrir |
+|---|---|---|
+| [`TCC_Pipeline_Mapa.excalidraw`](TCC_Pipeline_Mapa.excalidraw) | Diagrama completo da linhagem (fontes → etapas 01–09 → resultados), com scripts finais × exploratórios, artefatos de dados e os principais problemas sinalizados | <https://excalidraw.com> → *Open* |
+| [`TCC_Pipeline_Passo_a_Passo.html`](TCC_Pipeline_Passo_a_Passo.html) | Explicação passo a passo de cada etapa: entradas, lógica, parâmetros, saídas e resultados, com alertas por severidade e glossário | Abrir no navegador |
+| [`TCC_Recomendacoes_Melhorias.md`](TCC_Recomendacoes_Melhorias.md) | Catálogo de 72 problemas (ENG-01…35 de engenharia, DS-01…37 de data science), com evidência `arquivo:linha`, correção proposta, arquitetura-alvo no Databricks e roteiro em fases | GitHub ou editor Markdown |
+
+### Situação atual (resumo)
+
+- **Resultado registrado:** regressão logística com AUC de treino 0,624 e KS de teste 0,1783
+  (execução anterior). A AUC de teste não foi registrada e o XGBoost não deixou resultados.
+- **Reprodutibilidade:** o pipeline não roda do zero. `BASE_TRATADA`, `BASE_MODELAGEM_TRATADA`,
+  `DADOS_COM_SCORE` e `applrev_numericas/categoricas` não têm produtor ativo no código e existem
+  apenas como checkpoints copiados; `BASE_CATEGORIZADA` é lida e sobrescrita pelo mesmo script
+  (ENG-01, ENG-02).
+- **Perda de dados na etapa 04:** o join 4 grava `base_join3` em `base_join_4`, e as features de
+  `person` nunca chegam à base; `bureau_a1` é processado, mas não entra no join (ENG-03).
+- **Metodologia:** a base de modelagem tem mais de uma linha por `case_id` e o split é por linha
+  (DS-01); as features são ancoradas no fim do mês e não na `date_decision` (DS-02); não há
+  validação fora do tempo (DS-04); binning e seleção de variáveis são feitos antes do split (DS-03);
+  a lista selecionada na etapa 07 não é aplicada na modelagem (DS-09).
+- **Performance:** releitura dos dados brutos para cada foto × janela, `toPandas`/`collect` em base
+  grande, loops pareados com dezenas de milhares de jobs Spark e 7 joins sequenciais sobre uma base
+  com mais de 3 mil colunas (ENG-15 a ENG-20).
+
+### Próximos passos
+
+O processamento será migrado para o **Databricks** (Delta Lake + Unity Catalog, Lakeflow Jobs e
+MLflow). O plano está na seção 6 de [`TCC_Recomendacoes_Melhorias.md`](TCC_Recomendacoes_Melhorias.md):
+
+0. Governança e diagnóstico dos checkpoints legados (grão, vazamento temporal, baseline).
+1. Fundação no Databricks: ingestão bronze, configuração por catálogo/schema, testes de qualidade.
+2. Refatoração das features: uma agregação por fonte, ancorada na `date_decision`, uma linha por `case_id`.
+3. Remodelagem: split por safra (treino/teste/OOT) antes de binning e seleção, estabilidade
+   (PSI e Gini por semana), calibração e registro do modelo no MLflow.
+
 Outras pastas:
 - `pipeline/_arquivo/`: versões anteriores mantidas por histórico.
 - `pipeline/_referencias/scripts_renato/`: scripts de referência de **Renato Fileto**, usados como
   base para a engenharia com Spark (créditos ao autor).
 - `reports/`: saídas versionadas (perfis `.xlsx`, análises `.txt`, coeficientes, gráficos ROC/KS).
+- `TCC_*` (raiz): mapa do pipeline, passo a passo e recomendações (ver seção acima).
 - `docs/`: documentos do projeto, dicionário de variáveis (`feature_definitions.csv`) e [referências](docs/referencias.md).
 
 ## Dados
