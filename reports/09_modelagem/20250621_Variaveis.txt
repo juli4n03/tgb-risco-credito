@@ -1,0 +1,272 @@
+\begin{itemize}
+    \item \texttt{0\_Contagem\_actualdpd\_943P\_3\_0M\_binned}: Contagem de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Contagem\_actualdpd\_943P\_6\_0M\_binned}: Contagem de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Contagem\_annuity\_853A\_3\_0M\_binned}: Contagem de "Anuidade mensal para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Contagem\_annuity\_853A\_6\_0M\_binned}: Contagem de "Anuidade mensal para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Contagem\_credacc\_credlmt\_575A\_3\_0M\_binned}: Contagem de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Contagem\_credacc\_credlmt\_575A\_6\_0M\_binned}: Contagem de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Contagem\_credamount\_590A\_3\_0M\_binned}: Contagem de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Contagem\_credamount\_590A\_6\_0M\_binned}: Contagem de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Contagem\_downpmt\_134A\_3\_0M\_binned}: Contagem de "Valor da entrada do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Contagem\_downpmt\_134A\_6\_0M\_binned}: Contagem de "Valor da entrada do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Contagem\_mainoccupationinc\_437A\_3\_0M\_binned}: Contagem de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Contagem\_mainoccupationinc\_437A\_6\_0M\_binned}: Contagem de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Maximo\_actualdpd\_943P\_3\_0M\_binned}: Valor máximo de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Maximo\_actualdpd\_943P\_6\_0M\_binned}: Valor máximo de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Maximo\_annuity\_853A\_3\_0M\_binned}: Valor máximo de "Anuidade mensal para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Maximo\_annuity\_853A\_6\_0M\_binned}: Valor máximo de "Anuidade mensal para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Maximo\_credacc\_credlmt\_575A\_3\_0M\_binned}: Valor máximo de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Maximo\_credacc\_credlmt\_575A\_6\_0M\_binned}: Valor máximo de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Maximo\_credamount\_590A\_3\_0M\_binned}: Valor máximo de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Maximo\_credamount\_590A\_6\_0M\_binned}: Valor máximo de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Maximo\_downpmt\_134A\_3\_0M\_binned}: Valor máximo de "Valor da entrada do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Maximo\_downpmt\_134A\_6\_0M\_binned}: Valor máximo de "Valor da entrada do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Maximo\_mainoccupationinc\_437A\_3\_0M\_binned}: Valor máximo de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Maximo\_mainoccupationinc\_437A\_6\_0M\_binned}: Valor máximo de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Media\_\_actualdpd\_943P\_3\_0M\_binned}: Média de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Media\_\_actualdpd\_943P\_6\_0M\_binned}: Média de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Media\_\_annuity\_853A\_3\_0M\_binned}: Média de "Anuidade mensal para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Media\_\_annuity\_853A\_6\_0M\_binned}: Média de "Anuidade mensal para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Media\_\_credacc\_credlmt\_575A\_3\_0M\_binned}: Média de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Media\_\_credacc\_credlmt\_575A\_6\_0M\_binned}: Média de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Media\_\_credamount\_590A\_3\_0M\_binned}: Média de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Media\_\_credamount\_590A\_6\_0M\_binned}: Média de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Media\_\_downpmt\_134A\_3\_0M\_binned}: Média de "Valor da entrada do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Media\_\_downpmt\_134A\_6\_0M\_binned}: Média de "Valor da entrada do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Media\_\_mainoccupationinc\_437A\_3\_0M\_binned}: Média de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Media\_\_mainoccupationinc\_437A\_6\_0M\_binned}: Média de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Minimo\_actualdpd\_943P\_3\_0M\_binned}: Valor mínimo de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Minimo\_actualdpd\_943P\_6\_0M\_binned}: Valor mínimo de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Minimo\_annuity\_853A\_3\_0M\_binned}: Valor mínimo de "Anuidade mensal para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Minimo\_annuity\_853A\_6\_0M\_binned}: Valor mínimo de "Anuidade mensal para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Minimo\_credacc\_credlmt\_575A\_3\_0M\_binned}: Valor mínimo de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Minimo\_credacc\_credlmt\_575A\_6\_0M\_binned}: Valor mínimo de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Minimo\_credamount\_590A\_3\_0M\_binned}: Valor mínimo de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Minimo\_credamount\_590A\_6\_0M\_binned}: Valor mínimo de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Minimo\_downpmt\_134A\_3\_0M\_binned}: Valor mínimo de "Valor da entrada do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Minimo\_downpmt\_134A\_6\_0M\_binned}: Valor mínimo de "Valor da entrada do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Minimo\_mainoccupationinc\_437A\_3\_0M\_binned}: Valor mínimo de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Minimo\_mainoccupationinc\_437A\_6\_0M\_binned}: Valor mínimo de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_actualdpd\_943P\_3\_0M\_binned}: Primeiro valor de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_actualdpd\_943P\_6\_0M\_binned}: Primeiro valor de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_annuity\_853A\_3\_0M\_binned}: Primeiro valor de "Anuidade mensal para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_annuity\_853A\_6\_0M\_binned}: Primeiro valor de "Anuidade mensal para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_credacc\_credlmt\_575A\_3\_0M\_binned}: Primeiro valor de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_credacc\_credlmt\_575A\_6\_0M\_binned}: Primeiro valor de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_credamount\_590A\_3\_0M\_binned}: Primeiro valor de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_credamount\_590A\_6\_0M\_binned}: Primeiro valor de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_downpmt\_134A\_3\_0M\_binned}: Primeiro valor de "Valor da entrada do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_downpmt\_134A\_6\_0M\_binned}: Primeiro valor de "Valor da entrada do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_mainoccupationinc\_437A\_3\_0M\_binned}: Primeiro valor de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Primeiro\_Valor\_mainoccupationinc\_437A\_6\_0M\_binned}: Primeiro valor de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Soma\_actualdpd\_943P\_3\_0M\_binned}: Soma de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Soma\_actualdpd\_943P\_6\_0M\_binned}: Soma de "Dias em atraso (DPD) do contrato anterior (real)" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Soma\_annuity\_853A\_3\_0M\_binned}: Soma de "Anuidade mensal para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Soma\_annuity\_853A\_6\_0M\_binned}: Soma de "Anuidade mensal para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Soma\_credacc\_credlmt\_575A\_3\_0M\_binned}: Soma de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Soma\_credacc\_credlmt\_575A\_6\_0M\_binned}: Soma de "Limite de crédito do cartão de crédito fornecido para aplicações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Soma\_credamount\_590A\_3\_0M\_binned}: Soma de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Soma\_credamount\_590A\_6\_0M\_binned}: Soma de "Valor do empréstimo ou limite do cartão de solicitações anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Soma\_downpmt\_134A\_3\_0M\_binned}: Soma de "Valor da entrada do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Soma\_downpmt\_134A\_6\_0M\_binned}: Soma de "Valor da entrada do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{0\_Soma\_mainoccupationinc\_437A\_3\_0M\_binned}: Soma de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{0\_Soma\_mainoccupationinc\_437A\_6\_0M\_binned}: Soma de "Valor da renda principal do cliente em seu pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{amount\_4527230A\_desvio\_padrao1M\_binned}: Desvio padrão de "Valor das deduções fiscais rastreado pelo registro do governo" no último mês (agrupada).
+    \item \texttt{amount\_4527230A\_desvio\_padrao3M\_binned}: Desvio padrão de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 3 meses (agrupada).
+    \item \texttt{amount\_4527230A\_desvio\_padrao6M\_binned}: Desvio padrão de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 6 meses (agrupada).
+    \item \texttt{amount\_4527230A\_maximo1M\_binned}: Valor máximo de "Valor das deduções fiscais rastreado pelo registro do governo" no último mês (agrupada).
+    \item \texttt{amount\_4527230A\_maximo3M\_binned}: Valor máximo de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 3 meses (agrupada).
+    \item \texttt{amount\_4527230A\_maximo6M\_binned}: Valor máximo de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 6 meses (agrupada).
+    \item \texttt{amount\_4527230A\_media1M\_binned}: Média de "Valor das deduções fiscais rastreado pelo registro do governo" no último mês (agrupada).
+    \item \texttt{amount\_4527230A\_media3M\_binned}: Média de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 3 meses (agrupada).
+    \item \texttt{amount\_4527230A\_media6M\_binned}: Média de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 6 meses (agrupada).
+    \item \texttt{amount\_4527230A\_minimo1M\_binned}: Valor mínimo de "Valor das deduções fiscais rastreado pelo registro do governo" no último mês (agrupada).
+    \item \texttt{amount\_4527230A\_minimo3M\_binned}: Valor mínimo de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 3 meses (agrupada).
+    \item \texttt{amount\_4527230A\_minimo6M\_binned}: Valor mínimo de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 6 meses (agrupada).
+    \item \texttt{amount\_4527230A\_range1M\_binned}: Amplitude (máx-mín) de "Valor das deduções fiscais rastreado pelo registro do governo" no último mês (agrupada).
+    \item \texttt{amount\_4527230A\_range3M\_binned}: Amplitude (máx-mín) de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 3 meses (agrupada).
+    \item \texttt{amount\_4527230A\_range6M\_binned}: Amplitude (máx-mín) de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 6 meses (agrupada).
+    \item \texttt{amount\_4527230A\_soma1M\_binned}: Soma de "Valor das deduções fiscais rastreado pelo registro do governo" no último mês (agrupada).
+    \item \texttt{amount\_4527230A\_soma3M\_binned}: Soma de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 3 meses (agrupada).
+    \item \texttt{amount\_4527230A\_soma6M\_binned}: Soma de "Valor das deduções fiscais rastreado pelo registro do governo" nos últimos 6 meses (agrupada).
+    \item \texttt{Categoria\_mais\_frequente\_cancelreason\_3545846M\_3\_0M}: Categoria mais frequente para "Motivo do cancelamento da solicitação" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_cancelreason\_3545846M\_6\_0M}: Categoria mais frequente para "Motivo do cancelamento da solicitação" nos últimos 6 meses.
+    \item \texttt{Categoria\_mais\_frequente\_credtype\_587L\_3\_0M}: Categoria mais frequente para "Tipo de crédito da solicitação anterior" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_credtype\_587L\_6\_0M}: Categoria mais frequente para "Tipo de crédito da solicitação anterior" nos últimos 6 meses.
+    \item \texttt{Categoria\_mais\_frequente\_district\_544M\_3\_0M}: Categoria mais frequente para "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_district\_544M\_6\_0M}: Categoria mais frequente para "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 6 meses.
+    \item \texttt{Categoria\_mais\_frequente\_education\_1138M\_3\_0M}: Categoria mais frequente para "Nível de educação do requerente em sua aplicação anterior" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_education\_1138M\_6\_0M}: Categoria mais frequente para "Nível de educação do requerente em sua aplicação anterior" nos últimos 6 meses.
+    \item \texttt{Categoria\_mais\_frequente\_inittransactioncode\_279L\_3\_0M}: Categoria mais frequente para "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_inittransactioncode\_279L\_6\_0M}: Categoria mais frequente para "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 6 meses.
+    \item \texttt{Categoria\_mais\_frequente\_postype\_4733339M\_3\_0M}: Categoria mais frequente para "Tipo de ponto de venda" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_postype\_4733339M\_6\_0M}: Categoria mais frequente para "Tipo de ponto de venda" nos últimos 6 meses.
+    \item \texttt{Categoria\_mais\_frequente\_profession\_152M\_3\_0M}: Categoria mais frequente para "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_profession\_152M\_6\_0M}: Categoria mais frequente para "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 6 meses.
+    \item \texttt{Categoria\_mais\_frequente\_rejectreason\_755M\_3\_0M}: Categoria mais frequente para "Motivo da rejeição do pedido anterior" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_rejectreason\_755M\_6\_0M}: Categoria mais frequente para "Motivo da rejeição do pedido anterior" nos últimos 6 meses.
+    \item \texttt{Categoria\_mais\_frequente\_status\_219L\_3\_0M}: Categoria mais frequente para "Status da solicitação anterior" nos últimos 3 meses.
+    \item \texttt{Categoria\_mais\_frequente\_status\_219L\_6\_0M}: Categoria mais frequente para "Status da solicitação anterior" nos últimos 6 meses.
+    \item \texttt{description\_5085714M1M}: "Categorização de clientes por credit bureau" no último mês.
+    \item \texttt{description\_5085714M3M}: "Categorização de clientes por credit bureau" nos últimos 3 meses.
+    \item \texttt{description\_5085714M6M}: "Categorização de clientes por credit bureau" nos últimos 6 meses.
+    \item \texttt{diff\_assignmentdate\_4527235D6M\_binned}: Diferença de tempo (em dias) para "Dados da autoridade tributária - data da atribuição" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_dateofbirth\_337D1M\_binned}: Diferença de tempo (em dias) para "Data de nascimento do cliente" no último mês (agrupada).
+    \item \texttt{diff\_dateofbirth\_337D3M\_binned}: Diferença de tempo (em dias) para "Data de nascimento do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{diff\_dateofbirth\_337D6M\_binned}: Diferença de tempo (em dias) para "Data de nascimento do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_dtlastpmtallstes\_4499206D6M\_binned}: Diferença de tempo (em dias) para "Data do último pagamento feito pelo requerente" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_firstclxcampaign\_1125D6M\_binned}: Diferença de tempo (em dias) para "Data da primeira campanha do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_firstdatedue\_489D3M\_binned}: Diferença de tempo (em dias) para "Data do primeiro vencimento" nos últimos 3 meses (agrupada).
+    \item \texttt{diff\_firstdatedue\_489D6M\_binned}: Diferença de tempo (em dias) para "Data do primeiro vencimento" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_lastactivateddate\_801D3M\_binned}: Diferença de tempo (em dias) para "Contract activation date for previous applications" nos últimos 3 meses (agrupada).
+    \item \texttt{diff\_lastactivateddate\_801D6M\_binned}: Diferença de tempo (em dias) para "Contract activation date for previous applications" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_lastapplicationdate\_877D3M\_binned}: Diferença de tempo (em dias) para "Data da solicitação do cliente anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{diff\_lastapplicationdate\_877D6M\_binned}: Diferença de tempo (em dias) para "Data da solicitação do cliente anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_lastapprdate\_640D3M\_binned}: Diferença de tempo (em dias) para "Data de aprovação da solicitação anterior mais recente do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{diff\_lastapprdate\_640D6M\_binned}: Diferença de tempo (em dias) para "Data de aprovação da solicitação anterior mais recente do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_lastdelinqdate\_224D6M\_binned}: Diferença de tempo (em dias) para "Data da última ocorrência de inadimplência" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_lastrejectdate\_50D3M\_binned}: Diferença de tempo (em dias) para "Data do pedido rejeitado mais recente pelo requerente" nos últimos 3 meses (agrupada).
+    \item \texttt{diff\_lastrejectdate\_50D6M\_binned}: Diferença de tempo (em dias) para "Data do pedido rejeitado mais recente pelo requerente" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_maxdpdinstldate\_3546855D6M\_binned}: Diferença de tempo (em dias) para "Data da parcela em que o cliente estava com mais dias de atraso" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_responsedate\_1012D6M\_binned}: Diferença de tempo (em dias) para "Data de resposta da autoridade fiscal" nos últimos 6 meses (agrupada).
+    \item \texttt{diff\_responsedate\_4527233D1M\_binned}: Diferença de tempo (em dias) para "Data de resposta da autoridade fiscal" no último mês (agrupada).
+    \item \texttt{diff\_responsedate\_4527233D3M\_binned}: Diferença de tempo (em dias) para "Data de resposta da autoridade fiscal" nos últimos 3 meses (agrupada).
+    \item \texttt{diff\_responsedate\_4527233D6M\_binned}: Diferença de tempo (em dias) para "Data de resposta da autoridade fiscal" nos últimos 6 meses (agrupada).
+    \item \texttt{education\_1103M1M}: "Nível de educação do cliente fornecido por fonte externa" no último mês.
+    \item \texttt{education\_1103M3M}: "Nível de educação do cliente fornecido por fonte externa" nos últimos 3 meses.
+    \item \texttt{education\_1103M6M}: "Nível de educação do cliente fornecido por fonte externa" nos últimos 6 meses.
+    \item \texttt{education\_88M1M}: "Nível de educação do cliente" no último mês.
+    \item \texttt{education\_88M3M}: "Nível de educação do cliente" nos últimos 3 meses.
+    \item \texttt{education\_88M6M}: "Nível de educação do cliente" nos últimos 6 meses.
+    \item \texttt{maritalst\_385M1M}: "Estado civil do cliente" no último mês.
+    \item \texttt{maritalst\_385M3M}: "Estado civil do cliente" nos últimos 3 meses.
+    \item \texttt{maritalst\_385M6M}: "Estado civil do cliente" nos últimos 6 meses.
+    \item \texttt{maritalst\_893M1M}: "Estado civil do cliente" no último mês.
+    \item \texttt{maritalst\_893M3M}: "Estado civil do cliente" nos últimos 3 meses.
+    \item \texttt{maritalst\_893M6M}: "Estado civil do cliente" nos últimos 6 meses.
+    \item \texttt{Max\_num\_letras\_cancelreason\_3545846M\_3\_0M\_binned}: Máximo de letras em "Motivo do cancelamento da solicitação" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_cancelreason\_3545846M\_6\_0M\_binned}: Máximo de letras em "Motivo do cancelamento da solicitação" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_credtype\_587L\_3\_0M\_binned}: Máximo de letras em "Tipo de crédito da solicitação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_credtype\_587L\_6\_0M\_binned}: Máximo de letras em "Tipo de crédito da solicitação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_district\_544M\_3\_0M\_binned}: Máximo de letras em "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_district\_544M\_6\_0M\_binned}: Máximo de letras em "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_education\_1138M\_3\_0M\_binned}: Máximo de letras em "Nível de educação do requerente em sua aplicação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_education\_1138M\_6\_0M\_binned}: Máximo de letras em "Nível de educação do requerente em sua aplicação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_inittransactioncode\_279L\_3\_0M\_binned}: Máximo de letras em "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_inittransactioncode\_279L\_6\_0M\_binned}: Máximo de letras em "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_isbidproduct\_390L\_3\_0M\_binned}: Máximo de letras para "Flag para determinar se o produto é uma venda cruzada em aplicativos anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_isbidproduct\_390L\_6\_0M\_binned}: Máximo de letras para "Flag para determinar se o produto é uma venda cruzada em aplicativos anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_postype\_4733339M\_3\_0M\_binned}: Máximo de letras em "Tipo de ponto de venda" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_postype\_4733339M\_6\_0M\_binned}: Máximo de letras em "Tipo de ponto de venda" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_profession\_152M\_3\_0M\_binned}: Máximo de letras em "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_profession\_152M\_6\_0M\_binned}: Máximo de letras em "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_rejectreason\_755M\_3\_0M\_binned}: Máximo de letras em "Motivo da rejeição do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_rejectreason\_755M\_6\_0M\_binned}: Máximo de letras em "Motivo da rejeição do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_status\_219L\_3\_0M\_binned}: Máximo de letras em "Status da solicitação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Max\_num\_letras\_status\_219L\_6\_0M\_binned}: Máximo de letras em "Status da solicitação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_cancelreason\_3545846M\_3\_0M\_binned}: Mínimo de letras em "Motivo do cancelamento da solicitação" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_cancelreason\_3545846M\_6\_0M\_binned}: Mínimo de letras em "Motivo do cancelamento da solicitação" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_credtype\_587L\_3\_0M\_binned}: Mínimo de letras em "Tipo de crédito da solicitação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_credtype\_587L\_6\_0M\_binned}: Mínimo de letras em "Tipo de crédito da solicitação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_district\_544M\_3\_0M\_binned}: Mínimo de letras em "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_district\_544M\_6\_0M\_binned}: Mínimo de letras em "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_education\_1138M\_3\_0M\_binned}: Mínimo de letras em "Nível de educação do requerente em sua aplicação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_education\_1138M\_6\_0M\_binned}: Mínimo de letras em "Nível de educação do requerente em sua aplicação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_inittransactioncode\_279L\_3\_0M\_binned}: Mínimo de letras em "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_inittransactioncode\_279L\_6\_0M\_binned}: Mínimo de letras em "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_isbidproduct\_390L\_3\_0M\_binned}: Mínimo de letras para "Flag para determinar se o produto é uma venda cruzada em aplicativos anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_isbidproduct\_390L\_6\_0M\_binned}: Mínimo de letras para "Flag para determinar se o produto é uma venda cruzada em aplicativos anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_postype\_4733339M\_3\_0M\_binned}: Mínimo de letras em "Tipo de ponto de venda" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_postype\_4733339M\_6\_0M\_binned}: Mínimo de letras em "Tipo de ponto de venda" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_profession\_152M\_3\_0M\_binned}: Mínimo de letras em "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_profession\_152M\_6\_0M\_binned}: Mínimo de letras em "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_rejectreason\_755M\_3\_0M\_binned}: Mínimo de letras em "Motivo da rejeição do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_rejectreason\_755M\_6\_0M\_binned}: Mínimo de letras em "Motivo da rejeição do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_status\_219L\_3\_0M\_binned}: Mínimo de letras em "Status da solicitação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Min\_num\_letras\_status\_219L\_6\_0M\_binned}: Mínimo de letras em "Status da solicitação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{name\_4527232M\_contagem\_distintos1M\_binned}: Contagem de nomes distintos de "Nome do empregador" no último mês (agrupada).
+    \item \texttt{name\_4527232M\_contagem\_distintos3M\_binned}: Contagem de nomes distintos de "Nome do empregador" nos últimos 3 meses (agrupada).
+    \item \texttt{name\_4527232M\_contagem\_distintos6M\_binned}: Contagem de nomes distintos de "Nome do empregador" nos últimos 6 meses (agrupada).
+    \item \texttt{name\_4527232M\_contagem\_total1M\_binned}: Contagem total de "Nome do empregador" no último mês (agrupada).
+    \item \texttt{name\_4527232M\_contagem\_total3M\_binned}: Contagem total de "Nome do empregador" nos últimos 3 meses (agrupada).
+    \item \texttt{name\_4527232M\_contagem\_total6M\_binned}: Contagem total de "Nome do empregador" nos últimos 6 meses (agrupada).
+    \item \texttt{name\_4527232M\_frequencia\_modo1M\_binned}: Frequência do "Nome do empregador" mais comum no último mês (agrupada).
+    \item \texttt{name\_4527232M\_frequencia\_modo3M\_binned}: Frequência do "Nome do empregador" mais comum nos últimos 3 meses (agrupada).
+    \item \texttt{name\_4527232M\_frequencia\_modo6M\_binned}: Frequência do "Nome do empregador" mais comum nos últimos 6 meses (agrupada).
+    \item \texttt{name\_4527232M\_modo1M}: "Nome do empregador" mais comum no último mês.
+    \item \texttt{name\_4527232M\_modo3M}: "Nome do empregador" mais comum nos últimos 3 meses.
+    \item \texttt{name\_4527232M\_modo6M}: "Nome do empregador" mais comum nos últimos 6 meses.
+    \item \texttt{Num\_categorias\_distintas\_cancelreason\_3545846M\_3\_0M\_binned}: Número de categorias distintas para "Motivo do cancelamento da solicitação" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_cancelreason\_3545846M\_6\_0M\_binned}: Número de categorias distintas para "Motivo do cancelamento da solicitação" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_credtype\_587L\_3\_0M\_binned}: Número de categorias distintas para "Tipo de crédito da solicitação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_credtype\_587L\_6\_0M\_binned}: Número de categorias distintas para "Tipo de crédito da solicitação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_district\_544M\_3\_0M\_binned}: Número de categorias distintas para "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_district\_544M\_6\_0M\_binned}: Número de categorias distintas para "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_education\_1138M\_3\_0M\_binned}: Número de categorias distintas para "Nível de educação do requerente em sua aplicação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_education\_1138M\_6\_0M\_binned}: Número de categorias distintas para "Nível de educação do requerente em sua aplicação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_inittransactioncode\_279L\_3\_0M\_binned}: Número de categorias distintas para "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_inittransactioncode\_279L\_6\_0M\_binned}: Número de categorias distintas para "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_isbidproduct\_390L\_3\_0M\_binned}: Número de categorias distintas para "Flag para determinar se o produto é uma venda cruzada em aplicativos anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_isbidproduct\_390L\_6\_0M\_binned}: Número de categorias distintas para "Flag para determinar se o produto é uma venda cruzada em aplicativos anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_postype\_4733339M\_3\_0M\_binned}: Número de categorias distintas para "Tipo de ponto de venda" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_postype\_4733339M\_6\_0M\_binned}: Número de categorias distintas para "Tipo de ponto de venda" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_profession\_152M\_3\_0M\_binned}: Número de categorias distintas para "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_profession\_152M\_6\_0M\_binned}: Número de categorias distintas para "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_rejectreason\_755M\_3\_0M\_binned}: Número de categorias distintas para "Motivo da rejeição do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_rejectreason\_755M\_6\_0M\_binned}: Número de categorias distintas para "Motivo da rejeição do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_status\_219L\_3\_0M\_binned}: Número de categorias distintas para "Status da solicitação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Num\_categorias\_distintas\_status\_219L\_6\_0M\_binned}: Número de categorias distintas para "Status da solicitação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{num\_letras\_description\_5085714M1M\_binned}: Número de letras em "Categorização de clientes por credit bureau" no último mês (agrupada).
+    \item \texttt{num\_letras\_description\_5085714M3M\_binned}: Número de letras em "Categorização de clientes por credit bureau" nos últimos 3 meses (agrupada).
+    \item \texttt{num\_letras\_description\_5085714M6M\_binned}: Número de letras em "Categorização de clientes por credit bureau" nos últimos 6 meses (agrupada).
+    \item \texttt{num\_letras\_education\_1103M1M\_binned}: Número de letras em "Nível de educação do cliente fornecido por fonte externa" no último mês (agrupada).
+    \item \texttt{num\_letras\_education\_1103M3M\_binned}: Número de letras em "Nível de educação do cliente fornecido por fonte externa" nos últimos 3 meses (agrupada).
+    \item \texttt{num\_letras\_education\_1103M6M\_binned}: Número de letras em "Nível de educação do cliente fornecido por fonte externa" nos últimos 6 meses (agrupada).
+    \item \texttt{num\_letras\_education\_88M1M\_binned}: Número de letras em "Nível de educação do cliente" no último mês (agrupada).
+    \item \texttt{num\_letras\_education\_88M3M\_binned}: Número de letras em "Nível de educação do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{num\_letras\_education\_88M6M\_binned}: Número de letras em "Nível de educação do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{num\_letras\_maritalst\_385M1M\_binned}: Número de letras em "Estado civil do cliente" no último mês (agrupada).
+    \item \texttt{num\_letras\_maritalst\_385M3M\_binned}: Número de letras em "Estado civil do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{num\_letras\_maritalst\_385M6M\_binned}: Número de letras em "Estado civil do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{num\_letras\_maritalst\_893M1M\_binned}: Número de letras em "Estado civil do cliente" no último mês (agrupada).
+    \item \texttt{num\_letras\_maritalst\_893M3M\_binned}: Número de letras em "Estado civil do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{num\_letras\_maritalst\_893M6M\_binned}: Número de letras em "Estado civil do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_desvio\_padrao1M\_binned}: Desvio padrão agrupado para "Data do registro de dedução fiscal" no último mês (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_desvio\_padrao3M\_binned}: Desvio padrão agrupado para "Data do registro de dedução fiscal" nos últimos 3 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_desvio\_padrao6M\_binned}: Desvio padrão agrupado para "Data do registro de dedução fiscal" nos últimos 6 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_maximo1M\_binned}: Máximo agrupado para "Data do registro de dedução fiscal" no último mês (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_maximo3M\_binned}: Máximo agrupado para "Data do registro de dedução fiscal" nos últimos 3 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_maximo6M\_binned}: Máximo agrupado para "Data do registro de dedução fiscal" nos últimos 6 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_media1M\_binned}: Média agrupada para "Data do registro de dedução fiscal" no último mês (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_media3M\_binned}: Média agrupada para "Data do registro de dedução fiscal" nos últimos 3 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_media6M\_binned}: Média agrupada para "Data do registro de dedução fiscal" nos últimos 6 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_minimo1M\_binned}: Mínimo agrupado para "Data do registro de dedução fiscal" no último mês (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_minimo3M\_binned}: Mínimo agrupado para "Data do registro de dedução fiscal" nos últimos 3 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_minimo6M\_binned}: Mínimo agrupado para "Data do registro de dedução fiscal" nos últimos 6 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_range1M\_binned}: Amplitude (máx-mín) agrupada para "Data do registro de dedução fiscal" no último mês (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_range3M\_binned}: Amplitude (máx-mín) agrupada para "Data do registro de dedução fiscal" nos últimos 3 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_range6M\_binned}: Amplitude (máx-mín) agrupada para "Data do registro de dedução fiscal" nos últimos 6 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_soma1M\_binned}: Soma agrupada para "Data do registro de dedução fiscal" no último mês (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_soma3M\_binned}: Soma agrupada para "Data do registro de dedução fiscal" nos últimos 3 meses (agrupada).
+    \item \texttt{recorddate\_4527225D\_grupo\_soma6M\_binned}: Soma agrupada para "Data do registro de dedução fiscal" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_cancelreason\_3545846M\_3\_0M\_binned}: Total de registros para "Motivo do cancelamento da solicitação" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_cancelreason\_3545846M\_6\_0M\_binned}: Total de registros para "Motivo do cancelamento da solicitação" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_credtype\_587L\_3\_0M\_binned}: Total de registros para "Tipo de crédito da solicitação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_credtype\_587L\_6\_0M\_binned}: Total de registros para "Tipo de crédito da solicitação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_district\_544M\_3\_0M\_binned}: Total de registros para "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_district\_544M\_6\_0M\_binned}: Total de registros para "Distrito do endereço usado no pedido de empréstimo anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_education\_1138M\_3\_0M\_binned}: Total de registros para "Nível de educação do requerente em sua aplicação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_education\_1138M\_6\_0M\_binned}: Total de registros para "Nível de educação do requerente em sua aplicação anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_inittransactioncode\_279L\_3\_0M\_binned}: Total de registros para "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_inittransactioncode\_279L\_6\_0M\_binned}: Total de registros para "Tipo da transação inicial feita no aplicativo anterior do cliente" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_isbidproduct\_390L\_3\_0M\_binned}: Total de registros para "Flag para determinar se o produto é uma venda cruzada em aplicativos anteriores" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_isbidproduct\_390L\_6\_0M\_binned}: Total de registros para "Flag para determinar se o produto é uma venda cruzada em aplicativos anteriores" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_postype\_4733339M\_3\_0M\_binned}: Total de registros para "Tipo de ponto de venda" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_postype\_4733339M\_6\_0M\_binned}: Total de registros para "Tipo de ponto de venda" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_profession\_152M\_3\_0M\_binned}: Total de registros para "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_profession\_152M\_6\_0M\_binned}: Total de registros para "Profissão do cliente durante seu pedido de empréstimo anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_rejectreason\_755M\_3\_0M\_binned}: Total de registros para "Motivo da rejeição do pedido anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_rejectreason\_755M\_6\_0M\_binned}: Total de registros para "Motivo da rejeição do pedido anterior" nos últimos 6 meses (agrupada).
+    \item \texttt{Total\_registros\_status\_219L\_3\_0M\_binned}: Total de registros para "Status da solicitação anterior" nos últimos 3 meses (agrupada).
+    \item \texttt{Total\_registros\_status\_219L\_6\_0M\_binned}: Total de registros para "Status da solicitação anterior" nos últimos 6 meses (agrupada).
+\end{itemize}

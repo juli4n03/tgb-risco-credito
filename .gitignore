@@ -1,0 +1,35 @@
+# Dados (ficam no Google Drive / Kaggle — ver README)
+data/
+*.parquet
+*.crc
+_SUCCESS
+*.rar
+*.zip
+
+# Logs de execução
+*.log
+logs/
+
+# Configuração local
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# SO / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+~$*.xlsx
