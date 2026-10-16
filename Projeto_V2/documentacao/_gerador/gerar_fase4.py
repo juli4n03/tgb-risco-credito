@@ -35,8 +35,12 @@ N_VARS = len(F3["coeficientes"])
 DESC = sum(r["descartados"] for r in F2["corte"])
 TOTAL_HIST = sum(r["registros"] for r in F2["corte"])
 FUNIL = Counter(f["etapa_saida"] or "aprovada" for f in F3["funil"])
-T = {"f1": F1["execucao_ingestao"]["duracao_min"] + F1["execucao_perfil"]["duracao_min"],
-     "f2": F2["execucao"]["duracao_min"], "f3": F3["execucao"]["duracao_min"]}
+def _dur(x):
+    """Soma das tasks quando houve repair run (o tempo de relógio inclui a espera entre tentativas)."""
+    return x.get("duracao_tarefas_min") or x["duracao_min"]
+
+
+T = {"f1": _dur(F1["execucao_ingestao"]) + _dur(F1["execucao_perfil"]), "f2": _dur(F2["execucao"]), "f3": _dur(F3["execucao"])}
 
 
 def g(m, r):

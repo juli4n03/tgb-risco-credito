@@ -8,16 +8,26 @@ repositório. Ela fica fora do controle de versão (`.gitignore`). A V1 está em
 
 ## Estado atual (outubro/2026)
 
-O pipeline está sendo refeito em fases, como Jobs e um pipeline declarativo definidos em bundle
-(`databricks.yml` + [`resources/`](resources)). O código novo fica em [`Projeto_V2/pipeline/`](Projeto_V2/pipeline)
+O pipeline foi refeito em quatro fases, como Jobs serverless e um pipeline declarativo definidos em bundle
+(`databricks.yml` + [`resources/`](resources)). O código fica em [`Projeto_V2/pipeline/`](Projeto_V2/pipeline)
 e a documentação de cada fase (relatório descritivo, grafo HTML e `.excalidraw`) em
-[`Projeto_V2/documentacao/`](Projeto_V2/documentacao).
+[`Projeto_V2/documentacao/`](Projeto_V2/documentacao). **Comece pelo relatório final:**
+[`fase_4/fase4_relatorio_final.html`](Projeto_V2/documentacao/fase_4/fase4_relatorio_final.html).
 
-| Fase | Conteúdo | Situação |
-|---|---|---|
-| 1 | Bronze (17 fontes no Unity Catalog), spine com partição DES/OOS/OOT, perfil descritivo | concluída: [`documentacao/fase_1`](Projeto_V2/documentacao/fase_1) |
-| 2 | Features point-in-time por conjunto (pipeline declarativo), base de modelagem, perfil | em andamento |
-| 3 | Binning em DES, seleção, regressão logística e XGBoost, estabilidade, MLflow | a fazer |
+| Fase | Conteúdo | Job | Documentação |
+|---|---|---|---|
+| 1 | Bronze (17 fontes, 243 mi linhas no Unity Catalog), spine com partição DES/OOS/OOT, perfil de 503 variáveis | `tcc_v2_fase1` | [`fase_1`](Projeto_V2/documentacao/fase_1) |
+| 2 | 1.217 features point-in-time em 15 conjuntos (pipeline declarativo Lakeflow), base de modelagem | `tcc_v2_fase2` | [`fase_2`](Projeto_V2/documentacao/fase_2) |
+| 3 | Funil e binning em DES, scorecard WoE (25 variáveis, `@champion`) e XGBoost (`@challenger`) no MLflow/UC, avaliação no holdout de 2020 | `tcc_v2_fase3` | [`fase_3`](Projeto_V2/documentacao/fase_3) |
+| 4 | Execução ponta a ponta, dashboard AI/BI, relatório final | `tcc_v2_ponta_a_ponta` | [`fase_4`](Projeto_V2/documentacao/fase_4) |
+
+**Resultado no holdout (OOT, safras de 2020):** Gini 0,603 (scorecard) e 0,628 (XGBoost), KS 0,457 e 0,480; métrica de
+estabilidade da competição 0,585 e 0,607. Sem vazamento temporal e com um caso por linha, ao contrário da V1.
+
+```bash
+databricks bundle deploy -t dev -p DEFAULT
+databricks bundle run tcc_v2_ponta_a_ponta -t dev -p DEFAULT   # Fase 1 -> 2 -> 3 a partir do parquet do Kaggle
+```
 
 Plano e diagnóstico: [`Projeto_V2/_avancos/README_2026-10-15_Plano_V2.md`](Projeto_V2/_avancos/README_2026-10-15_Plano_V2.md).
 As seções abaixo descrevem a primeira versão da V2 (etapas `01_` a `06_01_`), mantida como referência.
