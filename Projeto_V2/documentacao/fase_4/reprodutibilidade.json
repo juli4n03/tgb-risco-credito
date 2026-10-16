@@ -1,0 +1,469 @@
+{
+ "gerado_em": "2026-10-16T09:14:04.260034+00:00",
+ "rodadas": [
+  {
+   "run_id": 112522187402066,
+   "duracao_min": 40.6,
+   "metricas": [
+    {
+     "modelo": "scorecard",
+     "recorte": "DES",
+     "auc": 0.7954615876632131,
+     "gini": 0.5909231753264261,
+     "ks": 0.4500445581156199
+    },
+    {
+     "modelo": "scorecard",
+     "recorte": "OOS",
+     "auc": 0.7909507086324852,
+     "gini": 0.5819014172649704,
+     "ks": 0.4387914153585516
+    },
+    {
+     "modelo": "scorecard",
+     "recorte": "OOT",
+     "auc": 0.8015114459087419,
+     "gini": 0.6030228918174838,
+     "ks": 0.45746336518577185
+    },
+    {
+     "modelo": "scorecard",
+     "recorte": "OOT_A",
+     "auc": 0.7863857883494257,
+     "gini": 0.5727715766988515,
+     "ks": 0.42761555793324113
+    },
+    {
+     "modelo": "scorecard",
+     "recorte": "OOT_B",
+     "auc": 0.817588758947408,
+     "gini": 0.635177517894816,
+     "ks": 0.4913948694520573
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "DES",
+     "auc": 0.8676775453576919,
+     "gini": 0.7353550907153839,
+     "ks": 0.565858536874032
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "OOS",
+     "auc": 0.813309895391915,
+     "gini": 0.62661979078383,
+     "ks": 0.4807079482586334
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "OOT",
+     "auc": 0.8132571971358951,
+     "gini": 0.6265143942717901,
+     "ks": 0.4766983837154811
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "OOT_A",
+     "auc": 0.8059749580854811,
+     "gini": 0.6119499161709623,
+     "ks": 0.46043493218179476
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "OOT_B",
+     "auc": 0.8268542056371655,
+     "gini": 0.653708411274331,
+     "ks": 0.5094311092885799
+    }
+   ],
+   "coeficientes": [
+    {
+     "feature": "ap__cancelreason_3545846M__n_p94_109_143",
+     "coef": -0.24190031442795262
+    },
+    {
+     "feature": "ap__maxdpdtolerance_577P__max__12m",
+     "coef": -0.2019118832602182
+    },
+    {
+     "feature": "ap__maxdpdtolerance_577P__media",
+     "coef": -0.2341150808618572
+    },
+    {
+     "feature": "ap__pmtnum_8L__media",
+     "coef": -0.5480759229480167
+    },
+    {
+     "feature": "ba__contractst_545M__recente",
+     "coef": -0.32353444965646366
+    },
+    {
+     "feature": "ba__dateofcredstart_739D__dias_desde_antigo",
+     "coef": -1.5699079732462986
+    },
+    {
+     "feature": "ba__dpdmax_139P__media",
+     "coef": -0.5112301838502321
+    },
+    {
+     "feature": "ba__overdueamountmax2_14A__max",
+     "coef": -0.435365553427028
+    },
+    {
+     "feature": "ba__residualamount_856A__max",
+     "coef": -0.41904474775773054
+    },
+    {
+     "feature": "ba__totalamount_996A__media",
+     "coef": -0.5369103553899582
+    },
+    {
+     "feature": "fac__n_registros",
+     "coef": -0.3536757817928619
+    },
+    {
+     "feature": "fac__valor_fiscal_A__soma",
+     "coef": -0.527100449402254
+    },
+    {
+     "feature": "pe__birth_259D__dias_desde",
+     "coef": -0.6835293540658112
+    },
+    {
+     "feature": "pe__education_927M",
+     "coef": -0.6919068294738028
+    },
+    {
+     "feature": "pe__empl_employedfrom_271D__dias_desde",
+     "coef": -0.5161475854386369
+    },
+    {
+     "feature": "pe__incometype_1044T",
+     "coef": -0.6068087498738955
+    },
+    {
+     "feature": "pe__sex_738L",
+     "coef": -1.081116993129141
+    },
+    {
+     "feature": "st__avgdpdtolclosure24_3658938P",
+     "coef": -0.23365254213622993
+    },
+    {
+     "feature": "st__datelastinstal40dpd_247D__dias_desde",
+     "coef": -0.2958519317820416
+    },
+    {
+     "feature": "st__lastst_736L",
+     "coef": -0.21768268066364269
+    },
+    {
+     "feature": "st__maxdbddpdtollast12m_3658940P",
+     "coef": -0.2062556101712288
+    },
+    {
+     "feature": "st__mobilephncnt_593L",
+     "coef": -0.5492869219249765
+    },
+    {
+     "feature": "st__numcontrs3months_479L",
+     "coef": -0.45231265714707575
+    },
+    {
+     "feature": "st__numinstpaidearly3d_3546850L",
+     "coef": -0.646138359870504
+    },
+    {
+     "feature": "st__pmtnum_254L",
+     "coef": -1.23136863712856
+    }
+   ],
+   "funil": [
+    {
+     "etapa": "1_cobertura",
+     "n": 367
+    },
+    {
+     "etapa": "2_estabilidade_cobertura",
+     "n": 137
+    },
+    {
+     "etapa": "3_iv_decis",
+     "n": 344
+    },
+    {
+     "etapa": "3_top_iv",
+     "n": 134
+    },
+    {
+     "etapa": "4_binning",
+     "n": 27
+    },
+    {
+     "etapa": "5_psi_des",
+     "n": 29
+    },
+    {
+     "etapa": "6_correlacao",
+     "n": 130
+    },
+    {
+     "etapa": "6_top60",
+     "n": 4
+    },
+    {
+     "etapa": "7_logistica",
+     "n": 35
+    },
+    {
+     "etapa": "no_scorecard",
+     "n": 25
+    }
+   ],
+   "modelos": [
+    {
+     "modelo": "scorecard",
+     "versao": "3"
+    },
+    {
+     "modelo": "xgboost",
+     "versao": "3"
+    }
+   ]
+  },
+  {
+   "run_id": 631928766071736,
+   "duracao_min": 40.3,
+   "metricas": [
+    {
+     "modelo": "scorecard",
+     "recorte": "DES",
+     "auc": 0.7954615876632131,
+     "gini": 0.5909231753264261,
+     "ks": 0.4500445581156199
+    },
+    {
+     "modelo": "scorecard",
+     "recorte": "OOS",
+     "auc": 0.7909507086324852,
+     "gini": 0.5819014172649704,
+     "ks": 0.4387914153585516
+    },
+    {
+     "modelo": "scorecard",
+     "recorte": "OOT",
+     "auc": 0.8015114459087419,
+     "gini": 0.6030228918174838,
+     "ks": 0.45746336518577185
+    },
+    {
+     "modelo": "scorecard",
+     "recorte": "OOT_A",
+     "auc": 0.7863857883494257,
+     "gini": 0.5727715766988515,
+     "ks": 0.42761555793324113
+    },
+    {
+     "modelo": "scorecard",
+     "recorte": "OOT_B",
+     "auc": 0.817588758947408,
+     "gini": 0.635177517894816,
+     "ks": 0.4913948694520573
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "DES",
+     "auc": 0.8676775453576919,
+     "gini": 0.7353550907153839,
+     "ks": 0.565858536874032
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "OOS",
+     "auc": 0.813309895391915,
+     "gini": 0.62661979078383,
+     "ks": 0.4807079482586334
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "OOT",
+     "auc": 0.8132571971358951,
+     "gini": 0.6265143942717901,
+     "ks": 0.4766983837154811
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "OOT_A",
+     "auc": 0.8059749580854811,
+     "gini": 0.6119499161709623,
+     "ks": 0.46043493218179476
+    },
+    {
+     "modelo": "xgboost",
+     "recorte": "OOT_B",
+     "auc": 0.8268542056371655,
+     "gini": 0.653708411274331,
+     "ks": 0.5094311092885799
+    }
+   ],
+   "coeficientes": [
+    {
+     "feature": "ap__cancelreason_3545846M__n_p94_109_143",
+     "coef": -0.24190031442795262
+    },
+    {
+     "feature": "ap__maxdpdtolerance_577P__max__12m",
+     "coef": -0.2019118832602182
+    },
+    {
+     "feature": "ap__maxdpdtolerance_577P__media",
+     "coef": -0.2341150808618572
+    },
+    {
+     "feature": "ap__pmtnum_8L__media",
+     "coef": -0.5480759229480167
+    },
+    {
+     "feature": "ba__contractst_545M__recente",
+     "coef": -0.32353444965646366
+    },
+    {
+     "feature": "ba__dateofcredstart_739D__dias_desde_antigo",
+     "coef": -1.5699079732462986
+    },
+    {
+     "feature": "ba__dpdmax_139P__media",
+     "coef": -0.5112301838502321
+    },
+    {
+     "feature": "ba__overdueamountmax2_14A__max",
+     "coef": -0.435365553427028
+    },
+    {
+     "feature": "ba__residualamount_856A__max",
+     "coef": -0.41904474775773054
+    },
+    {
+     "feature": "ba__totalamount_996A__media",
+     "coef": -0.5369103553899582
+    },
+    {
+     "feature": "fac__n_registros",
+     "coef": -0.3536757817928619
+    },
+    {
+     "feature": "fac__valor_fiscal_A__soma",
+     "coef": -0.527100449402254
+    },
+    {
+     "feature": "pe__birth_259D__dias_desde",
+     "coef": -0.6835293540658112
+    },
+    {
+     "feature": "pe__education_927M",
+     "coef": -0.6919068294738028
+    },
+    {
+     "feature": "pe__empl_employedfrom_271D__dias_desde",
+     "coef": -0.5161475854386369
+    },
+    {
+     "feature": "pe__incometype_1044T",
+     "coef": -0.6068087498738955
+    },
+    {
+     "feature": "pe__sex_738L",
+     "coef": -1.081116993129141
+    },
+    {
+     "feature": "st__avgdpdtolclosure24_3658938P",
+     "coef": -0.23365254213622993
+    },
+    {
+     "feature": "st__datelastinstal40dpd_247D__dias_desde",
+     "coef": -0.2958519317820416
+    },
+    {
+     "feature": "st__lastst_736L",
+     "coef": -0.21768268066364269
+    },
+    {
+     "feature": "st__maxdbddpdtollast12m_3658940P",
+     "coef": -0.2062556101712288
+    },
+    {
+     "feature": "st__mobilephncnt_593L",
+     "coef": -0.5492869219249765
+    },
+    {
+     "feature": "st__numcontrs3months_479L",
+     "coef": -0.45231265714707575
+    },
+    {
+     "feature": "st__numinstpaidearly3d_3546850L",
+     "coef": -0.646138359870504
+    },
+    {
+     "feature": "st__pmtnum_254L",
+     "coef": -1.23136863712856
+    }
+   ],
+   "funil": [
+    {
+     "etapa": "1_cobertura",
+     "n": 367
+    },
+    {
+     "etapa": "2_estabilidade_cobertura",
+     "n": 137
+    },
+    {
+     "etapa": "3_iv_decis",
+     "n": 344
+    },
+    {
+     "etapa": "3_top_iv",
+     "n": 134
+    },
+    {
+     "etapa": "4_binning",
+     "n": 27
+    },
+    {
+     "etapa": "5_psi_des",
+     "n": 29
+    },
+    {
+     "etapa": "6_correlacao",
+     "n": 130
+    },
+    {
+     "etapa": "6_top60",
+     "n": 4
+    },
+    {
+     "etapa": "7_logistica",
+     "n": 35
+    },
+    {
+     "etapa": "no_scorecard",
+     "n": 25
+    }
+   ],
+   "modelos": [
+    {
+     "modelo": "scorecard",
+     "versao": "4"
+    },
+    {
+     "modelo": "xgboost",
+     "versao": "4"
+    }
+   ]
+  }
+ ],
+ "max_dif_gini": 0.0,
+ "mesmas_variaveis": true,
+ "max_dif_coef": 0.0,
+ "mesmo_funil": true
+}
