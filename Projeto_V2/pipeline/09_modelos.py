@@ -310,7 +310,7 @@ with mlflow.start_run(run_name="scorecard_logistica") as run_sc:
     mlflow.log_metrics({"auc_des": auc["DES"]["scorecard"], "auc_oos": auc["OOS"]["scorecard"],
                         "auc_oot": auc["OOT"]["scorecard"], "pseudo_r2": ajuste.prsquared})
     mlflow.log_text(coefs.to_csv(index=False), "coeficientes.csv")
-    mlflow.log_dict({v: regras[v] for v in vars_lr}, "regras_binning.json")
+    mlflow.log_dict({v: {k: x for k, x in regras[v].items() if k != "gerado_em"} for v in vars_lr}, "regras_binning.json")
     entrada = exemplo[vars_lr].head(5)
     mlflow.pyfunc.log_model(artifact_path="model", python_model=modelo_sc, input_example=entrada,
                             signature=infer_signature(entrada, modelo_sc.predict(None, entrada)),

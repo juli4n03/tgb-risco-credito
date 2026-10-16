@@ -27,8 +27,18 @@ def test_auc_gini_ks_batem_com_sklearn():
     assert abs(m["auc"] - roc_auc_score(y, pd_)) < 1e-12
     assert abs(m["gini"] - (2 * m["auc"] - 1)) < 1e-12
     fpr, tpr, _ = roc_curve(y, pd_)
-    assert abs(m["ks"] - np.max(tpr - fpr)) < 1e-3   # roc_curve agrupa empates; diferença só em empates
+    assert abs(m["ks"] - np.max(tpr - fpr)) < 1e-12  # roc_curve também avalia só nas fronteiras entre valores
     assert m["n"] == N and abs(m["bad_rate"] - y.mean()) < 1e-12
+
+
+def test_ks_com_empates_nao_depende_da_ordem():
+    # score em degraus (como o scorecard): a ordem das linhas dentro dos empates não pode mudar o KS
+    s = np.repeat([0.1, 0.2, 0.3], 1000)
+    yy = rng.binomial(1, 0.3, 3000)
+    a = tm.discrimination(pl.DataFrame({"pd": s, "target": yy}))
+    i = rng.permutation(3000)
+    b = tm.discrimination(pl.DataFrame({"pd": s[i], "target": yy[i]}))
+    assert abs(a["ks"] - b["ks"]) < 1e-12 and abs(a["auc"] - b["auc"]) < 1e-12
 
 
 def test_score_invertido_da_auc_complementar():

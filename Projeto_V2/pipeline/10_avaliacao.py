@@ -89,27 +89,27 @@ print(metricas.select("modelo", "recorte", "n", "auc", "gini", "ks"))
 
 # COMMAND ----------
 
-def por_grupo(chave):
+def por_grupo(chave, dados, rotulo):
+    """Métricas por safra/semana DENTRO de um recorte: semanas e safras de 2019 misturam DES e OOS,
+    e a semana da virada do ano mistura 2019 e 2020."""
     out = []
     for modelo, col in MODELOS.items():
-        for (g,), sub in d.group_by([chave]):
+        for (g,), sub in dados.group_by([chave]):
             if sub["target"].sum() < 30 or sub["target"].sum() == sub.height:
                 continue
-            m = tm.discrimination(sub, col)
-            out.append({"modelo": modelo, chave: g, "recorte": sub["recorte"][0], **m})
-    return pl.DataFrame(out).sort("modelo", chave)
+            out.append({"modelo": modelo, chave: g, "recorte": rotulo, **tm.discrimination(sub, col)})
+    return out
 
 
-safras = por_grupo("MONTH")
-semanas = por_grupo("WEEK_NUM")
-gravar(safras, "metricas_safra", "TCC V2 - AUC, Gini, KS por safra (MONTH)")
-gravar(semanas, "metricas_semana", "TCC V2 - AUC, Gini, KS por semana (WEEK_NUM)")
+safras = pl.DataFrame([x for r in ["DES", "OOS", "OOT_A", "OOT_B"] for x in por_grupo("MONTH", recorte(r), r)]).sort("modelo", "recorte", "MONTH")
+semanas = pl.DataFrame([x for r in ["DES", "OOS", "OOT"] for x in por_grupo("WEEK_NUM", recorte(r), r)]).sort("modelo", "recorte", "WEEK_NUM")
+gravar(safras, "metricas_safra", "TCC V2 - AUC, Gini, KS por safra (MONTH) dentro de cada recorte")
+gravar(semanas, "metricas_semana", "TCC V2 - AUC, Gini, KS por semana (WEEK_NUM) dentro de cada recorte (OOT = só casos de 2020)")
 
 estab = []
 for modelo in MODELOS:
-    for nome, filtro in (("OOT (holdout)", pl.col("recorte").is_in(["OOT_A", "OOT_B"])),
-                         ("todas as semanas", pl.lit(True))):
-        sub = semanas.filter((pl.col("modelo") == modelo) & filtro)
+    for nome, r in (("OOT (holdout)", "OOT"), ("OOS (2019)", "OOS")):
+        sub = semanas.filter((pl.col("modelo") == modelo) & (pl.col("recorte") == r))
         estab.append({"modelo": modelo, "recorte": nome, **tm.estabilidade_competicao(sub)})
 estabilidade = pl.DataFrame(estab)
 gravar(estabilidade, "estabilidade_competicao", "TCC V2 - métrica de estabilidade da competição (Gini semanal)")

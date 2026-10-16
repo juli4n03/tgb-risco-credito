@@ -56,8 +56,10 @@ def discrimination(df, score_col: str = "pd", target: str = "target") -> Dict[st
     ranks = stats.rankdata(s, method="average")
     auc = (ranks[y == 1].sum() - n_maus * (n_maus + 1) / 2) / (n_maus * n_bons)
     ordem = np.argsort(s, kind="mergesort")
-    yo = y[ordem]
-    ks = float(np.max(np.abs(np.cumsum(yo) / n_maus - np.cumsum(1 - yo) / n_bons)))
+    so, yo = s[ordem], y[ordem]
+    # KS só nas fronteiras entre valores distintos: dentro de um bloco de empates a ordem é arbitrária
+    fim = np.r_[np.flatnonzero(np.diff(so)), len(so) - 1]
+    ks = float(np.max(np.abs((np.cumsum(yo) / n_maus - np.cumsum(1 - yo) / n_bons)[fim])))
     return {"auc": float(auc), "gini": float(2 * auc - 1), "ks": ks, "n": int(len(y)), "bad_rate": n_maus / len(y)}
 
 

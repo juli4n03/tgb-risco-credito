@@ -49,6 +49,9 @@ def limpar(df: DataFrame, fonte: str) -> DataFrame:
         elif t == "date":
             fora = (col < F.lit(cfg.DATA_MIN_VALIDA).cast("date")) | (col > F.lit(cfg.DATA_MAX_VALIDA).cast("date"))
             col = F.when(fora, F.lit(None)).otherwise(col)
+        elif t in ("double", "float"):
+            # NaN != null no Spark (não é IS NULL e passa em comparações); padroniza como nulo
+            col = F.nanvl(col, F.lit(None).cast(t))
         cols.append(col.alias(c))
     return df.select(*cols)
 
@@ -133,7 +136,7 @@ def _colunas(df: DataFrame, fonte: str, conjunto: dict, contrato: Contrato) -> D
 # Expressões
 # ---------------------------------------------------------------------------
 
-def _exprs_historico(nome, fonte, p, g, contrato, tem_ancora, janelas, tem_grupos, descricoes) -> Exprs:
+def _exprs_historico(nome, fonte, p, g, contrato, tem_ancora, janelas, tem_grupos, descricoes, colunas_df=()) -> Exprs:
     E: Exprs = []
     m = lambda f, **k: _meta(nome, fonte, f, **k)  # noqa: E731
     d = descricoes.get
@@ -175,8 +178,10 @@ def _exprs_historico(nome, fonte, p, g, contrato, tem_ancora, janelas, tem_grupo
             E.append((F.sum(F.when(F.col(c) == v, 1).otherwise(0)).alias(f),
                       m(f, coluna=c, estatistica=f"contagem de '{v}'", descricao=d(c))))
         if tem_ancora:
+            # desempate determinístico: mesma data de âncora -> maior num_group1 (e num_group2)
+            ordem = F.struct("__ancora", *[k for k in ("num_group1", "num_group2") if k in colunas_df])
             f = cfg.nome_feature(p, c, "recente")
-            E.append((F.max_by(F.col(c), F.col("__ancora")).alias(f),
+            E.append((F.max_by(F.col(c), ordem).alias(f),
                       m(f, coluna=c, estatistica="valor do registro mais recente", tipo="categorica", descricao=d(c))))
 
     for c in g["data"]:
@@ -244,7 +249,7 @@ def construir(spark, nome: str, contrato: Contrato, nomes: dict, descricoes: Dic
 
     if tipo in ("historico", "fiscal"):
         exprs = _exprs_historico(nome, fonte, p, g, contrato, tem_ancora, conjunto.get("janelas", True),
-                                 "num_group1" in df.columns and tipo == "historico", descricoes)
+                                 "num_group1" in df.columns and tipo == "historico", descricoes, df.columns)
         out = df.groupBy("case_id").agg(*[e for e, _ in exprs])
     elif tipo == "caso":
         exprs = _exprs_caso(nome, fonte, p, g, descricoes)

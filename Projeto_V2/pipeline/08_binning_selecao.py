@@ -98,7 +98,7 @@ for i in range(0, len(numericas), LOTE):
         b = F.lit(0)
         for v in cs:
             b = b + F.when(x > F.lit(v), 1).otherwise(0)
-        bucket = F.when(x.isNull(), F.lit(-1)).otherwise(b)
+        bucket = F.when(x.isNull() | F.isnan(x), F.lit(-1)).otherwise(b)
         for k in range(-1, len(cs) + 1):
             exprs += [F.sum(F.when(bucket == k, 1).otherwise(0)).alias(f"{c}__n{k}"),
                       F.sum(F.when(bucket == k, F.col("target")).otherwise(0)).alias(f"{c}__m{k}")]
@@ -267,20 +267,26 @@ campos_f = [p.split()[0] for p in esq_funil.split(", ")]
 
 
 def expr_woe(r):
-    """CASE WHEN que aplica os bins e o WoE de uma regra (mesma lógica do ajuste, em SQL)."""
-    c = f"`{r['feature']}`"
+    """
+    Aplica os bins e o WoE de uma regra em Spark, com a mesma lógica do ajuste e do pyfunc do 09:
+    nulo (e NaN) -> woe_nulo; numéricas: primeiro corte s com x < s; categóricas: grupo que contém o
+    valor, senão "outros". API de Column (isin), sem montar SQL em texto: valores com aspas ou barra
+    invertida casam igual ao ajuste.
+    """
+    col = F.col(f"`{r['feature']}`")
     splits, woe = json.loads(r["splits"]), json.loads(r["woe"])
-    partes = [f"WHEN {c} IS NULL THEN {r['woe_nulo']}"]
     if r["tipo"] == "numerica":
+        x = col.cast("double")
+        e = F.when(x.isNull() | F.isnan(x), F.lit(r["woe_nulo"]))
         for s, w in zip(splits, woe):
-            partes.append(f"WHEN {c} < {s!r} THEN {w}")
-        partes.append(f"ELSE {woe[-1]}")
+            e = e.when(x < F.lit(float(s)), F.lit(float(w)))
+        e = e.otherwise(F.lit(float(woe[-1])))
     else:
+        e = F.when(col.isNull(), F.lit(r["woe_nulo"]))
         for grupo, w in zip(splits, woe):
-            lista = ", ".join("'" + v.replace("'", "''") + "'" for v in grupo)
-            partes.append(f"WHEN {c} IN ({lista}) THEN {w}")
-        partes.append(f"ELSE {r['woe_outros']}")   # categoria rara ou não vista em DES: grupo "outros"
-    return F.expr("CASE " + " ".join(partes) + " END").alias(f"woe__{r['feature']}")
+            e = e.when(col.isin(grupo), F.lit(float(w)))
+        e = e.otherwise(F.lit(float(r["woe_outros"])))   # categoria rara ou não vista em DES: grupo "outros"
+    return e.cast("double").alias(f"woe__{r['feature']}")
 
 
 por_feature = {r["feature"]: r for r in regras}
