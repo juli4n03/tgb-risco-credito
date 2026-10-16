@@ -177,6 +177,46 @@ def linha(categorias: List[str], valores: List[float], titulo: str, fmt_y: Calla
     return "".join(svg)
 
 
+def linhas(categorias: List[str], series: List[tuple], titulo: str, fmt_y: Callable = pct, altura: int = 230,
+           rotulo_x: Callable = str, marcas_x: Dict[int, str] = None, minimo: float = 0.0) -> str:
+    """Várias séries no mesmo eixo. series = [(nome, var_cor, [valores])]. Valores None quebram a linha."""
+    n = len(categorias)
+    largura, esq = max(640, n * 34 + 70), 64
+    todos = [v for _, _, vs in series for v in vs if v is not None]
+    topo = _teto(max(todos) * 1.08)
+    base = minimo if minimo is not None else 0.0
+    passo = (largura - esq - 10) / n
+    y_de = lambda v: altura - (v - base) / (topo - base) * altura  # noqa: E731
+    svg = [f'<svg class="grafico" viewBox="0 0 {largura} {altura + 46}" role="img" aria-label="{e(titulo)}">',
+           f'<g transform="translate(0,10)">{_eixo_y(base, topo, altura, esq, largura, fmt_y)}']
+    for nome, cor, vs in series:
+        seg, partes = [], []
+        for i, v in enumerate(vs):
+            if v is None:
+                if seg:
+                    partes.append(seg)
+                seg = []
+                continue
+            seg.append((esq + i * passo + passo / 2, y_de(v), i, v))
+        if seg:
+            partes.append(seg)
+        for p in partes:
+            caminho = " ".join(f"{'M' if k == 0 else 'L'}{x:.1f},{y:.1f}" for k, (x, y, _, _) in enumerate(p))
+            svg.append(f'<path class="serie-linha" d="{caminho}" style="stroke: var({cor})"/>')
+            for x, y, i, v in p:
+                svg.append(f'<circle class="ponto marca" cx="{x:.1f}" cy="{y:.1f}" r="4" style="fill: var({cor})" '
+                           f'data-dica="{e(nome)} · {e(rotulo_x(categorias[i]))}: {fmt_y(v)}"/>')
+    for i, c in enumerate(categorias):
+        if n <= 30 or i % 2 == 0:
+            svg.append(f'<text class="eixo" x="{esq + i * passo + passo / 2:.1f}" y="{altura + 16}" text-anchor="middle">{e(rotulo_x(c))}</text>')
+    for i, rot in (marcas_x or {}).items():
+        x = esq + i * passo
+        svg.append(f'<line class="marco" x1="{x:.1f}" x2="{x:.1f}" y1="-6" y2="{altura}"/>'
+                   f'<text class="eixo forte" x="{x + 4:.1f}" y="2">{e(rot)}</text>')
+    svg.append(f'<line class="base" x1="{esq}" x2="{largura}" y1="{altura}" y2="{altura}"/></g></svg>')
+    return "".join(svg)
+
+
 def heatmap(linhas_: List[str], colunas: List[str], valor: Callable, titulo: str,
             rotulo_col: Callable = str, fmt: Callable = pct, marcas_col: Dict[int, str] = None) -> str:
     """valor(i_linha, j_coluna) -> float em [0, 1] ou None. Escala sequencial azul de um tom."""

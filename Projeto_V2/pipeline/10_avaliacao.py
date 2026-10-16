@@ -19,7 +19,7 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install statsmodels==0.14.4 polars==1.9.0 --quiet
+# MAGIC %pip install "statsmodels>=0.14.5" polars==1.9.0 --quiet
 
 # COMMAND ----------
 

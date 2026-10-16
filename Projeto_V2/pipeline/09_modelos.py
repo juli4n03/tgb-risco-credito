@@ -19,7 +19,7 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install statsmodels==0.14.4 xgboost==2.1.3 optuna==4.1.0 polars==1.9.0 --quiet
+# MAGIC %pip install "statsmodels>=0.14.5" xgboost==2.1.3 optuna==4.1.0 polars==1.9.0 --quiet
 
 # COMMAND ----------
 
