@@ -104,8 +104,10 @@ def ultima_versao(nome_uc):
 
 cols_lgb = numer + [f"woe__{f}" for f in categ]
 mono_lgb = [direcao(f) for f in numer] + [-1] * len(categ)      # WoE alto = risco baixo
-d_tr = lgb.Dataset(des[cols_lgb], y_des, free_raw_data=False)
-d_va = lgb.Dataset(oos[cols_lgb], y_oos, reference=d_tr, free_raw_data=False)
+# feature_pre_filter=False: o Optuna muda min_child_samples entre tentativas; com o pré-filtro ligado o LightGBM
+# acusa "[Fatal] Reducing min_data_in_leaf..." e reconstrói o Dataset a cada vez que o valor diminui.
+d_tr = lgb.Dataset(des[cols_lgb], y_des, free_raw_data=False, params={"feature_pre_filter": False})
+d_va = lgb.Dataset(oos[cols_lgb], y_oos, reference=d_tr, free_raw_data=False, params={"feature_pre_filter": False})
 
 
 def treinar_lgb(p):
