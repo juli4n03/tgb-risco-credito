@@ -26,7 +26,10 @@ def execucao_job(trecho_nome: str, task_obrigatoria: str) -> dict:
     runs = _api("get", f"/api/2.2/jobs/runs/list?job_id={job['job_id']}&limit=25&completed_only=true").get("runs", [])
     for resumo in runs:
         run = _api("get", f"/api/2.2/jobs/runs/get?run_id={resumo['run_id']}")
-        tasks = {t["task_key"]: t for t in run.get("tasks", [])}
+        # com repair run, cada task aparece uma vez por tentativa: fica a última
+        tasks = {}
+        for t in sorted(run.get("tasks", []), key=lambda t: t.get("attempt_number", 0)):
+            tasks[t["task_key"]] = t
         # A task precisa ter rodado de fato: execuções com --only marcam as demais como DISABLED.
         if tasks.get(task_obrigatoria, {}).get("state", {}).get("result_state") == "SUCCESS":
             return {
@@ -34,8 +37,11 @@ def execucao_job(trecho_nome: str, task_obrigatoria: str) -> dict:
                 "url": run.get("run_page_url"),
                 "inicio": datetime.fromtimestamp(run["start_time"] / 1000, timezone.utc).isoformat(),
                 "duracao_min": round((run["end_time"] - run["start_time"]) / 60000, 1),
+                "duracao_tarefas_min": round(sum(t["end_time"] - t["start_time"] for t in tasks.values()
+                                                 if t["state"].get("result_state") == "SUCCESS") / 60000, 1),
+                "repairs": sum(1 for t in run.get("tasks", []) if t.get("attempt_number", 0) > 0),
                 "tasks": [
-                    {"task": k, "estado": t["state"].get("result_state"),
+                    {"task": k, "estado": t["state"].get("result_state"), "tentativa": t.get("attempt_number", 0),
                      "duracao_min": round((t["end_time"] - t["start_time"]) / 60000, 1)}
                     for k, t in tasks.items()
                 ],

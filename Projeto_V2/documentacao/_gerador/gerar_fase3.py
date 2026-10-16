@@ -74,7 +74,7 @@ def secao_resumo():
         ("Gini OOT · XGBoost", num(gini("xgboost", "OOT"), 3), f"IC 95% {ci('xgboost', 'OOT')}"),
         ("KS OOT · scorecard", num(MET[('scorecard', 'OOT')]['ks'], 3), f"XGBoost: {num(MET[('xgboost', 'OOT')]['ks'], 3)}"),
         ("Estabilidade (competição)", num(EST[('scorecard', 'OOT (holdout)')]['metrica'], 3), f"XGBoost: {num(EST[('xgboost', 'OOT (holdout)')]['metrica'], 3)}"),
-        ("Tempo do Job", f"{num(EXEC['duracao_min'], 1)} min", "binning + modelos + avaliação"),
+        ("Tempo do Job", f"{num(EXEC.get('duracao_tarefas_min', EXEC['duracao_min']), 1)} min", "binning + modelos + avaliação"),
     ])
     falhas = [c for c in D["checagens"] if not c["ok"]]
     melhor = max(("scorecard", "xgboost"), key=lambda m: gini(m, "OOT"))
@@ -426,7 +426,7 @@ def gerar_grafo():
     ]
     g = Grafo("Fase 3 — modelagem e avaliação",
               f"Funil em DES → scorecard WoE ({len(VARS)} variáveis, champion) e XGBoost (challenger) → avaliação no holdout de 2020. "
-              f"Job serverless de {num(EXEC['duracao_min'], 1)} min.", colunas, arestas,
+              f"Job serverless de {num(EXEC.get('duracao_tarefas_min', EXEC['duracao_min']), 1)} min.", colunas, arestas,
               rodape=f"Números da execução {EXEC['run_id']} ({EXEC['inicio'][:10]}). Relatório: fase3_relatorio.html.")
     g.html(PASTA / "fase3_grafo.html")
     g.excalidraw(PASTA / "fase3_grafo.excalidraw")
