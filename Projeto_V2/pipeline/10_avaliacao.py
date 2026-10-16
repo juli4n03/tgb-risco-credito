@@ -60,6 +60,9 @@ def recorte(nome):
 
 
 def gravar(df: pl.DataFrame, nome: str, comentario: str):
+    # pl.len() devolve UInt32, tipo do Arrow que o Spark não aceita: inteiros sem sinal viram Int64
+    sem_sinal = (pl.UInt8, pl.UInt16, pl.UInt32, pl.UInt64)
+    df = df.with_columns([pl.col(c).cast(pl.Int64) for c, t in df.schema.items() if t in sem_sinal])
     (spark.createDataFrame(df.to_pandas()).withColumn("gerado_em", F.lit(agora))
      .write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(T("relatorios", nome)))
     spark.sql(f"COMMENT ON TABLE {T('relatorios', nome)} IS '{comentario}'")

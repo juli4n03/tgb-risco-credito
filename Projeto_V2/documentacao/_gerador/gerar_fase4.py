@@ -1,0 +1,258 @@
+"""
+Fase 4 (entrega): relatório final consolidado e grafo do pipeline completo, a partir dos dados das fases 1-3
+e de `fase_4/dados_fase4.json` (dashboard e execução ponta a ponta).
+
+    fase_4/fase4_relatorio_final.html
+    fase_4/fase4_grafo.html
+    fase_4/fase4_grafo.excalidraw
+
+    py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase4.py
+"""
+
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from grafo import Aresta, Grafo, Grupo, No  # noqa: E402
+from relatorio import cartoes, compacto, e, num, pagina, pct, tabela  # noqa: E402
+
+DOC = Path(__file__).resolve().parents[1]
+F1 = json.loads((DOC / "fase_1" / "dados_fase1.json").read_text(encoding="utf-8"))
+F2 = json.loads((DOC / "fase_2" / "dados_fase2.json").read_text(encoding="utf-8"))
+F3 = json.loads((DOC / "fase_3" / "dados_fase3.json").read_text(encoding="utf-8"))
+F4 = json.loads((DOC / "fase_4" / "dados_fase4.json").read_text(encoding="utf-8")) if (DOC / "fase_4" / "dados_fase4.json").exists() else {}
+PASTA = DOC / "fase_4"
+
+MET = {(m["modelo"], m["recorte"]): m for m in F3["metricas"]}
+EST = {(x["modelo"], x["recorte"]): x for x in F3["estabilidade"]}
+CAL = {(c["modelo"], c["recorte"]): c for c in F3["calibracao"]}
+POP = F1["inventario"] and next(i for i in F1["inventario"] if i["fonte"] == "train_base")["linhas_bronze"]
+LINHAS_BRONZE = sum(i["linhas_bronze"] for i in F1["inventario"])
+N_FEAT = sum(1 for d in F2["dicionario"] if d["tipo_feature"] != "flag")
+N_VARS = len(F3["coeficientes"])
+DESC = sum(r["descartados"] for r in F2["corte"])
+TOTAL_HIST = sum(r["registros"] for r in F2["corte"])
+FUNIL = Counter(f["etapa_saida"] or "aprovada" for f in F3["funil"])
+T = {"f1": F1["execucao_ingestao"]["duracao_min"] + F1["execucao_perfil"]["duracao_min"],
+     "f2": F2["execucao"]["duracao_min"], "f3": F3["execucao"]["duracao_min"]}
+
+
+def g(m, r):
+    return MET[(m, r)]["gini"]
+
+
+def secao_resumo():
+    h = cartoes([
+        ("Linhas na bronze", compacto(LINHAS_BRONZE), "17 fontes do Kaggle"),
+        ("População", num(POP), "1 linha por case_id"),
+        ("Features point-in-time", num(N_FEAT), f"{compacto(DESC)} registros futuros descartados"),
+        ("Variáveis no scorecard", str(N_VARS), f"funil de {num(len(F3['funil']))} features"),
+        ("Gini no holdout (2020)", num(g('scorecard', 'OOT'), 3), f"XGBoost: {num(g('xgboost', 'OOT'), 3)}"),
+        ("Tempo de processamento", f"{num(sum(T.values()), 0)} min", "fases 1 a 3, serverless"),
+    ])
+    h += f"""<p>A V2 refaz o TCC <em>Análise Comportamental de Clientes usando Big Data</em> sobre o Databricks, do parquet do Kaggle ao modelo
+registrado, em quatro fases executadas como Jobs serverless definidos em bundle. Cada fase tem um relatório descritivo, um grafo
+interativo e um arquivo Excalidraw em <code>Projeto_V2/documentacao/</code>.</p>
+<ul>
+<li><strong>Fase 1</strong>: 17 fontes viraram tabelas gerenciadas no Unity Catalog ({num(LINHAS_BRONZE)} linhas, conferidas contra a origem);
+a população ({num(POP)} casos) ganhou uma partição DES/OOS/OOT determinística; o perfil de todas as {num(len(F1['colunas']))} variáveis
+revelou datas de consulta, sentinelas, fontes que mudam de cobertura e o deslocamento de até 14 dias.</li>
+<li><strong>Fase 2</strong>: um pipeline declarativo (Lakeflow) gera {len(F2['conjuntos'])} conjuntos de features com corte temporal; {pct(DESC / TOTAL_HIST, 1)}
+dos registros de histórico tinham data na decisão ou depois e foram descartados.</li>
+<li><strong>Fase 3</strong>: funil de seleção só em DES, scorecard WoE com {N_VARS} variáveis (<code>@champion</code>) e XGBoost (<code>@challenger</code>),
+registrados no MLflow/Unity Catalog e avaliados no holdout de 2020: Gini {num(g('scorecard', 'OOT'), 3)} (scorecard) e {num(g('xgboost', 'OOT'), 3)} (XGBoost).</li>
+<li><strong>Fase 4</strong>: execução ponta a ponta, dashboard de acompanhamento e esta consolidação.</li>
+</ul>"""
+    return h
+
+
+def secao_arquitetura():
+    camadas = [
+        ("<code>workspace.tcc_bronze</code>", "17 tabelas, uma por fonte", "Fase 1", "datas em DATE, comentários do dicionário, liquid clustering"),
+        ("<code>workspace.tcc_silver</code>", "<code>spine</code> + 15 <code>features_*</code>", "Fases 1 e 2", "1 linha por case_id; features são materialized views"),
+        ("<code>workspace.tcc_gold</code>", "<code>base_features</code>, <code>base_woe</code>, <code>dados_com_score</code>", "Fases 2 e 3", "base de modelagem, WoE e escores"),
+        ("<code>workspace.tcc_ml</code>", "contrato, dicionário, binning, funil, coeficientes, modelos", "Fases 2 e 3", "decisões e modelos registrados"),
+        ("<code>workspace.tcc_relatorios</code>", "inventário, perfis, validações, métricas, PSI/CSI, calibração, faixas", "Fases 1 a 3", "fonte das tabelas do TCC e do dashboard"),
+    ]
+    jobs = [
+        ("<code>tcc_v2_fase1</code>", "preparar → ingestão (for_each × 17) → validar → spine → perfil", f"{num(T['f1'], 1)} min"),
+        ("<code>tcc_v2_fase2</code>", "contrato → pipeline declarativo (15 views + gold) → validar → perfil", f"{num(T['f2'], 1)} min"),
+        ("<code>tcc_v2_fase3</code>", "binning e funil → modelos (MLflow/UC) → avaliação", f"{num(T['f3'], 1)} min"),
+        ("<code>tcc_v2_ponta_a_ponta</code>", "dispara as fases 1, 2 e 3 em sequência (run_job_task)",
+         f"{num(F4['ponta_a_ponta']['duracao_min'], 1)} min" if F4.get("ponta_a_ponta") else "—"),
+    ]
+    painel = F4.get("dashboard", {})
+    return f"""<h3>Camadas no Unity Catalog</h3>
+{tabela(["Schema", "Conteúdo", "Produzido por", "Observação"], camadas)}
+<h3>Jobs (bundle <code>databricks.yml</code> + <code>resources/</code>)</h3>
+{tabela(["Job", "Tasks", "Duração medida"], jobs, numericas=[2])}
+<h3>Dashboard</h3>
+<p>{('AI/BI dashboard <strong>' + e(painel.get('nome', '')) + '</strong>: ' + f'<a href="{painel["url"]}">{painel["url"]}</a>' + ' (definido no bundle, sobre as tabelas de <code>tcc_relatorios</code>).') if painel.get('url') else 'Ver <code>Projeto_V2/dashboard/</code>.'}</p>
+<h3>Documentação por fase</h3>
+{tabela(["Fase", "Relatório", "Grafo", "Excalidraw"], [
+        (str(i), f"<code>fase_{i}/fase{i}_relatorio{'_final' if i == 4 else ''}.html</code>", f"<code>fase_{i}/fase{i}_grafo.html</code>",
+         f"<code>fase_{i}/fase{i}_grafo.excalidraw</code>") for i in (1, 2, 3, 4)])}"""
+
+
+def secao_v1v2():
+    linhas = [
+        ("DS-01", "Grão: base de modelagem com 3,28 mi linhas para 1,53 mi casos; split por linha",
+         f"Spine com 1 linha por case_id; toda base nasce de LEFT JOIN a partir dela; validado em cada fase ({num(POP)} = casos distintos)."),
+        ("DS-02", "Vazamento: features ancoradas no fim do mês, eventos depois da decisão",
+         f"Corte temporal por âncora e por coluna; {num(DESC)} registros descartados; nenhuma feature 'dias desde' &lt; 1."),
+        ("DS-03", "Binning, IV e seleção na base inteira",
+         "Funil e binning ajustados só em DES; estabilidade medida dentro de 2019; OOT intocado."),
+        ("DS-04/05", "Sem OOT; randomSplit por linha; DES/OOS descartado",
+         "Partição DES/OOS/OOT por hash gravada na spine; avaliação no holdout de 2020 (OOT_A e OOT_B)."),
+        ("DS-06", "37,8% dos casos sem features (Missing codifica a safra)",
+         "Features para todas as safras; cobertura por safra medida (Fases 1 e 2) e CSI no holdout (Fase 3)."),
+        ("DS-07", "monotonic_trend='ascending' colapsava 167 de 234 variáveis",
+         "optbinning com 'auto_asc_desc' e bins ≥ 5%; fallback sem tendência registrado."),
+        ("DS-09", "Seleção calculada e não aplicada",
+         f"Funil codificado com etapa e motivo por variável (tcc_ml.funil_selecao): {FUNIL.get('no_scorecard', N_VARS)} no scorecard."),
+        ("ENG-01/02", "Linhagem quebrada; artefatos sem produtor",
+         "Toda tabela tem um produtor num Job versionado; execução ponta a ponta a partir do parquet."),
+        ("ENG-03", "Join que perdia as features de person",
+         "Join único da spine com os 15 conjuntos; flags tem__&lt;conjunto&gt;."),
+        ("ENG-15 a 20", "Releituras, toPandas/collect, loops pareados, 7 joins com checkpoint",
+         f"Uma agregação por fonte (pipeline), Arrow → Polars no driver só para o binning; fases 1–3 em {num(sum(T.values()), 0)} min."),
+        ("ENG-26", "Modelo não persistido",
+         "pd_scorecard@champion e pd_xgboost@challenger no MLflow + Unity Catalog; o pyfunc reproduz o escore do Spark."),
+    ]
+    return f"""<p>Os problemas mais graves do catálogo de 72 itens (<code>TCC_Recomendacoes_Melhorias.md</code> da V1) e como a V2 os resolveu,
+com a evidência que está nas tabelas e relatórios.</p>
+{tabela(["ID", "Problema na V1", "Como a V2 resolveu (evidência)"], linhas)}
+<h3>Resultado</h3>
+{tabela(["", "V1", "V2 (scorecard)", "V2 (XGBoost)"], [
+        ("AUC / Gini", "AUC treino 0,624 (Gini 0,248)", f"Gini OOT {num(g('scorecard', 'OOT'), 3)} · OOS {num(g('scorecard', 'OOS'), 3)}",
+         f"Gini OOT {num(g('xgboost', 'OOT'), 3)} · OOS {num(g('xgboost', 'OOS'), 3)}"),
+        ("KS", "0,178 (teste aleatório)", f"OOT {num(MET[('scorecard', 'OOT')]['ks'], 3)}", f"OOT {num(MET[('xgboost', 'OOT')]['ks'], 3)}"),
+        ("Validação", "randomSplit por linha, com vazamento", "holdout fora do tempo, sem vazamento", "holdout fora do tempo, sem vazamento"),
+        ("Estabilidade (competição)", "não medida", num(EST[('scorecard', 'OOT (holdout)')]['metrica'], 3), num(EST[('xgboost', 'OOT (holdout)')]['metrica'], 3)),
+    ])}
+<p class="sub">Os números da V1 não são comparáveis (grão errado, vazamento, avaliação aleatória). A comparação honesta é a da V2 entre os dois modelos, no holdout.</p>"""
+
+
+def secao_achados():
+    return f"""<ol>
+<li><strong>Datas de consulta</strong> (<code>recorddate</code>, <code>responsedate_*</code>…) ficam sempre 0 a +14 dias depois da decisão: descartadas como
+metadado (Fase 1 → regra da Fase 2).</li>
+<li><strong>Deslocamento de até 14 dias</strong> entre as datas da base e a decisão: corte estrito (&lt;), conservador.</li>
+<li><strong>Bureau A</strong> mistura contrato ativo e encerrado na mesma linha e o dicionário descreve as datas de início ao contrário do dado:
+âncora unificada (739D, senão 181D).</li>
+<li><strong>Pares ano/mês do bureau A</strong> trocados em relação ao dicionário, verificados pela coocorrência de não nulos: (1139T, 158T) e (507T, 706T).</li>
+<li><strong>Registros fiscais</strong>: três provedores em períodos diferentes; A e C têm a mesma escala e foram unificados; B (só 2020) ficou à parte.
+Mesmo assim a cobertura de <code>fiscal_ac</code> cai no OOT_B — visível no CSI.</li>
+<li><strong>Sentinelas</strong>: <code>a55475b1</code> (desconhecido), datas 1900/2098, valores em cirílico em <code>credit_bureau_b_1</code> (tratados nos nomes de feature).</li>
+<li><strong>Presença na fonte já separa risco</strong> (bureau B: taxa de maus em DES de 6,1% com registro contra 3,0% sem).</li>
+<li><strong>OOT_A é o período mais arriscado</strong> (4,41% de maus) e OOT_B o mais benigno (2,19%): a ordenação se mantém, o nível da PD não.</li>
+</ol>"""
+
+
+def secao_skills():
+    return """<table><tbody>
+<tr><td><strong>credit-analytics</strong></td><td>Definições de AUC (Mann-Whitney), Gini, KS, PSI por decis e tabela de calibração adotadas em
+<code>tcc_metricas.py</code>, com o formato de documentação do pacote (o que mede, como ler, armadilhas, pergunta de comitê) e testes contra o sklearn.</td></tr>
+<tr><td><strong>data-science</strong></td><td>Contrato de amostras (ajuste, validação, holdout intocado), WoE = ln(%bons/%maus), limites de IV e PSI, IC por bootstrap,
+calibração (slope/intercept, Hosmer-Lemeshow), mínimo de 100 casos por faixa, direção da escala em toda tabela; checagens gravadas em
+<code>tcc_relatorios.checagens_modelo</code>.</td></tr>
+<tr><td><strong>revisor</strong></td><td>Revisão de correção com contexto limpo antes da execução da Fase 3: 6 apontamentos (1 derrubaria o job, 5 mudariam números),
+todos corrigidos e registrados no histórico do git.</td></tr>
+<tr><td><strong>Plugin Databricks</strong></td><td>Bundles, Jobs (for_each, run_job_task, repair run), pipeline declarativo, MLflow + Unity Catalog e dashboard AI/BI.</td></tr>
+</tbody></table>"""
+
+
+def secao_reproduzir():
+    return """<pre><code># na pasta Databricks/ (CLI da extensão do VS Code, perfil DEFAULT)
+databricks bundle validate --strict -t dev -p DEFAULT
+databricks bundle deploy -t dev -p DEFAULT
+databricks bundle run tcc_v2_ponta_a_ponta -t dev -p DEFAULT   # Fase 1 -> 2 -> 3 a partir do parquet do Kaggle
+
+# documentação (Python 3.12+, só stdlib para gerar; exportar precisa do workspace)
+py -3.12 Projeto_V2/documentacao/_gerador/exportar_fase1.py && py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase1.py
+py -3.12 Projeto_V2/documentacao/_gerador/exportar_fase2.py && py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase2.py
+py -3.12 Projeto_V2/documentacao/_gerador/exportar_fase3.py && py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase3.py
+py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase4.py
+
+# testes locais
+py -3.12 tests/test_tcc_config.py && py -3.12 tests/test_tcc_metricas.py</code></pre>"""
+
+
+def secao_proximos():
+    return """<ul>
+<li><strong>Texto do TCC</strong>: metodologia (spine, point-in-time, partição), funil, scorecard (coeficientes e binning da Fase 3), resultados no
+holdout com IC, estabilidade por semana, calibração e limitações. As tabelas estão em <code>tcc_relatorios</code>.</li>
+<li><strong>Variável de sexo no scorecard</strong> (<code>pe__sex_738L</code>): entrou pelo critério estatístico; reajustar sem ela e
+reportar o efeito no Gini do holdout, por equidade.</li>
+<li><strong>Recalibração de nível</strong> para a safra-alvo (intercepto), mantendo a ordenação.</li>
+<li><strong>Yggdrasil</strong> (skill data-science): avaliar quando houver runtime com MLflow &lt; 3, ou isolar num job com ambiente próprio.</li>
+<li><strong>Monotonicidade no XGBoost</strong> e comparação de KS no holdout, como a skill pede para boosting em comitê.</li>
+<li><strong>Repositório</strong>: o GitHub da V2 está privado; decidir o que publicar (sem material de terceiros).</li>
+</ul>"""
+
+
+def gerar_relatorio():
+    secoes = [
+        ("resumo", "1. Resumo do projeto", secao_resumo()),
+        ("arquitetura", "2. Arquitetura entregue", secao_arquitetura()),
+        ("v1v2", "3. V1 × V2", secao_v1v2()),
+        ("achados", "4. Achados dos dados que viraram decisões", secao_achados()),
+        ("skills", "5. Skills e ferramentas aplicadas", secao_skills()),
+        ("reproduzir", "6. Como reproduzir tudo", secao_reproduzir()),
+        ("proximos", "7. Próximos passos", secao_proximos()),
+    ]
+    PASTA.mkdir(exist_ok=True)
+    (PASTA / "fase4_relatorio_final.html").write_text(
+        pagina("TCC V2 — relatório final", "Risco de crédito (Home Credit) no Databricks: do parquet ao modelo registrado, avaliado fora do tempo.", secoes),
+        encoding="utf-8")
+
+
+def gerar_grafo():
+    k = No("kaggle", "Parquet do Kaggle", ["Volume v2_projeto", f"{compacto(LINHAS_BRONZE)} linhas"], "fonte", "<p>Home Credit – Credit Risk Model Stability.</p>")
+    cfg = No("cfg", "Bundle + tcc_config.py", ["4 Jobs, 1 pipeline", "1 dashboard"], "config", "<p>Tudo versionado no git.</p>")
+    f1 = Grupo("f1", "Fase 1 · tcc_v2_fase1", [
+        No("f1a", "Ingestão e validação", ["17 fontes · for_each"], "task", "<p>Bronze conferida contra a origem.</p>"),
+        No("f1b", "Spine + partição", [f"{num(POP)} casos"], "task", "<p>DES/OOS/OOT por hash.</p>"),
+        No("f1c", "Perfil da bronze", [f"{num(len(F1['colunas']))} variáveis"], "task", "<p>Relatório da Fase 1.</p>"),
+    ], "task")
+    f2 = Grupo("f2", "Fase 2 · tcc_v2_fase2", [
+        No("f2a", "Contrato (DES)", [f"{len(F2['contrato'])} colunas"], "task", "<p>Decisão por coluna.</p>"),
+        No("f2b", "Pipeline declarativo", [f"{len(F2['conjuntos'])} views · {num(N_FEAT)} features"], "pipeline", "<p>Corte temporal e janelas.</p>"),
+        No("f2c", "Validação e perfil", [f"{len(F2['validacao'])} checagens"], "task", "<p>Relatório da Fase 2.</p>"),
+    ], "pipeline")
+    f3 = Grupo("f3", "Fase 3 · tcc_v2_fase3", [
+        No("f3a", "Binning e funil (DES)", [f"{FUNIL.get('no_scorecard', N_VARS)} no scorecard"], "task", "<p>optbinning + funil.</p>"),
+        No("f3b", "Modelos", ["scorecard + XGBoost"], "task", "<p>MLflow + UC.</p>"),
+        No("f3c", "Avaliação", ["holdout 2020"], "task", "<p>Relatório da Fase 3.</p>"),
+    ], "task")
+    uc = Grupo("uc", "Unity Catalog", [
+        No("bronze", "tcc_bronze", ["17 tabelas"], "bronze", ""),
+        No("silver", "tcc_silver", ["spine + 15 views"], "silver", ""),
+        No("gold", "tcc_gold", ["base, WoE, escores"], "gold", ""),
+        No("ml", "tcc_ml", ["contrato, funil, modelos"], "relatorio", ""),
+        No("rel", "tcc_relatorios", ["métricas e perfis"], "relatorio", ""),
+    ], "silver")
+    r1 = No("r1", "pd_scorecard @champion", [f"Gini OOT {num(g('scorecard', 'OOT'), 3)}", f"{N_VARS} variáveis"], "resultado", "")
+    r2 = No("r2", "pd_xgboost @challenger", [f"Gini OOT {num(g('xgboost', 'OOT'), 3)}"], "resultado", "")
+    dash = No("dash", "Dashboard AI/BI", ["estabilidade, faixas,", "calibração"], "resultado", "")
+    docs = No("docs", "Documentação", ["4 relatórios, 4 grafos,", "4 excalidraws"], "config", "")
+    colunas = [("Entrada", [k, cfg]), ("Fases (Jobs)", [f1, f2, f3]), ("Unity Catalog", [uc]), ("Entregas", [r1, r2, dash, docs])]
+    arestas = [
+        Aresta("f1", "f2", "dep"), Aresta("f2", "f3", "dep"), Aresta("kaggle", "f1"), Aresta("cfg", "f1"),
+        Aresta("f1", "bronze"), Aresta("f1", "silver"), Aresta("f2", "silver"), Aresta("f2", "gold"), Aresta("f3", "gold"),
+        Aresta("f3", "ml"), Aresta("f3", "rel"), Aresta("ml", "r1"), Aresta("ml", "r2"), Aresta("rel", "dash"), Aresta("rel", "docs"),
+    ]
+    gr = Grafo("TCC V2 — pipeline completo", f"Do parquet do Kaggle ao modelo registrado: três Jobs serverless encadeados ({num(sum(T.values()), 0)} min), "
+               "cinco schemas no Unity Catalog, dois modelos no MLflow e um dashboard.", colunas, arestas,
+               rodape="Relatório final: fase4_relatorio_final.html. Detalhes de cada fase em fase_1/, fase_2/ e fase_3/.")
+    gr.html(PASTA / "fase4_grafo.html")
+    gr.excalidraw(PASTA / "fase4_grafo.excalidraw")
+
+
+if __name__ == "__main__":
+    gerar_relatorio()
+    gerar_grafo()
+    for nome in ("fase4_relatorio_final.html", "fase4_grafo.html", "fase4_grafo.excalidraw"):
+        print(f"{nome}: {(PASTA / nome).stat().st_size / 1024:.0f} KB")

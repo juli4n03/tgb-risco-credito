@@ -333,7 +333,15 @@ aplica os bins e o WoE e devolve a PD; antes do registro, o notebook confere que
 
 
 def secao_limitacoes():
-    return """<ul>
+    sensiveis = [c for c in COEF if "sex" in c["feature"].lower() or "gender" in c["feature"].lower()]
+    alerta = ""
+    if sensiveis:
+        alerta = ("<div class='caixa'><p><strong>Variável sensível no scorecard.</strong> "
+                  + ", ".join(f"<code>{c['feature']}</code> (β = {num(c['coef'], 3)}, IV {num(c['iv'], 3)})" for c in sensiveis)
+                  + " entrou pelo critério estatístico. Usar sexo em decisão de crédito levanta questões de equidade e de"
+                  " regulação (discriminação). A variável foi mantida para que a decisão seja explícita: para o texto do TCC,"
+                  " recomenda-se reajustar sem ela e reportar a diferença de Gini no holdout.</p></div>")
+    return alerta + """<ul>
 <li><strong>Nível da PD por safra</strong>: o modelo é calibrado em 2019; o OOT_A tem taxa de maus mais alta e o OOT_B mais baixa. A
 ordenação (Gini) é o que se compara entre períodos; o nível pede recalibração periódica.</li>
 <li><strong>Fontes que mudam no tempo</strong>: registros fiscais e detalhes de pessoa mudam de cobertura em 2020 (ver CSI); o funil

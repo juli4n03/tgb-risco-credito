@@ -16,6 +16,10 @@ variables:
   prefixo_schema:
     description: Prefixo dos schemas das camadas (tcc_bronze, tcc_silver, ...)
     default: tcc
+  warehouse_id:
+    description: SQL warehouse do dashboard
+    lookup:
+      warehouse: Serverless Starter Warehouse
 
 # Material da V1 e planilhas não precisam ir para o workspace
 # (o que está no .gitignore, como o PDF e o .venv, já fica de fora).
