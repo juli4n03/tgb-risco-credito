@@ -368,6 +368,100 @@ def secao_registro():
 aplica os bins e o WoE e devolve a PD; antes do registro, o notebook confere que ele reproduz o escore calculado no Spark (diferença máxima
 &lt; 1e-9). Uso: <code>mlflow.pyfunc.load_model("models:/workspace.tcc_ml.pd_scorecard@champion")</code>.</p>"""
 
+SEXO, IDADE = "pe__sex_738L", "pe__birth_259D__dias_desde"
+
+
+def _bins(feature):
+    """Bins do binning ótimo (DES) com casos, maus, taxa de maus e WoE, sem as linhas vazias de nulo/outros."""
+    r = REGRAS[feature]
+    cont = [c for c in json.loads(r["contagens"]) if sum(c)]
+    woe = json.loads(r["woe"])
+    rot = json.loads(r["splits"])
+    if r["tipo"] == "numerica":   # dias desde o nascimento -> anos
+        anos = [x / 365.25 for x in rot]
+        rot = ([f"até {num(anos[0], 1)}"] + [f"{num(a, 1)} a {num(b, 1)}" for a, b in zip(anos, anos[1:])]
+               + [f"mais de {num(anos[-1], 1)}"])
+    else:
+        rot = [", ".join(g) for g in rot]
+    return [(rot[i], bons + maus, maus, maus / (bons + maus), woe[i]) for i, (bons, maus) in enumerate(cont)]
+
+
+def _posicao(feature):
+    """Posição da variável na importância de cada boosting (None = fora das 150 candidatas)."""
+    pos = {}
+    for chave, imp in (("importancia_xgb", "shap_medio_abs"), ("importancia_adicionais", "importancia")):
+        por_mod = defaultdict(list)
+        for x in D.get(chave, []):
+            por_mod[x["modelo"]].append(x)
+        for m, xs in por_mod.items():
+            xs.sort(key=lambda x: -(x[imp] or 0))
+            pos[m] = next((i + 1 for i, x in enumerate(xs) if x["feature"] == feature), None)
+    return pos
+
+
+def secao_sensiveis():
+    if SEXO not in REGRAS or IDADE not in REGRAS:
+        return ""
+    coef = {c["feature"]: c for c in COEF}
+    pos_sexo, pos_idade = _posicao(SEXO), _posicao(IDADE)
+    boost = [m for m in MODELOS if m != "scorecard"]
+    b_sexo, b_idade = _bins(SEXO), _bins(IDADE)
+    cab = ["Bin", "Casos (DES)", "Maus", "Taxa de maus", "WoE"]
+
+    def linhas_bins(bins):
+        return [(e(r), num(n), num(mau), pct(t, 2), num(w, 3)) for r, n, mau, t, w in bins]
+
+    def no_sc(f):
+        if f not in coef:
+            return "fora do scorecard"
+        c = coef[f]
+        return f"no scorecard (β = {num(c['coef'], 3)}, p = {num(c['p_valor'], 4)}, VIF {num(c['vif'], 2)})"
+
+    def pos_txt(pos):
+        return "; ".join(f"{NOME[m]}: {('#' + str(pos[m]) + ' de 150') if pos.get(m) else 'não usa'}" for m in boost if m in pos)
+
+    min_reajuste = DUR.get("binning_selecao", 0) + DUR.get("modelos", 0) + DUR.get("avaliacao", 0)
+    return f"""<p>Duas variáveis do scorecard descrevem a pessoa, e não o comportamento de crédito: sexo e idade. A decisão sobre elas é de
+política, não só estatística, e fica registrada aqui com os números que a sustentam.</p>
+{tabela(["Variável", "IV (DES)", "PSI 2019-S1 × S2", "Scorecard", "Posição na importância dos boostings"], [
+        (f"<code>{SEXO}</code> (sexo)", num(REGRAS[SEXO]['iv'], 3), num(REGRAS[SEXO]['psi_s1_s2'], 4), no_sc(SEXO), pos_txt(pos_sexo)),
+        (f"<code>{IDADE}</code> (idade)", num(REGRAS[IDADE]['iv'], 3), num(REGRAS[IDADE]['psi_s1_s2'], 4), no_sc(IDADE), pos_txt(pos_idade)),
+    ], numericas=[1, 2])}
+<h3>Sexo: bins em DES</h3>
+{tabela(cab, linhas_bins(b_sexo), numericas=[1, 2, 3, 4], classe="compacta")}
+<h3>Idade (anos): bins em DES</h3>
+{tabela(cab, linhas_bins(b_idade), numericas=[1, 2, 3, 4], classe="compacta")}
+<h3>Sexo: problema e decisão</h3>
+<ul>
+<li><strong>Por que é um problema.</strong> Sexo não causa risco: carrega diferenças de renda, ocupação e produto. Usá-lo dá escores
+diferentes a duas pessoas com o mesmo perfil financeiro só pelo sexo — discriminação direta, mesmo quando, como aqui, favorece as
+mulheres (taxa de maus {pct(b_sexo[0][3], 1)} em {e(b_sexo[0][0])} contra {pct(b_sexo[1][3], 1)} em {e(b_sexo[1][0])}). A Lei do Cadastro Positivo
+(Lei 12.414/2011, art. 3º, §3º) proíbe anotar informações sensíveis, entre elas o sexo, em bancos de dados de crédito; a LGPD tem o
+princípio da não discriminação (art. 6º, IX) e o direito de revisão de decisões automatizadas (art. 20); nos EUA a ECOA proíbe o uso de
+sexo, e o AI Act europeu classifica o scoring de crédito como alto risco.</li>
+<li><strong>Onde ela está.</strong> Só no scorecard. Os boostings usam as 150 variáveis de maior IV aprovadas até a etapa 5, e o sexo
+(IV {num(REGRAS[SEXO]['iv'], 3)}) fica fora desse corte: nenhum dos {len(boost)} modelos de boosting/EBM a usa.</li>
+<li><strong>Decisão (16/10/2026): mantida por ora.</strong> O TCC compara metodologias sobre a base pública do Kaggle; a variável fica
+visível e documentada em vez de removida em silêncio. Para uso real, ou para o texto final, o recomendado é reajustar sem ela e reportar
+a diferença de Gini no holdout.</li>
+<li><strong>Custo do reajuste.</strong> Como só o scorecard muda: excluir a variável por política no funil (<code>tcc_config.py</code>),
+rodar <code>08_binning_selecao</code> → <code>09_modelos</code> → <code>10_avaliacao</code> (≈ {num(min_reajuste, 0)} min no serverless pelos
+tempos medidos) e documentar — cerca de 1h30 no total. Os boostings saem iguais (mesmas 150 variáveis, mesmas sementes) e os modelos
+adicionais não precisam rodar de novo. A eliminação para trás pode trocar outra variável além do sexo; com IV de
+{num(REGRAS[SEXO]['iv'], 3)}, a queda esperada de Gini é pequena, mas só a execução mede.</li>
+</ul>
+<h3>Idade: por que fica</h3>
+<ul>
+<li>O risco cai de forma monotônica com a idade (taxa de maus de {pct(b_idade[0][3], 1)} no bin mais jovem a {pct(b_idade[-1][3], 1)}
+no mais velho), com leitura econômica: estabilidade, tempo de histórico, fase da carreira. É variável usual em scorecards e está entre
+as seis mais importantes de todos os boostings.</li>
+<li>O cuidado legal é com idosos: o Estatuto da Pessoa Idosa (Lei 10.741/2003, art. 96) pune dificultar o acesso a operações bancárias
+por causa da idade. Aqui a idade alta <strong>melhora</strong> o escore (WoE {num(b_idade[-1][4], 3)} no último bin), e a restrição
+monotônica dos boostings mantém esse sentido: a variável não penaliza idosos.</li>
+<li>Os jovens são penalizados (WoE {num(b_idade[0][4], 3)} no primeiro bin): reflete histórico curto e risco observado, e fica
+declarado como limitação.</li>
+</ul>"""
+
 
 def secao_limitacoes():
     sensiveis = [c for c in COEF if "sex" in c["feature"].lower() or "gender" in c["feature"].lower()]
@@ -375,15 +469,16 @@ def secao_limitacoes():
     if sensiveis:
         alerta = ("<div class='caixa'><p><strong>Variável sensível no scorecard.</strong> "
                   + ", ".join(f"<code>{c['feature']}</code> (β = {num(c['coef'], 3)}, IV {num(c['iv'], 3)})" for c in sensiveis)
-                  + " entrou pelo critério estatístico. Usar sexo em decisão de crédito levanta questões de equidade e de"
-                  " regulação (discriminação). A variável foi mantida para que a decisão seja explícita: para o texto do TCC,"
-                  " recomenda-se reajustar sem ela e reportar a diferença de Gini no holdout.</p></div>")
+                  + " entrou pelo critério estatístico e foi mantida por decisão explícita; análise, base legal e custo do reajuste"
+                  " na seção de variáveis sensíveis.</p></div>")
     return alerta + """<ul>
 <li><strong>Nível da PD por safra</strong>: o modelo é calibrado em 2019; o OOT_A tem taxa de maus mais alta e o OOT_B mais baixa. A
 ordenação (Gini) é o que se compara entre períodos; o nível pede recalibração periódica.</li>
 <li><strong>Fontes que mudam no tempo</strong>: registros fiscais e detalhes de pessoa mudam de cobertura em 2020 (ver CSI); o funil
 só olha 2019 para não usar o holdout.</li>
-<li><strong>XGBoost</strong>: tuning e early stopping na OOS (declarado); a comparação justa é no OOT. Monotonicidade não foi imposta.</li>
+<li><strong>Boostings</strong>: tuning e early stopping na OOS (declarado); a comparação justa é no OOT. O XGBoost sem restrição não tem
+monotonicidade (é a referência); o desafiante e o LightGBM têm.</li>
+<li><strong>Jovens</strong> recebem escore pior pela idade (risco observado, histórico curto); declarado na seção de variáveis sensíveis.</li>
 <li><strong>Deslocamento de até 14 dias</strong> entre datas da base e a decisão (Fase 1): o corte estrito pode descartar eventos que,
 na realidade, eram anteriores à decisão — escolha conservadora.</li>
 </ul>"""
@@ -524,6 +619,7 @@ def gerar_relatorio():
         ("checagens", "Checagens", secao_checagens()),
         ("yggdrasil", "Verificação cruzada com a skill data-science (Yggdrasil)", secao_yggdrasil()),
         ("registro", "MLflow e Unity Catalog", secao_registro()),
+        ("sensiveis", "Variáveis sensíveis: sexo e idade", secao_sensiveis()),
         ("limitacoes", "Limitações", secao_limitacoes()),
         ("reproduzir", "Como reproduzir", secao_reproduzir()),
     ]

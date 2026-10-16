@@ -42,6 +42,8 @@ databricks bundle run tcc_v2_ponta_a_ponta -t dev -p DEFAULT   # Fase 1 -> 2 -> 
 ```
 
 Plano e diagnóstico: [`Projeto_V2/_avancos/README_2026-10-15_Plano_V2.md`](Projeto_V2/_avancos/README_2026-10-15_Plano_V2.md).
+Decisão sobre variáveis sensíveis (sexo mantido por ora no scorecard; idade mantida):
+[`Projeto_V2/_avancos/README_2026-10-16_Variaveis_Sensiveis.md`](Projeto_V2/_avancos/README_2026-10-16_Variaveis_Sensiveis.md).
 As seções abaixo descrevem a primeira versão da V2 (etapas `01_` a `06_01_`), mantida como referência.
 
 ---

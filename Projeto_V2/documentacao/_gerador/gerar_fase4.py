@@ -276,8 +276,10 @@ def secao_proximos():
     return """<ul>
 <li><strong>Texto do TCC</strong>: metodologia (spine, point-in-time, partição), funil, scorecard (coeficientes e binning da Fase 3), resultados no
 holdout com IC, estabilidade por semana, calibração e limitações. As tabelas estão em <code>tcc_relatorios</code>.</li>
-<li><strong>Variável de sexo no scorecard</strong> (<code>pe__sex_738L</code>): entrou pelo critério estatístico; reajustar sem ela e
-reportar o efeito no Gini do holdout, por equidade.</li>
+<li><strong>Variável de sexo no scorecard</strong> (<code>pe__sex_738L</code>): entrou pelo critério estatístico e foi <strong>mantida por
+decisão de 16/10/2026</strong>. Ela só está no scorecard (fora das 150 variáveis dos boostings). Para o texto final, reajustar o scorecard sem
+ela e reportar o efeito no Gini do holdout (cerca de 1h30; análise e base legal na seção de variáveis sensíveis do relatório da Fase 3).
+A idade fica: risco monotônico, sem penalizar idosos.</li>
 <li><strong>Recalibração de nível</strong> para a safra-alvo (intercepto), mantendo a ordenação: a PD média dos modelos fica abaixo da taxa de
 maus no OOT_A e acima no OOT_B. O CatBoost mostra o custo disso: ganha do scorecard em cada período separado e perde no agregado.</li>
 <li><strong>Skill data-profiler</strong>: incluir <code>polars&lt;2</code> no <code>restricoes.txt</code> (decisão sua, no repositório das skills).</li>
