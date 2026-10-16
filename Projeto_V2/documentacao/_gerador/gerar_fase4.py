@@ -155,6 +155,47 @@ Mesmo assim a cobertura de <code>fiscal_ac</code> cai no OOT_B — visível no C
 </ol>"""
 
 
+REPRO = json.loads((DOC / "fase_4" / "reprodutibilidade.json").read_text(encoding="utf-8")) if (DOC / "fase_4" / "reprodutibilidade.json").exists() else None
+
+
+def secao_reprodutibilidade():
+    pp = F4.get("ponta_a_ponta")
+    h = ""
+    if pp:
+        h += f"""<h3>Execução ponta a ponta</h3>
+<p>Job <code>tcc_v2_ponta_a_ponta</code>, run <code>{pp['run_id']}</code> em {pp['inicio'][:16].replace('T', ' ')} UTC: as três fases a partir do
+parquet do Kaggle em <strong>{num(pp['duracao_min'], 1)} min</strong>, com sucesso.</p>
+{tabela(["Task", "Estado", "Duração"], [(f"<code>{t['task']}</code>", t['estado'], f"{num(t['duracao_min'], 1)} min") for t in pp['tasks']], numericas=[2])}"""
+    reex = F4.get("metricas_reexecucao")
+    original = DOC / "fase_4" / "dados_fase3_original.json"   # Fase 3 como documentada antes da reexecução
+    if reex and original.exists():
+        antes = {(m["modelo"], m["recorte"]): m for m in json.loads(original.read_text(encoding="utf-8"))["metricas"]}
+        h += f"""<h3>O que a reexecução revelou</h3>
+<p>Comparando a execução ponta a ponta com a Fase 3 documentada: o XGBoost reproduziu (diferenças de Gini abaixo de 0,001), mas o scorecard
+mudou — duas das 25 variáveis foram trocadas e o Gini no holdout passou de {num(antes[('scorecard', 'OOT')]['gini'], 3)} para
+{num(next(m['gini'] for m in reex if m['modelo'] == 'scorecard' and m['recorte'] == 'OOT'), 3)}. O binning era idêntico (mesmos IV); a diferença
+vinha da etapa 6: a amostra usada para medir a correlação entre WoE era tirada com <code>DataFrame.sample(seed)</code>, que depende do
+particionamento — e o particionamento do serverless muda entre execuções. Correlações perto do corte de 0,70 decidiam diferente e a
+eliminação para trás seguia outro caminho.</p>
+<p><strong>Correção</strong>: amostra por hash do <code>case_id</code> (mesmo princípio da partição da spine) e leituras para o driver ordenadas
+por <code>case_id</code> (a subamostragem do XGBoost depende da ordem das linhas).</p>
+{tabela(["Modelo", "Recorte", "Gini (Fase 3)", "Gini (ponta a ponta, antes da correção)", "Diferença"],
+        [(m["modelo"], m["recorte"], num(antes[(m['modelo'], m['recorte'])]['gini'], 4), num(m["gini"], 4),
+          num(m["gini"] - antes[(m['modelo'], m['recorte'])]['gini'], 4)) for m in reex], numericas=[2, 3, 4], classe="compacta")}"""
+    if REPRO:
+        a, b = REPRO["rodadas"]
+        ok = REPRO["mesmas_variaveis"] and REPRO["max_dif_gini"] < 1e-6
+        h += f"""<h3>Verificação depois da correção</h3>
+<div class="caixa {'ok' if ok else ''}"><p>Duas execuções seguidas do Job da Fase 3 (runs <code>{a['run_id']}</code> e <code>{b['run_id']}</code>):
+{'mesmas variáveis no scorecard' if REPRO['mesmas_variaveis'] else '<strong>variáveis diferentes</strong>'}; maior diferença de Gini entre as
+rodadas = {REPRO['max_dif_gini']:.2e}; maior diferença de coeficiente = {('%.2e' % REPRO['max_dif_coef']) if REPRO['max_dif_coef'] is not None else '—'};
+funil {'idêntico' if REPRO['mesmo_funil'] else 'diferente'}.</p></div>
+{tabela(["Modelo", "Recorte", "Gini rodada 1", "Gini rodada 2"],
+        [(x["modelo"], x["recorte"], num(x["gini"], 6), num(y["gini"], 6)) for x, y in zip(a["metricas"], b["metricas"])],
+        numericas=[2, 3], classe="compacta")}"""
+    return h or "<p>Execução ponta a ponta ainda não registrada.</p>"
+
+
 def secao_skills():
     return """<table><tbody>
 <tr><td><strong>credit-analytics</strong></td><td>Definições de AUC (Mann-Whitney), Gini, KS, PSI por decis e tabela de calibração adotadas em
@@ -203,9 +244,10 @@ def gerar_relatorio():
         ("arquitetura", "2. Arquitetura entregue", secao_arquitetura()),
         ("v1v2", "3. V1 × V2", secao_v1v2()),
         ("achados", "4. Achados dos dados que viraram decisões", secao_achados()),
-        ("skills", "5. Skills e ferramentas aplicadas", secao_skills()),
-        ("reproduzir", "6. Como reproduzir tudo", secao_reproduzir()),
-        ("proximos", "7. Próximos passos", secao_proximos()),
+        ("reprodutibilidade", "5. Reprodutibilidade", secao_reprodutibilidade()),
+        ("skills", "6. Skills e ferramentas aplicadas", secao_skills()),
+        ("reproduzir", "7. Como reproduzir tudo", secao_reproduzir()),
+        ("proximos", "8. Próximos passos", secao_proximos()),
     ]
     PASTA.mkdir(exist_ok=True)
     (PASTA / "fase4_relatorio_final.html").write_text(
