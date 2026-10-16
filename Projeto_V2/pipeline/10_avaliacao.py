@@ -45,11 +45,11 @@ catalogo = dbutils.widgets.get("catalogo")
 prefixo = dbutils.widgets.get("prefixo_schema")
 T = lambda camada, nome: cfg.tabela(camada, nome, catalogo, prefixo)  # noqa: E731
 agora = datetime.now(timezone.utc)
-MODELOS = {"scorecard": "pd_scorecard", "xgboost": "pd_xgboost"}
+MODELOS = {"scorecard": "pd_scorecard", "xgboost_mono": "pd_xgboost_mono", "xgboost": "pd_xgboost"}
 RECORTES = ["DES", "OOS", "OOT_A", "OOT_B", "OOT"]
 
 d = pl.from_arrow(spark.table(T("gold", "dados_com_score"))
-                  .select("case_id", "MONTH", "WEEK_NUM", "target", "periodo", "particao", "pd_scorecard", "pd_xgboost")
+                  .select("case_id", "MONTH", "WEEK_NUM", "target", "periodo", "particao", *MODELOS.values())
                   .toArrow())
 d = d.with_columns(pl.when(pl.col("particao") == "OOT").then(pl.col("periodo")).otherwise(pl.col("particao")).alias("recorte"))
 assert d.height == cfg.CASOS_TRAIN_BASE
@@ -233,6 +233,16 @@ checagens += [
     {"modelo": "scorecard", "checagem": "faixas_monotonicas_des", "valor": None,
      "ok": bool(np.all(np.diff(f_des["taxa_maus"].to_numpy()) > 0))},
 ]
+
+
+def ks(modelo, r):
+    return metricas.filter((pl.col("modelo") == modelo) & (pl.col("recorte") == r))["ks"][0]
+
+
+# Skill data-science: boosting só se o ganho de KS no holdout pagar a perda de interpretabilidade.
+for modelo in ("xgboost_mono", "xgboost"):
+    checagens.append({"modelo": modelo, "checagem": "ganho_ks_holdout_vs_scorecard",
+                      "valor": ks(modelo, "OOT") - ks("scorecard", "OOT"), "ok": bool(ks(modelo, "OOT") > ks("scorecard", "OOT"))})
 gravar(pl.DataFrame(checagens), "checagens_modelo", "TCC V2 - checagens da skill data-science sobre os modelos")
 print(pl.DataFrame(checagens))
 

@@ -31,8 +31,11 @@ MET = {(m["modelo"], m["recorte"]): m for m in D["metricas"]}
 CAL = {(c["modelo"], c["recorte"]): c for c in D["calibracao"]}
 EST = {(x["modelo"], x["recorte"]): x for x in D["estabilidade"]}
 PSI = {(p["modelo"], p["recorte"]): p["psi"] for p in D["psi"]}
-NOME = {"scorecard": "Scorecard (logística WoE)", "xgboost": "XGBoost"}
-COR = {"scorecard": "--serie-1", "xgboost": "--serie-2"}
+NOME = {"scorecard": "Scorecard (logística WoE)", "xgboost_mono": "XGBoost monotônico", "xgboost": "XGBoost sem restrição"}
+COR = {"scorecard": "--serie-1", "xgboost_mono": "--serie-2", "xgboost": "--serie-3"}
+# Desafiante: o XGBoost monotônico (skill data-science); dados antigos só têm o XGBoost sem restrição.
+MODELOS = [m for m in ("scorecard", "xgboost_mono", "xgboost") if m in MOD]
+DESAFIANTE = "xgboost_mono" if "xgboost_mono" in MOD else "xgboost"
 ETAPAS = [
     ("1_cobertura", "1. Cobertura em DES < 5%"),
     ("2_estabilidade_cobertura", "2. Cobertura instável 2019-S1 × S2"),
@@ -71,25 +74,27 @@ def secao_resumo():
     h = cartoes([
         ("Variáveis no scorecard", str(len(VARS)), f"de {num(len(FUNIL))} features avaliadas"),
         ("Gini OOT · scorecard", num(gini("scorecard", "OOT"), 3), f"IC 95% {ci('scorecard', 'OOT')}"),
-        ("Gini OOT · XGBoost", num(gini("xgboost", "OOT"), 3), f"IC 95% {ci('xgboost', 'OOT')}"),
-        ("KS OOT · scorecard", num(MET[('scorecard', 'OOT')]['ks'], 3), f"XGBoost: {num(MET[('xgboost', 'OOT')]['ks'], 3)}"),
-        ("Estabilidade (competição)", num(EST[('scorecard', 'OOT (holdout)')]['metrica'], 3), f"XGBoost: {num(EST[('xgboost', 'OOT (holdout)')]['metrica'], 3)}"),
+        (f"Gini OOT · {NOME[DESAFIANTE]}", num(gini(DESAFIANTE, "OOT"), 3), f"IC 95% {ci(DESAFIANTE, 'OOT')}"),
+        ("KS OOT · scorecard", num(MET[('scorecard', 'OOT')]['ks'], 3), f"{NOME[DESAFIANTE]}: {num(MET[(DESAFIANTE, 'OOT')]['ks'], 3)}"),
+        ("Estabilidade (competição)", num(EST[('scorecard', 'OOT (holdout)')]['metrica'], 3), f"{NOME[DESAFIANTE]}: {num(EST[(DESAFIANTE, 'OOT (holdout)')]['metrica'], 3)}"),
         ("Tempo do Job", f"{num(EXEC.get('duracao_tarefas_min', EXEC['duracao_min']), 1)} min", "binning + modelos + avaliação"),
     ])
     falhas = [c for c in D["checagens"] if not c["ok"]]
-    melhor = max(("scorecard", "xgboost"), key=lambda m: gini(m, "OOT"))
-    dif = gini("xgboost", "OOT") - gini("scorecard", "OOT")
+    melhor = max(MODELOS, key=lambda m: gini(m, "OOT"))
+    dif = gini(DESAFIANTE, "OOT") - gini("scorecard", "OOT")
+    sem_restricao = f" e o XGBoost sem restrição {num(gini('xgboost', 'OOT'), 3)}" if DESAFIANTE != "xgboost" else ""
     h += f"""<div class="caixa {'ok' if sc_ok else ''}"><p><strong>Checagens da skill <code>data-science</code>:</strong>
 {len(D['checagens']) - len(falhas)} de {len(D['checagens'])} passaram.
 {'Falharam: ' + ', '.join(f"<code>{c['modelo']}.{c['checagem']}</code>" for c in falhas) + ' (ver seção 9).' if falhas else ''}</p></div>
 <h3>Resultado</h3>
 <ul>
 <li><strong>O número do TCC é o do holdout (OOT, 2020)</strong>: o scorecard tem Gini {num(gini('scorecard', 'OOT'), 3)}
-(OOT_A {num(gini('scorecard', 'OOT_A'), 3)}, OOT_B {num(gini('scorecard', 'OOT_B'), 3)}) e o XGBoost
-{num(gini('xgboost', 'OOT'), 3)}. O {NOME[melhor]} discrimina melhor no holdout, com diferença de {num(abs(dif), 3)} ponto de Gini.</li>
+(OOT_A {num(gini('scorecard', 'OOT_A'), 3)}, OOT_B {num(gini('scorecard', 'OOT_B'), 3)}), o {NOME[DESAFIANTE]}
+{num(gini(DESAFIANTE, 'OOT'), 3)}{sem_restricao}. O {NOME[melhor]} discrimina melhor no holdout; o desafiante fica
+{num(abs(dif), 3)} ponto de Gini {'acima' if dif > 0 else 'abaixo'} do scorecard.</li>
 <li>O scorecard tem {len(VARS)} variáveis, todas com coeficiente negativo sobre o WoE (WoE alto = risco baixo), VIF ≤ 5 e p-valor
 ≤ 0,05. Ele é o modelo <code>@champion</code> no Unity Catalog porque o TCC é sobre regressão logística e cada pontuação é
-explicável; o XGBoost fica como <code>@challenger</code>.</li>
+explicável; o {NOME[DESAFIANTE]} fica como <code>@challenger</code>{' (a skill data-science pede boosting com monotonicidade para comitê) e o XGBoost sem restrição como referência (<code>@sem_restricao</code>)' if DESAFIANTE != 'xgboost' else ''}.</li>
 <li>Em DES o Gini do scorecard é {num(gini('scorecard', 'DES'), 3)} e na OOS {num(gini('scorecard', 'OOS'), 3)}
 ({'praticamente iguais: sem sinal de sobreajuste' if abs(gini('scorecard', 'DES') - gini('scorecard', 'OOS')) < 0.01 else 'diferença que indica algum sobreajuste'}).
 Da OOS para o OOT a variação é de {num(gini('scorecard', 'OOT') - gini('scorecard', 'OOS'), 3)}: é o efeito da mudança de período.</li>
@@ -198,23 +203,38 @@ o das categorias raras (&lt; 1%) ou não vistas em DES.</p>
 
 
 def secao_xgb():
-    imp = D["importancia_xgb"][:30]
+    todas = D["importancia_xgb"]
+    imp_d = [i for i in todas if i.get("modelo", "xgboost") == DESAFIANTE]
+    imp = imp_d[:30]
     graf = barras_horizontais([i["feature"] for i in imp], [i["shap_medio_abs"] for i in imp], "Importância SHAP",
                               fmt=lambda v: num(v, 4), cor="--serie-2")
-    m = MOD["xgboost"]
+    m = MOD[DESAFIANTE]
+    mono = ""
+    if DESAFIANTE == "xgboost_mono":
+        cont = Counter(i["monotonia"] for i in imp_d)
+        ref = MOD["xgboost"]
+        mono = f"""<p><strong>Monotonicidade</strong> (skill <code>data-science</code>: "boosting só com <code>monotone=</code>"): a direção de cada
+variável vem da taxa de maus por bin no binning de DES — {cont.get(1, 0)} crescentes (+1), {cont.get(-1, 0)} decrescentes (−1, incluindo as
+categóricas em WoE) e {cont.get(0, 0)} sem tendência (livres). Assim nenhuma variável pode inverter a relação com o risco.</p>
+{tabela(["Modelo", "Alias", "Gini OOS", "Gini OOT", "KS OOT", "Estabilidade OOT"],
+        [(NOME[k], f"<code>@{MOD[k]['alias']}</code>", num(gini(k, 'OOS'), 4), num(gini(k, 'OOT'), 4), num(MET[(k, 'OOT')]['ks'], 4),
+          num(EST[(k, 'OOT (holdout)')]['metrica'], 4)) for k in ("xgboost_mono", "xgboost")], numericas=[2, 3, 4, 5], classe="compacta")}
+<p class="sub">O XGBoost sem restrição (versão <code>{ref['versao']}</code> de <code>{ref['nome_uc']}</code>) fica registrado como referência.</p>"""
     return f"""<p>{m['n_variaveis']} variáveis (as de maior IV aprovadas até a etapa 5; numéricas com o valor original e nulos nativos,
-categóricas em WoE), <code>hist</code>, hiperparâmetros por Optuna (10 tentativas) com early stopping na OOS. Versão
-<code>{m['versao']}</code> de <code>{m['nome_uc']}</code>, alias <code>@challenger</code>.</p>
-<div class="figura"><h4>As 30 variáveis com maior contribuição média (|SHAP|, amostra de 20 mil casos de DES)</h4>{graf}</div>
-<details><summary>Importância de todas as {len(D['importancia_xgb'])} variáveis</summary><div>
-{tabela(["Feature", "Conjunto", "IV", "|SHAP| médio", "Ganho total"],
-        [(f"<code>{i['feature']}</code>", i["conjunto"], num(i["iv"], 4), num(i["shap_medio_abs"], 5), compacto(i["ganho_total"])) for i in D["importancia_xgb"]],
-        numericas=[2, 3, 4], classe="compacta", busca=True, id_="tab-imp")}</div></details>"""
+categóricas em WoE), <code>hist</code>, hiperparâmetros por Optuna (10 tentativas) com early stopping na OOS. Desafiante: versão
+<code>{m['versao']}</code> de <code>{m['nome_uc']}</code>, alias <code>@{m['alias']}</code>.</p>
+{mono}
+<div class="figura"><h4>{NOME[DESAFIANTE]}: as 30 variáveis com maior contribuição média (|SHAP|, amostra de 20 mil casos de DES)</h4>{graf}</div>
+<details><summary>Importância de todas as variáveis ({len(imp_d)})</summary><div>
+{tabela(["Feature", "Conjunto", "IV", "Monotonia", "|SHAP| médio", "Ganho total"],
+        [(f"<code>{i['feature']}</code>", i["conjunto"], num(i["iv"], 4), {1: "+1", -1: "−1", 0: "livre"}.get(i.get("monotonia"), "—"),
+          num(i["shap_medio_abs"], 5), compacto(i["ganho_total"])) for i in imp_d],
+        numericas=[2, 4, 5], classe="compacta", busca=True, id_="tab-imp")}</div></details>"""
 
 
 def secao_discriminacao():
     linhas_ = []
-    for mo in ("scorecard", "xgboost"):
+    for mo in MODELOS:
         for r in ("DES", "OOS", "OOT_A", "OOT_B", "OOT"):
             m = MET[(mo, r)]
             linhas_.append((NOME[mo], r, num(m["n"]), pct(m["bad_rate"], 2), num(m["auc"], 4), num(m["gini"], 4), ci(mo, r),
@@ -224,7 +244,7 @@ def secao_discriminacao():
         if s["recorte"] in ("OOS", "OOT_A", "OOT_B"):
             safras[s["modelo"]][s["MONTH"]] = s["gini"]
     meses = sorted({m for d_ in safras.values() for m in d_})
-    g1 = linhas([str(m) for m in meses], [(NOME[mo], COR[mo], [safras[mo].get(m) for m in meses]) for mo in ("scorecard", "xgboost")],
+    g1 = linhas([str(m) for m in meses], [(NOME[mo], COR[mo], [safras[mo].get(m) for m in meses]) for mo in MODELOS],
                 "Gini por safra", fmt_y=lambda v: num(v, 2), rotulo_x=lambda s: mes(int(s)),
                 marcas_x={meses.index(202001): "OOT_A", meses.index(202004): "OOT_B"} if 202004 in meses else None, minimo=0.0)
     sem = defaultdict(dict)
@@ -232,17 +252,17 @@ def secao_discriminacao():
         if s["recorte"] == "OOT":
             sem[s["modelo"]][s["WEEK_NUM"]] = s["gini"]
     ws = sorted({w for d_ in sem.values() for w in d_})
-    g2 = linhas([str(w) for w in ws], [(NOME[mo], COR[mo], [sem[mo].get(w) for w in ws]) for mo in ("scorecard", "xgboost")],
+    g2 = linhas([str(w) for w in ws], [(NOME[mo], COR[mo], [sem[mo].get(w) for w in ws]) for mo in MODELOS],
                 "Gini por semana no holdout", fmt_y=lambda v: num(v, 2), rotulo_x=lambda s: s if int(s) % 4 == 0 else "", minimo=0.0)
     return f"""<p>Métricas de <code>tcc_metricas.discrimination</code> (definição do <code>credit-analytics</code>) sobre a PD
 (<strong>PD maior = mais risco</strong>). IC de 95% por bootstrap com 200 reamostragens (não calculado em DES).</p>
 {tabela(["Modelo", "Recorte", "Casos", "Taxa de maus", "AUC", "Gini", "IC 95% Gini", "KS", "IC 95% KS"], linhas_,
         numericas=[2, 3, 4, 5, 7], classe="compacta")}
 <div class="figura"><h4>Gini por safra (OOS em 2019; holdout em 2020)</h4>
-{legenda([(COR[m], NOME[m]) for m in ("scorecard", "xgboost")])}{g1}</div>
+{legenda([(COR[m], NOME[m]) for m in MODELOS])}{g1}</div>
 <div class="figura"><h4>Gini por semana no holdout (WEEK_NUM, só casos de 2020)</h4>
 <p class="sub">É a série que entra na métrica de estabilidade da competição. Semanas com menos de 30 maus ficam de fora.</p>
-{legenda([(COR[m], NOME[m]) for m in ("scorecard", "xgboost")])}{g2}</div>"""
+{legenda([(COR[m], NOME[m]) for m in MODELOS])}{g2}</div>"""
 
 
 def secao_estabilidade():
@@ -401,13 +421,13 @@ def gerar_grafo():
     woe = No("woe", "tcc_gold.base_woe", ["WoE das aprovadas"], "gold", "<p>WoE aplicado em Spark, todas as partições.</p>")
     sc = No("sc", "pd_scorecard @champion", [f"{len(VARS)} variáveis · v{MOD['scorecard']['versao']}"], "resultado",
             "<p>Modelo pyfunc registrado no Unity Catalog.</p>")
-    xg = No("xg", "pd_xgboost @challenger", [f"{MOD['xgboost']['n_variaveis']} variáveis · v{MOD['xgboost']['versao']}"], "resultado",
-            "<p>Modelo xgboost registrado no Unity Catalog.</p>")
+    xg = No("xg", f"{MOD[DESAFIANTE]['nome_uc'].split('.')[-1]} @challenger",
+            [f"{MOD[DESAFIANTE]['n_variaveis']} variáveis · v{MOD[DESAFIANTE]['versao']}"], "resultado",
+            f"<p>{NOME[DESAFIANTE]} registrado no Unity Catalog.</p>")
     score = No("score", "tcc_gold.dados_com_score", ["PD dos 2 modelos", "score e faixa A–J"], "gold", "<p>Todos os 1.526.659 casos.</p>")
     rel = No("rel", "tcc_relatorios (13 tabelas)", ["métricas, PSI/CSI,", "calibração, faixas, checagens"], "relatorio", "<p>Base deste relatório.</p>")
-    r1 = No("r1", "Gini no holdout", [f"scorecard {num(gini('scorecard', 'OOT'), 3)}", f"XGBoost {num(gini('xgboost', 'OOT'), 3)}"], "resultado",
-            f"<p>OOT_A: {num(gini('scorecard', 'OOT_A'), 3)} / {num(gini('xgboost', 'OOT_A'), 3)}; OOT_B: {num(gini('scorecard', 'OOT_B'), 3)} / "
-            f"{num(gini('xgboost', 'OOT_B'), 3)} (scorecard / XGBoost).</p>")
+    r1 = No("r1", "Gini no holdout", [f"scorecard {num(gini('scorecard', 'OOT'), 3)}", f"{NOME[DESAFIANTE]} {num(gini(DESAFIANTE, 'OOT'), 3)}"],
+            "resultado", "<p>" + "; ".join(f"{NOME[k]}: OOT_A {num(gini(k, 'OOT_A'), 3)}, OOT_B {num(gini(k, 'OOT_B'), 3)}" for k in MODELOS) + ".</p>")
     falhas = [c for c in D["checagens"] if not c["ok"]]
     r2 = No("r2", "Checagens", [f"{len(D['checagens']) - len(falhas)}/{len(D['checagens'])} passaram"], "alerta" if falhas else "resultado",
             "<p>" + (", ".join(f"{c['modelo']}.{c['checagem']}" for c in falhas) or "Todas passaram.") + "</p>")

@@ -13,9 +13,12 @@
 # MAGIC nulos nativos, hiperparâmetros por Optuna com *early stopping* na OOS. A OOS fica, portanto, contaminada
 # MAGIC para o XGBoost; a comparação justa entre os modelos é no OOT.
 # MAGIC
-# MAGIC Os dois modelos vão para o MLflow e para o Unity Catalog: `tcc_ml.pd_scorecard@champion` (objetivo do TCC:
-# MAGIC modelo interpretável) e `tcc_ml.pd_xgboost@challenger`. Os escores de todos os casos vão para
-# MAGIC `tcc_gold.dados_com_score`.
+# MAGIC **XGBoost monotônico** (skill `data-science`: "boosting só com `monotone=`"): mesmas variáveis e tuning, com a
+# MAGIC direção de cada variável tirada da taxa de maus por bin em DES.
+# MAGIC
+# MAGIC Os três modelos vão para o MLflow e para o Unity Catalog: `tcc_ml.pd_scorecard@champion` (objetivo do TCC:
+# MAGIC modelo interpretável), `tcc_ml.pd_xgboost_mono@challenger` e `tcc_ml.pd_xgboost@sem_restricao` (referência).
+# MAGIC Os escores de todos os casos vão para `tcc_gold.dados_com_score`.
 
 # COMMAND ----------
 
@@ -196,56 +199,94 @@ mlflow.set_registry_uri("databricks-uc")
 experimento = mlflow.set_experiment(f"/Users/{usuario}/tcc_v2/fase3_modelos")
 
 
-def treinar(params, log=False):
+def direcao(f):
+    """
+    Restrição monotônica da skill data-science ("boosting só com monotone="): a direção vem da taxa de
+    maus por bin no binning de DES. +1 = PD cresce com a variável; -1 = decresce; 0 = sem tendência.
+    Colunas em WoE: WoE alto = risco baixo -> -1.
+    """
+    if f in categ:
+        return -1
+    r = regras[f]
+    taxas = [m / (b + m) for b, m in json.loads(r["contagens"])[:r["n_bins"]] if b + m > 0]
+    if len(taxas) < 2:
+        return 0
+    d = np.diff(taxas)
+    return 1 if np.all(d >= 0) else (-1 if np.all(d <= 0) else 0)
+
+
+MONOTONIA = [direcao(f) for f in passaram_5]
+print(f"monotonia: {MONOTONIA.count(1)} crescentes, {MONOTONIA.count(-1)} decrescentes, {MONOTONIA.count(0)} livres")
+
+
+def treinar(params, monotone=None):
     p = {"objective": "binary:logistic", "eval_metric": "auc", "tree_method": "hist", "seed": SEMENTE, **params}
+    if monotone:
+        p["monotone_constraints"] = "(" + ",".join(str(v) for v in monotone) + ")"
     return xgb.train(p, d_tr, num_boost_round=1500, evals=[(d_va, "oos")], early_stopping_rounds=50, verbose_eval=False)
 
 
-def objetivo(trial):
-    params = {
-        "max_depth": trial.suggest_int("max_depth", 3, 7),
-        "eta": trial.suggest_float("eta", 0.03, 0.2, log=True),
-        "min_child_weight": trial.suggest_float("min_child_weight", 1, 100, log=True),
-        "subsample": trial.suggest_float("subsample", 0.6, 1.0),
-        "colsample_bytree": trial.suggest_float("colsample_bytree", 0.4, 1.0),
-        "lambda": trial.suggest_float("lambda", 0.1, 10, log=True),
-    }
-    with mlflow.start_run(nested=True, run_name=f"trial_{trial.number}"):
-        m = treinar(params)
-        mlflow.log_params(params)
-        mlflow.log_metrics({"auc_oos": m.best_score, "best_iteration": m.best_iteration})
-    return m.best_score
+def otimizar(rotulo, monotone=None):
+    def objetivo(trial):
+        params = {
+            "max_depth": trial.suggest_int("max_depth", 3, 7),
+            "eta": trial.suggest_float("eta", 0.03, 0.2, log=True),
+            "min_child_weight": trial.suggest_float("min_child_weight", 1, 100, log=True),
+            "subsample": trial.suggest_float("subsample", 0.6, 1.0),
+            "colsample_bytree": trial.suggest_float("colsample_bytree", 0.4, 1.0),
+            "lambda": trial.suggest_float("lambda", 0.1, 10, log=True),
+        }
+        with mlflow.start_run(nested=True, run_name=f"{rotulo}_trial_{trial.number}"):
+            m = treinar(params, monotone)
+            mlflow.log_params(params)
+            mlflow.log_metrics({"auc_oos": m.best_score, "best_iteration": m.best_iteration})
+        return m.best_score
+
+    with mlflow.start_run(run_name=f"{rotulo}_optuna"):
+        estudo_ = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=SEMENTE))
+        estudo_.optimize(objetivo, n_trials=N_TRIALS)
+    modelo_ = treinar(estudo_.best_params, monotone)
+    print(f"{rotulo}: AUC OOS {modelo_.best_score:.4f} em {modelo_.best_iteration} árvores; {estudo_.best_params}")
+    return estudo_, modelo_
 
 
-with mlflow.start_run(run_name="xgboost_optuna") as run_hpo:
-    estudo = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=SEMENTE))
-    estudo.optimize(objetivo, n_trials=N_TRIALS)
-melhor = treinar(estudo.best_params)
-print(f"XGBoost: AUC OOS {melhor.best_score:.4f} em {melhor.best_iteration} árvores; {estudo.best_params}")
+estudo, melhor = otimizar("xgboost")
+estudo_mono, melhor_mono = otimizar("xgboost_mono", MONOTONIA)
 
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## Escore do XGBoost para todos os casos (em lotes por safra) e importâncias
+# MAGIC ## Escore dos XGBoost para todos os casos (em lotes por safra) e importâncias
 
 # COMMAND ----------
 
 partes = []
 for m in [r["MONTH"] for r in base.select("MONTH").distinct().collect()]:
     X, ids = para_numpy(dados_xgb.where(F.col("MONTH") == m), cols_xgb, np.float32, extras=["case_id"])
-    pd_x = melhor.predict(xgb.DMatrix(X, feature_names=cols_xgb), iteration_range=(0, melhor.best_iteration + 1))
-    partes.append(pd.DataFrame({"case_id": ids.astype("int64"), "pd_xgboost": pd_x.astype("float64")}))
+    dm = xgb.DMatrix(X, feature_names=cols_xgb)
+    partes.append(pd.DataFrame({
+        "case_id": ids.astype("int64"),
+        "pd_xgboost": melhor.predict(dm, iteration_range=(0, melhor.best_iteration + 1)).astype("float64"),
+        "pd_xgboost_mono": melhor_mono.predict(dm, iteration_range=(0, melhor_mono.best_iteration + 1)).astype("float64"),
+    }))
 score_xgb = spark.createDataFrame(pd.concat(partes, ignore_index=True))
 
 amostra = X_tr[np.random.default_rng(SEMENTE).choice(len(X_tr), size=min(20_000, len(X_tr)), replace=False)]
-shap = melhor.predict(xgb.DMatrix(amostra, feature_names=cols_xgb), pred_contribs=True,
-                      iteration_range=(0, melhor.best_iteration + 1))[:, :-1]
-ganho = melhor.get_score(importance_type="total_gain")
-importancia = pd.DataFrame({
-    "feature": passaram_5, "coluna_modelo": cols_xgb, "conjunto": [funil[f]["conjunto"] for f in passaram_5],
-    "iv": [funil[f]["iv"] for f in passaram_5], "shap_medio_abs": np.abs(shap).mean(axis=0),
-    "ganho_total": [float(ganho.get(c, 0.0)) for c in cols_xgb],
-}).sort_values("shap_medio_abs", ascending=False)
+
+
+def importancias(modelo_, rotulo):
+    shap = modelo_.predict(xgb.DMatrix(amostra, feature_names=cols_xgb), pred_contribs=True,
+                           iteration_range=(0, modelo_.best_iteration + 1))[:, :-1]
+    ganho = modelo_.get_score(importance_type="total_gain")
+    return pd.DataFrame({
+        "modelo": rotulo, "feature": passaram_5, "coluna_modelo": cols_xgb,
+        "conjunto": [funil[f]["conjunto"] for f in passaram_5], "iv": [funil[f]["iv"] for f in passaram_5],
+        "monotonia": MONOTONIA, "shap_medio_abs": np.abs(shap).mean(axis=0),
+        "ganho_total": [float(ganho.get(c, 0.0)) for c in cols_xgb],
+    }).sort_values("shap_medio_abs", ascending=False)
+
+
+importancia = pd.concat([importancias(melhor_mono, "xgboost_mono"), importancias(melhor, "xgboost")], ignore_index=True)
 
 # COMMAND ----------
 
@@ -259,15 +300,15 @@ dados = (base.select(*SPINE).join(score_lr, "case_id").join(score_xgb, "case_id"
          .withColumn("gerado_em", F.lit(agora)))
 (dados.write.format("delta").mode("overwrite").option("overwriteSchema", "true").clusterBy("case_id")
  .saveAsTable(T("gold", "dados_com_score")))
-spark.sql(f"COMMENT ON TABLE {T('gold', 'dados_com_score')} IS 'TCC V2 - PD do scorecard (champion) e do XGBoost (challenger) para todos os casos'")
+spark.sql(f"COMMENT ON TABLE {T('gold', 'dados_com_score')} IS 'TCC V2 - PD do scorecard (champion), do XGBoost monotônico (challenger) e do XGBoost sem restrição'")
 assert spark.table(T("gold", "dados_com_score")).count() == cfg.CASOS_TRAIN_BASE
+COLUNA_PD = {"scorecard": "pd_scorecard", "xgboost_mono": "pd_xgboost_mono", "xgboost": "pd_xgboost"}
 pontos = pl.from_arrow(spark.table(T("gold", "dados_com_score"))
-                       .select("particao", "target", "pd_scorecard", "pd_xgboost").toArrow())
+                       .select("particao", "target", *COLUNA_PD.values()).toArrow())
 auc = {}
 for p in ("DES", "OOS", "OOT"):
     v = pontos.filter(pl.col("particao") == p)
-    auc[p] = {"scorecard": roc_auc_score(v["target"].to_numpy(), v["pd_scorecard"].to_numpy()),
-              "xgboost": roc_auc_score(v["target"].to_numpy(), v["pd_xgboost"].to_numpy())}
+    auc[p] = {m: roc_auc_score(v["target"].to_numpy(), v[c].to_numpy()) for m, c in COLUNA_PD.items()}
 print(json.dumps(auc, indent=1))
 
 # COMMAND ----------
@@ -325,15 +366,29 @@ with mlflow.start_run(run_name="scorecard_logistica") as run_sc:
 versao_sc = ultima_versao(T("ml", "pd_scorecard"))
 cliente.set_registered_model_alias(T("ml", "pd_scorecard"), "champion", versao_sc)
 
-with mlflow.start_run(run_name="xgboost") as run_xgb:
-    mlflow.log_params({**estudo.best_params, "n_variaveis": len(cols_xgb), "best_iteration": melhor.best_iteration})
-    mlflow.log_metrics({"auc_des": auc["DES"]["xgboost"], "auc_oos": auc["OOS"]["xgboost"], "auc_oot": auc["OOT"]["xgboost"]})
-    mlflow.log_text(importancia.to_csv(index=False), "importancia.csv")
-    entrada_x = pd.DataFrame(X_tr[:5], columns=cols_xgb)
-    mlflow.xgboost.log_model(melhor, artifact_path="model", input_example=entrada_x,
-                             registered_model_name=T("ml", "pd_xgboost"))
-versao_xgb = ultima_versao(T("ml", "pd_xgboost"))
-cliente.set_registered_model_alias(T("ml", "pd_xgboost"), "challenger", versao_xgb)
+def registrar_xgb(modelo_, estudo_, rotulo, nome_uc, alias, monotone=None):
+    with mlflow.start_run(run_name=rotulo) as run_:
+        mlflow.log_params({**estudo_.best_params, "n_variaveis": len(cols_xgb), "best_iteration": modelo_.best_iteration,
+                           "monotone": bool(monotone)})
+        mlflow.log_metrics({f"auc_{p.lower()}": auc[p][rotulo] for p in ("DES", "OOS", "OOT")})
+        mlflow.log_text(importancia[importancia["modelo"] == rotulo].to_csv(index=False), "importancia.csv")
+        if monotone:
+            mlflow.log_dict(dict(zip(cols_xgb, monotone)), "monotonia.json")
+        mlflow.xgboost.log_model(modelo_, artifact_path="model", input_example=pd.DataFrame(X_tr[:5], columns=cols_xgb),
+                                 registered_model_name=T("ml", nome_uc))
+    versao_ = ultima_versao(T("ml", nome_uc))
+    cliente.set_registered_model_alias(T("ml", nome_uc), alias, versao_)
+    return run_, versao_
+
+
+# A skill data-science pede boosting com monotonicidade para comitê: o monotônico é o challenger;
+# o XGBoost sem restrição fica registrado como referência (alias sem_restricao).
+run_mono, versao_mono = registrar_xgb(melhor_mono, estudo_mono, "xgboost_mono", "pd_xgboost_mono", "challenger", MONOTONIA)
+run_xgb, versao_xgb = registrar_xgb(melhor, estudo, "xgboost", "pd_xgboost", "sem_restricao")
+try:
+    cliente.delete_registered_model_alias(T("ml", "pd_xgboost"), "challenger")   # alias das execuções anteriores
+except Exception:  # noqa: BLE001  alias inexistente
+    pass
 
 # COMMAND ----------
 
@@ -349,15 +404,18 @@ def gravar_pandas(df, nome, comentario):
 
 
 gravar_pandas(coefs.assign(intercepto=intercepto), ("ml", "coeficientes"), "TCC V2 - coeficientes do scorecard (logística sobre WoE, ajustada em DES)")
-gravar_pandas(importancia, ("relatorios", "importancia_xgb"), "TCC V2 - importância das variáveis do XGBoost (SHAP médio absoluto e ganho)")
+gravar_pandas(importancia, ("relatorios", "importancia_xgb"), "TCC V2 - importância das variáveis dos XGBoost (SHAP médio absoluto e ganho; monotonia imposta)")
 gravar_pandas(pd.DataFrame(historico, columns=["n_variaveis_antes", "feature", "motivo"]),
               ("relatorios", "historico_logistica"), "TCC V2 - passos da eliminação para trás da logística")
 gravar_pandas(pd.DataFrame([
     {"modelo": "scorecard", "nome_uc": T("ml", "pd_scorecard"), "versao": versao_sc,
      "alias": "champion", "run_id": run_sc.info.run_id, "experimento": experimento.name, "n_variaveis": len(vars_lr),
      "auc_des": auc["DES"]["scorecard"], "auc_oos": auc["OOS"]["scorecard"], "auc_oot": auc["OOT"]["scorecard"]},
+    {"modelo": "xgboost_mono", "nome_uc": T("ml", "pd_xgboost_mono"), "versao": versao_mono,
+     "alias": "challenger", "run_id": run_mono.info.run_id, "experimento": experimento.name, "n_variaveis": len(cols_xgb),
+     "auc_des": auc["DES"]["xgboost_mono"], "auc_oos": auc["OOS"]["xgboost_mono"], "auc_oot": auc["OOT"]["xgboost_mono"]},
     {"modelo": "xgboost", "nome_uc": T("ml", "pd_xgboost"), "versao": versao_xgb,
-     "alias": "challenger", "run_id": run_xgb.info.run_id, "experimento": experimento.name, "n_variaveis": len(cols_xgb),
+     "alias": "sem_restricao", "run_id": run_xgb.info.run_id, "experimento": experimento.name, "n_variaveis": len(cols_xgb),
      "auc_des": auc["DES"]["xgboost"], "auc_oos": auc["OOS"]["xgboost"], "auc_oot": auc["OOT"]["xgboost"]},
 ]), ("ml", "modelos_registrados"), "TCC V2 - modelos registrados no Unity Catalog (MLflow)")
 
@@ -372,5 +430,5 @@ spark.sql(f"""MERGE INTO {T('ml', 'funil_selecao')} f USING no_modelo s ON f.fea
               WHEN MATCHED THEN UPDATE SET etapa_saida = 'no_scorecard', motivo = 'variável do modelo final'""")
 
 dbutils.notebook.exit(json.dumps({"variaveis_scorecard": len(vars_lr), "auc": auc,
-                                  "versao_scorecard": versao_sc,
+                                  "versao_scorecard": versao_sc, "versao_xgboost_mono": versao_mono,
                                   "versao_xgboost": versao_xgb}))

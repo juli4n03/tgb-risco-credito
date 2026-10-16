@@ -8,3 +8,6 @@ requirements.lock.txt
 *.pdf
 .venv.quebrado
 .claude/
+# amostra exportada para a verificação com o Yggdrasil (dados, não código)
+Projeto_V2/yggdrasil/dados/
+mlruns/

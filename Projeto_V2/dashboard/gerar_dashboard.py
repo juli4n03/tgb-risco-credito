@@ -77,10 +77,10 @@ QNT = lambda f, d=None, fmt=None: {"fieldName": f, "scale": {"type": "quantitati
 
 pagina1 = [
     texto("titulo", "# TCC V2 — risco de crédito (Home Credit)", 0, 0, 12, 1),
-    texto("subtitulo", "Scorecard WoE (**champion**) e XGBoost (**challenger**) avaliados no holdout de 2020 (OOT_A = jan–mar, OOT_B = abr–out). "
+    texto("subtitulo", "Scorecard WoE (**champion**), XGBoost monotônico (**challenger**) e XGBoost sem restrição (referência) avaliados no holdout de 2020 (OOT_A = jan–mar, OOT_B = abr–out). "
                        "**PD maior = mais risco**; faixa A = menor risco.", 0, 1, 12, 1),
     contador("kpi-gini-sc", "Gini OOT · scorecard", "gini_scorecard_oot", "dec", 0, 2),
-    contador("kpi-gini-xgb", "Gini OOT · XGBoost", "gini_xgboost_oot", "dec", 3, 2),
+    contador("kpi-gini-xgb", "Gini OOT · XGBoost monotônico", "gini_xgboost_oot", "dec", 3, 2),
     contador("kpi-ks-sc", "KS OOT · scorecard", "ks_scorecard_oot", "dec", 6, 2),
     contador("kpi-casos", "Casos no holdout", "casos_oot", "int", 9, 2),
     grafico("gini-semana", "Gini por semana no holdout", "line", "ds_semana", QNT("semana", "Semana (WEEK_NUM)"),
