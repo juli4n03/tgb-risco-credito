@@ -2,7 +2,25 @@
 
 Reconstrução do TCC **"Análise Comportamental de Clientes usando Big Data: Aplicação de Modelos de Regressão Logística"** (Juliano Cesar da Silva, Bacharelado em Estatística — UFSCar, orientação Dr. Márcio Luis Lanfredi Viola, setembro/2026) sobre **Databricks + Unity Catalog**, com o objetivo de superar as limitações técnicas que travaram a V1.
 
-A monografia original está em [`TGB___Behaviour_em_Big_Data__Corrigido__v3.pdf`](TGB___Behaviour_em_Big_Data__Corrigido__v3.pdf) e serve como especificação metodológica deste repositório.
+A monografia original (`TGB___Behaviour_em_Big_Data__Corrigido__v3.pdf`) serve como especificação metodológica deste
+repositório. Ela fica fora do controle de versão (`.gitignore`). A V1 está em
+[juli4n03/tcc-risco-credito](https://github.com/juli4n03/tcc-risco-credito).
+
+## Estado atual (outubro/2026)
+
+O pipeline está sendo refeito em fases, como Jobs e um pipeline declarativo definidos em bundle
+(`databricks.yml` + [`resources/`](resources)). O código novo fica em [`Projeto_V2/pipeline/`](Projeto_V2/pipeline)
+e a documentação de cada fase (relatório descritivo, grafo HTML e `.excalidraw`) em
+[`Projeto_V2/documentacao/`](Projeto_V2/documentacao).
+
+| Fase | Conteúdo | Situação |
+|---|---|---|
+| 1 | Bronze (17 fontes no Unity Catalog), spine com partição DES/OOS/OOT, perfil descritivo | concluída: [`documentacao/fase_1`](Projeto_V2/documentacao/fase_1) |
+| 2 | Features point-in-time por conjunto (pipeline declarativo), base de modelagem, perfil | em andamento |
+| 3 | Binning em DES, seleção, regressão logística e XGBoost, estabilidade, MLflow | a fazer |
+
+Plano e diagnóstico: [`Projeto_V2/_avancos/README_2026-10-15_Plano_V2.md`](Projeto_V2/_avancos/README_2026-10-15_Plano_V2.md).
+As seções abaixo descrevem a primeira versão da V2 (etapas `01_` a `06_01_`), mantida como referência.
 
 ---
 
