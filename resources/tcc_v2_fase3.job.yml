@@ -1,0 +1,35 @@
+# Fase 3 da V2: binning e funil (DES) -> scorecard + XGBoost (MLflow/UC) -> avaliação.
+#   databricks bundle deploy -t dev
+#   databricks bundle run tcc_v2_fase3 -t dev
+resources:
+  jobs:
+    tcc_v2_fase3:
+      name: tcc_v2_fase3_modelagem
+      description: "TCC V2 - Fase 3: binning ótimo e funil em DES, scorecard WoE (champion), XGBoost (challenger), avaliação"
+      max_concurrent_runs: 1
+
+      parameters:
+        - name: catalogo
+          default: ${var.catalogo}
+        - name: prefixo_schema
+          default: ${var.prefixo_schema}
+
+      tasks:
+        - task_key: binning_selecao
+          timeout_seconds: 10800
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/08_binning_selecao.py
+
+        - task_key: modelos
+          depends_on:
+            - task_key: binning_selecao
+          timeout_seconds: 10800
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/09_modelos.py
+
+        - task_key: avaliacao
+          depends_on:
+            - task_key: modelos
+          timeout_seconds: 7200
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/10_avaliacao.py
