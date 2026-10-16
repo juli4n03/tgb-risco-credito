@@ -1,9 +1,141 @@
 {
- "gerado_em": "2026-10-16T05:58:07.595748+00:00",
+ "gerado_em": "2026-10-16T07:49:20.117682+00:00",
  "dashboard": {
   "id": "01f1c926712d1c11bfd8aceae8fdd3b7",
   "nome": "[dev julianocesarsilv] TCC V2 - risco de crédito",
   "url": "https://dbc-1368c82e-501c.cloud.databricks.com/dashboardsv3/01f1c926712d1c11bfd8aceae8fdd3b7/published"
  },
- "ponta_a_ponta": null
+ "ponta_a_ponta": {
+  "job_id": 80631642058298,
+  "job_nome": "[dev julianocesarsilv] tcc_v2_ponta_a_ponta",
+  "run_id": 309374415835923,
+  "url": "https://dbc-1368c82e-501c.cloud.databricks.com/?o=7474651097814276#job/80631642058298/run/309374415835923",
+  "inicio": "2026-10-16T05:58:19.820000+00:00",
+  "duracao_min": 109.6,
+  "duracao_tarefas_min": 109.6,
+  "repairs": 0,
+  "tasks": [
+   {
+    "task": "fase2",
+    "estado": "SUCCESS",
+    "tentativa": 0,
+    "duracao_min": 53.1
+   },
+   {
+    "task": "fase1",
+    "estado": "SUCCESS",
+    "tentativa": 0,
+    "duracao_min": 16.7
+   },
+   {
+    "task": "fase3",
+    "estado": "SUCCESS",
+    "tentativa": 0,
+    "duracao_min": 39.8
+   }
+  ]
+ },
+ "metricas_reexecucao": [
+  {
+   "modelo": "scorecard",
+   "recorte": "DES",
+   "n": 749528,
+   "auc": 0.7889222043454572,
+   "gini": 0.5778444086909145,
+   "ks": 0.43870308827171445
+  },
+  {
+   "modelo": "scorecard",
+   "recorte": "OOS",
+   "n": 321234,
+   "auc": 0.7853106330005208,
+   "gini": 0.5706212660010417,
+   "ks": 0.4318143930365838
+  },
+  {
+   "modelo": "scorecard",
+   "recorte": "OOT",
+   "n": 455897,
+   "auc": 0.7929998145381083,
+   "gini": 0.5859996290762166,
+   "ks": 0.4442569518377582
+  },
+  {
+   "modelo": "scorecard",
+   "recorte": "OOT_A",
+   "n": 222681,
+   "auc": 0.778996807580525,
+   "gini": 0.5579936151610501,
+   "ks": 0.4162307832912797
+  },
+  {
+   "modelo": "scorecard",
+   "recorte": "OOT_B",
+   "n": 233216,
+   "auc": 0.8079585398508299,
+   "gini": 0.6159170797016598,
+   "ks": 0.4769275039807547
+  },
+  {
+   "modelo": "xgboost",
+   "recorte": "DES",
+   "n": 749528,
+   "auc": 0.8656809439345218,
+   "gini": 0.7313618878690435,
+   "ks": 0.5625630687642463
+  },
+  {
+   "modelo": "xgboost",
+   "recorte": "OOS",
+   "n": 321234,
+   "auc": 0.8133629689108218,
+   "gini": 0.6267259378216437,
+   "ks": 0.4776135323024276
+  },
+  {
+   "modelo": "xgboost",
+   "recorte": "OOT",
+   "n": 455897,
+   "auc": 0.8137548260816643,
+   "gini": 0.6275096521633285,
+   "ks": 0.4771696219893268
+  },
+  {
+   "modelo": "xgboost",
+   "recorte": "OOT_A",
+   "n": 222681,
+   "auc": 0.8064266857384899,
+   "gini": 0.6128533714769797,
+   "ks": 0.46135790881304434
+  },
+  {
+   "modelo": "xgboost",
+   "recorte": "OOT_B",
+   "n": 233216,
+   "auc": 0.8276886230746643,
+   "gini": 0.6553772461493286,
+   "ks": 0.5057186935422253
+  }
+ ],
+ "modelos_reexecucao": [
+  {
+   "modelo": "scorecard",
+   "nome_uc": "workspace.tcc_ml.pd_scorecard",
+   "versao": "2",
+   "alias": "champion",
+   "n_variaveis": 25
+  },
+  {
+   "modelo": "xgboost",
+   "nome_uc": "workspace.tcc_ml.pd_xgboost",
+   "versao": "2",
+   "alias": "challenger",
+   "n_variaveis": 150
+  }
+ ],
+ "base_reexecucao": {
+  "linhas_a2": 188298452,
+  "linhas_base": 1526659,
+  "vars_scorecard": 25
+ }
 }

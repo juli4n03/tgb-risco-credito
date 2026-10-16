@@ -193,7 +193,7 @@ regras = []
 for i in range(0, len(candidatas), 40):
     lote = candidatas[i:i + 40]
     # target e safra vêm na MESMA leitura das features: leituras separadas não garantem a ordem das linhas
-    dados = pl.from_arrow(des.select("target", "MONTH", *[F.col(f"`{c}`") for c in lote]).toArrow())
+    dados = pl.from_arrow(des.orderBy("case_id").select("target", "MONTH", *[F.col(f"`{c}`") for c in lote]).toArrow())
     y = dados["target"].to_numpy().astype(int)
     semestre1 = dados["MONTH"].to_numpy() <= SEMESTRE_1
     tb_total, tm_total = int((y == 0).sum()), int(y.sum())

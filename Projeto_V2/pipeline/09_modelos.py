@@ -70,6 +70,8 @@ def para_numpy(df_spark, colunas, dtype=np.float64, extras=()):
     Features e colunas extras (target, case_id) vêm na MESMA leitura: duas leituras separadas do
     Spark não garantem a mesma ordem de linhas.
     """
+    if "case_id" in df_spark.columns:          # ordem fixa: subamostragem do XGBoost depende da ordem das linhas
+        df_spark = df_spark.orderBy("case_id")
     tabela = pl.from_arrow(df_spark.select(*[F.col(f"`{c}`") for c in list(colunas) + list(extras)]).toArrow())
     X = tabela.select([pl.col(c).cast(pl.Float64) for c in colunas]).to_numpy().astype(dtype)
     return (X, *[tabela[e].to_numpy() for e in extras]) if extras else X
@@ -88,7 +90,11 @@ def ultima_versao(nome_uc):
 des_woe = woe.where(F.col("particao") == "DES")
 n_des = des_woe.count()
 cols_woe = [f"woe__{f}" for f in aprovadas]
-X_amostra = para_numpy(des_woe.sample(fraction=min(1.0, 200_000 / n_des), seed=SEMENTE), cols_woe)
+# Amostra por hash do case_id: DataFrame.sample(seed) depende do particionamento, que muda entre
+# execuções no serverless, e correlações perto do corte de 0,70 decidiam diferente (achado da Fase 4).
+milesimos = int(min(1.0, 200_000 / n_des) * 1000)
+amostra_corr = des_woe.where(F.pmod(F.xxhash64("case_id", F.lit(SEMENTE)), F.lit(1000)) < milesimos)
+X_amostra = para_numpy(amostra_corr, cols_woe)
 corr = np.corrcoef(X_amostra, rowvar=False)
 
 mantidas, saidas = [], {}
