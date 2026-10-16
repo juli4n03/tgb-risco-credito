@@ -111,7 +111,14 @@ registros fiscais A e C unificados, pares ano/mês do bureau A corrigidos.</li>
 <h3>Principais achados</h3>
 <ol>
 <li><strong>{pct(desc / total_reg, 2)} dos registros de histórico</strong> ({num(desc)}) tinham data igual ou posterior à decisão e
-foram descartados. Na V1 eles entravam nas features (vazamento, DS-02).</li>
+foram descartados; sem o corte, entrariam nas features (vazamento, DS-02). {num(CORTE['bureau_a_pagamentos']['descartados'])} deles
+são meses de pagamento do bureau A que ainda não tinham terminado na data da decisão (há anos de pagamento até 2028, isto é, parcelas
+futuras); em <code>fiscal_ac</code>, {pct(CORTE['fiscal_ac']['descartados'] / CORTE['fiscal_ac']['registros'], 1)} dos registros do
+provedor C foram processados depois da decisão.</li>
+<li><strong>A cobertura de <code>fiscal_ac</code> despenca no OOT_B</strong>: {pct(RESUMO['fiscal_ac']['cobertura_dev'], 1)} em 2019,
+{pct(RESUMO['fiscal_ac']['cobertura_oot_a'], 1)} em jan–mar/2020 e {pct(RESUMO['fiscal_ac']['cobertura_oot_b'], 1)} em abr–out/2020,
+porque o provedor A deixa de existir e o B (separado em <code>fiscal_b</code>) assume. O filtro de estabilidade da Fase 3 olha só 2019 e
+não pega essa quebra: o CSI no holdout vai medi-la.</li>
 <li><strong>{len(instaveis)} features têm cobertura que varia mais de 20 p.p. entre DEV, OOT_A e OOT_B</strong> — o "nulo
 codifica a safra". A Fase 3 mede a estabilidade dentro de 2019 e o PSI no holdout.</li>
 <li>Os conjuntos <code>fiscal_b</code> e <code>outros</code> só existem em 2020: entram na base com flag de presença, mas

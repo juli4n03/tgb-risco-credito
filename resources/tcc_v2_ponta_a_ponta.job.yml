@@ -1,0 +1,24 @@
+# Pipeline completo da V2, do parquet do Kaggle até os modelos avaliados:
+#   Fase 1 (bronze, spine, perfil) -> Fase 2 (features) -> Fase 3 (binning, modelos, avaliação)
+# Cada task dispara o Job da fase (run_job_task); os Jobs continuam podendo rodar sozinhos.
+#   databricks bundle run tcc_v2_ponta_a_ponta -t dev
+resources:
+  jobs:
+    tcc_v2_ponta_a_ponta:
+      name: tcc_v2_ponta_a_ponta
+      description: "TCC V2 - execução completa: Fase 1 -> Fase 2 -> Fase 3 (reproduz todas as tabelas a partir dos dados brutos)"
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: fase1
+          run_job_task:
+            job_id: ${resources.jobs.tcc_v2_fase1.id}
+        - task_key: fase2
+          depends_on:
+            - task_key: fase1
+          run_job_task:
+            job_id: ${resources.jobs.tcc_v2_fase2.id}
+        - task_key: fase3
+          depends_on:
+            - task_key: fase2
+          run_job_task:
+            job_id: ${resources.jobs.tcc_v2_fase3.id}
