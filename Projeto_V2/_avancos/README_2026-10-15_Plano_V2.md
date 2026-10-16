@@ -169,11 +169,27 @@ A coluna "Databricks" indica o recurso da plataforma que cada fase exercita.
 
 | ✓ | Tarefa | IDs | Databricks |
 |---|---|---|---|
-| [ ] | Corrigir o `.venv` (Python 3.12) e pôr a pasta em git | ENG-09 | Databricks Connect, Git folders |
-| [ ] | Criar os schemas `tcc_*` | — | Unity Catalog |
-| [ ] | `00_ingestao`: Volume → `tcc_bronze.*`, esquema explícito, datas DATE, `CLUSTER BY (case_id)` nas grandes, contagens validadas | ENG-12, 13, 24 | Delta, liquid clustering, `COMMENT ON COLUMN` |
-| [ ] | `01_spine`: spine + partição por `xxhash64` (desenho A), volumetria por partição × safra em `tcc_relatorios` | DS-04, 05, ENG-30 | Delta, SQL |
-| [ ] | Bundle com as tasks `ingestao` → `spine` | ENG-01 | DABs, Lakeflow Jobs |
+| [~] | Corrigir o `.venv` (Python 3.12) e pôr a pasta em git — **git feito**; `.venv` pendente | ENG-09 | Databricks Connect, Git folders |
+| [x] | Criar os schemas `tcc_*` | — | Unity Catalog |
+| [x] | Ingestão: Volume → `tcc_bronze.*`, datas DATE, `CLUSTER BY (case_id)` nas grandes, contagens validadas | ENG-12, 13, 24 | Delta, liquid clustering, comentários de coluna |
+| [x] | Spine + partição por `xxhash64` (desenho A), volumetria por partição × safra em `tcc_relatorios` | DS-04, 05, ENG-30 | Delta, SQL |
+| [x] | Bundle com o Job `preparar` → `ingestao` (for_each) → `validar_bronze` → `spine` | ENG-01 | DABs, Lakeflow Jobs |
+
+**Fase 1 executada em 15/10/2026** (`Projeto_V2/pipeline/`, Job `tcc_v2_fase1`, 13 min de ponta a ponta,
+serverless):
+
+- 17 tabelas em `workspace.tcc_bronze`, todas com linhas = origem e 0 datas perdidas no cast. A maior,
+  `credit_bureau_a_2`, tem 188.298.452 linhas. A etapa de ingestão (17 fontes, 4 em paralelo) levou
+  11,7 min.
+- Conferência gravada em `tcc_relatorios.inventario_bronze`.
+- `tcc_silver.spine`: 1.526.659 casos, 47.994 maus.
+
+| Partição | Período | Casos | Maus | Taxa |
+|---|---|---|---|---|
+| DES | 2019 | 749.528 | 23.130 | 3,09% |
+| OOS | 2019 | 321.234 | 9.918 | 3,09% |
+| OOT | OOT_A 2020-01..03 | 222.681 | 9.829 | 4,41% |
+| OOT | OOT_B 2020-04..10 | 233.216 | 5.117 | 2,19% |
 
 ### Fase 2 — Features point-in-time (aproveita a etapa 01)
 
