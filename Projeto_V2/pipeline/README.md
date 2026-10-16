@@ -44,13 +44,15 @@ partição ficam só nele. Os testes em [`tests/`](../../tests) rodam sem Spark.
 ## Fase 3: modelagem e avaliação
 
 ```
-08_binning_selecao ──► 09_modelos ──► 10_avaliacao
+08_binning_selecao ──► 09_modelos ──► 11_modelos_adicionais (for_each) ──► 12_juntar_adicionais ──► 10_avaliacao
 ```
 
 | Notebook | Papel |
 |---|---|
 | `08_binning_selecao` | funil em DES (cobertura, estabilidade 2019-S1×S2, IV por decis, optbinning, PSI) → `tcc_ml.binning_regras`, `funil_selecao`, `tcc_gold.base_woe` |
-| `09_modelos` | correlação de WoE, logística com eliminação para trás, XGBoost + Optuna, MLflow + Unity Catalog (`pd_scorecard@champion`, `pd_xgboost@challenger`) → `tcc_gold.dados_com_score` |
+| `09_modelos` | correlação de WoE, logística com eliminação para trás, XGBoost com e sem monotonicidade + Optuna, MLflow + Unity Catalog (`pd_scorecard@champion`, `pd_xgboost_mono@challenger`, `pd_xgboost@sem_restricao`) → `tcc_gold.dados_com_score` |
+| `11_modelos_adicionais` | uma iteração do `for_each` por modelo (widget `modelo`): LightGBM monotônico (Optuna), CatBoost (categóricas cruas, parâmetros fixos), EBM (sem interações); `@candidato` → `tcc_gold.pd_adicional_*` |
+| `12_juntar_adicionais` | junta as PDs dos adicionais em `dados_com_score` e consolida a importância (`run_if: ALL_DONE`) |
 | `10_avaliacao` | AUC/Gini/KS com IC, estabilidade da competição, PSI/CSI, calibração, escala e faixas A–J, checagens → `tcc_relatorios.*` |
 | `tcc_metricas.py` | métricas com as definições do `credit-analytics` (testadas contra o sklearn em `tests/test_tcc_metricas.py`) |
 

@@ -26,7 +26,9 @@ def tabela(nome, ordem="1"):
 def main():
     dados = {
         "gerado_em": datetime.now(timezone.utc).isoformat(),
-        "execucao": execucao_job("tcc_v2_fase3", "avaliacao"),
+        # binning e modelos principais vêm da última execução completa; os adicionais podem ter rodado depois com --only
+        "execucao": execucao_job("tcc_v2_fase3", "modelos"),
+        "execucao_adicionais": execucao_job("tcc_v2_fase3", "modelos_adicionais"),
         "funil": tabela(f"{M}.funil_selecao", "iv_decis DESC NULLS LAST"),
         "regras": tabela(f"{M}.binning_regras", "iv DESC"),
         "coeficientes": tabela(f"{M}.coeficientes", "iv DESC"),

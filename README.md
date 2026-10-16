@@ -18,11 +18,23 @@ e a documentação de cada fase (relatório descritivo, grafo HTML e `.excalidra
 |---|---|---|---|
 | 1 | Bronze (17 fontes, 243 mi linhas no Unity Catalog), spine com partição DES/OOS/OOT, perfil de 503 variáveis | `tcc_v2_fase1` | [`fase_1`](Projeto_V2/documentacao/fase_1) |
 | 2 | 1.217 features point-in-time em 15 conjuntos (pipeline declarativo Lakeflow), base de modelagem | `tcc_v2_fase2` | [`fase_2`](Projeto_V2/documentacao/fase_2) |
-| 3 | Funil e binning em DES, scorecard WoE (25 variáveis, `@champion`) e XGBoost (`@challenger`) no MLflow/UC, avaliação no holdout de 2020 | `tcc_v2_fase3` | [`fase_3`](Projeto_V2/documentacao/fase_3) |
+| 3 | Funil e binning em DES, scorecard WoE (25 variáveis, `@champion`), XGBoost monotônico (`@challenger`), XGBoost sem restrição, LightGBM monotônico, CatBoost e EBM no MLflow/UC, avaliação no holdout de 2020 | `tcc_v2_fase3` | [`fase_3`](Projeto_V2/documentacao/fase_3) |
 | 4 | Execução ponta a ponta, dashboard AI/BI, relatório final | `tcc_v2_ponta_a_ponta` | [`fase_4`](Projeto_V2/documentacao/fase_4) |
 
-**Resultado no holdout (OOT, safras de 2020):** Gini 0,603 (scorecard) e 0,627 (XGBoost), KS 0,457 e 0,477; métrica de
-estabilidade da competição 0,585 e 0,606. Reprodutível: duas execuções seguidas dão resultados idênticos. Sem vazamento temporal e com um caso por linha, ao contrário da V1.
+**Resultado no holdout (OOT, safras de 2020):**
+
+| Modelo | Alias | Gini | KS | Estabilidade (competição) |
+|---|---|---|---|---|
+| XGBoost sem restrição | `@sem_restricao` | 0,627 | 0,477 | 0,606 |
+| LightGBM monotônico | `@candidato` | 0,617 | 0,468 | 0,597 |
+| XGBoost monotônico | `@challenger` | 0,617 | 0,469 | 0,596 |
+| Scorecard WoE (25 variáveis) | `@champion` | 0,603 | 0,457 | 0,585 |
+| CatBoost | `@candidato` | 0,598 | 0,453 | 0,591 |
+| EBM (aditivo, sem interações) | `@candidato` | 0,589 | 0,449 | 0,577 |
+
+Os boostings monotônicos ganham cerca de 0,014 de Gini do scorecard (IC pareado por bootstrap exclui zero); a verificação
+cruzada com o Yggdrasil (skill data-science) chega aos mesmos níveis. Reprodutível: duas execuções seguidas dão resultados
+idênticos. Sem vazamento temporal e com um caso por linha, ao contrário da V1.
 
 ```bash
 databricks bundle deploy -t dev -p DEFAULT

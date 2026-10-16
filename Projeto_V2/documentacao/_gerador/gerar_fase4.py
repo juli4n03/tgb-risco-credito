@@ -43,7 +43,22 @@ def _dur(x):
     return x.get("duracao_tarefas_min") or x["duracao_min"]
 
 
-T = {"f1": _dur(F1["execucao_ingestao"]) + _dur(F1["execucao_perfil"]), "f2": _dur(F2["execucao"]), "f3": _dur(F3["execucao"])}
+def _dur_fase3():
+    """Fase 3: tasks da execução completa, sobrepostas pelas que rodaram na execução dos modelos adicionais (--only)."""
+    dur = {x["task"]: x["duracao_min"] for x in F3["execucao"]["tasks"] if x["estado"] == "SUCCESS"}
+    dur.update({x["task"]: x["duracao_min"] for x in F3.get("execucao_adicionais", {}).get("tasks", []) if x["estado"] == "SUCCESS"})
+    return sum(dur.values())
+
+
+T = {"f1": _dur(F1["execucao_ingestao"]) + _dur(F1["execucao_perfil"]), "f2": _dur(F2["execucao"]), "f3": _dur_fase3()}
+MOD3 = {m["modelo"]: m for m in F3["modelos"]}
+NOMES = {"scorecard": "Scorecard (logística WoE)", "xgboost_mono": "XGBoost monotônico", "xgboost": "XGBoost sem restrição",
+         "lightgbm_mono": "LightGBM monotônico", "catboost": "CatBoost", "ebm": "EBM"}
+MODELOS = sorted(MOD3, key=lambda m: -MET[(m, "OOT")]["gini"])
+ADIC = [m for m in ("lightgbm_mono", "catboost", "ebm") if m in MOD3]
+CMP = {(c["modelo"], c["recorte"]): c for c in F3.get("comparacao", [])}
+_YGG = DOC / "fase_3" / "verificacao_yggdrasil.json"
+YGG = json.loads(_YGG.read_text(encoding="utf-8")) if _YGG.exists() else None
 
 
 def g(m, r):
@@ -51,6 +66,8 @@ def g(m, r):
 
 
 def secao_resumo():
+    TEXTO_ADIC = (f"Mais {len(ADIC)} modelos de comparação ({', '.join(NOMES[m] for m in ADIC)}, alias <code>@candidato</code>) rodam num "
+                  f"<code>for_each</code>; nenhum supera o {NOME_DESAF} de forma relevante.") if ADIC else ""
     h = cartoes([
         ("Linhas na bronze", compacto(LINHAS_BRONZE), "17 fontes do Kaggle"),
         ("População", num(POP), "1 linha por case_id"),
@@ -69,7 +86,8 @@ revelou datas de consulta, sentinelas, fontes que mudam de cobertura e o desloca
 <li><strong>Fase 2</strong>: um pipeline declarativo (Lakeflow) gera {len(F2['conjuntos'])} conjuntos de features com corte temporal; {pct(DESC / TOTAL_HIST, 1)}
 dos registros de histórico tinham data na decisão ou depois e foram descartados.</li>
 <li><strong>Fase 3</strong>: funil de seleção só em DES, scorecard WoE com {N_VARS} variáveis (<code>@champion</code>) e XGBoost (<code>@challenger</code>),
-registrados no MLflow/Unity Catalog e avaliados no holdout de 2020: Gini {num(g('scorecard', 'OOT'), 3)} (scorecard) e {num(g(DESAF, 'OOT'), 3)} ({NOME_DESAF}, <code>@challenger</code>){' — o XGBoost sem restrição, registrado como referência, chega a ' + num(g('xgboost', 'OOT'), 3) if DESAF != 'xgboost' else ''}.</li>
+registrados no MLflow/Unity Catalog e avaliados no holdout de 2020: Gini {num(g('scorecard', 'OOT'), 3)} (scorecard) e {num(g(DESAF, 'OOT'), 3)} ({NOME_DESAF}, <code>@challenger</code>){' — o XGBoost sem restrição, registrado como referência, chega a ' + num(g('xgboost', 'OOT'), 3) if DESAF != 'xgboost' else ''}.
+{TEXTO_ADIC}</li>
 <li><strong>Fase 4</strong>: execução ponta a ponta, dashboard de acompanhamento e esta consolidação.</li>
 </ul>"""
     return h
@@ -86,7 +104,8 @@ def secao_arquitetura():
     jobs = [
         ("<code>tcc_v2_fase1</code>", "preparar → ingestão (for_each × 17) → validar → spine → perfil", f"{num(T['f1'], 1)} min"),
         ("<code>tcc_v2_fase2</code>", "contrato → pipeline declarativo (15 views + gold) → validar → perfil", f"{num(T['f2'], 1)} min"),
-        ("<code>tcc_v2_fase3</code>", "binning e funil → modelos (MLflow/UC) → avaliação", f"{num(T['f3'], 1)} min"),
+        ("<code>tcc_v2_fase3</code>", "binning e funil → modelos (MLflow/UC) → modelos adicionais (for_each × 3) → junção → avaliação"
+         if ADIC else "binning e funil → modelos (MLflow/UC) → avaliação", f"{num(T['f3'], 1)} min"),
         ("<code>tcc_v2_ponta_a_ponta</code>", "dispara as fases 1, 2 e 3 em sequência (run_job_task)",
          f"{num(F4['ponta_a_ponta']['duracao_min'], 1)} min" if F4.get("ponta_a_ponta") else "—"),
     ]
@@ -101,6 +120,13 @@ def secao_arquitetura():
 {tabela(["Fase", "Relatório", "Grafo", "Excalidraw"], [
         (str(i), f"<code>fase_{i}/fase{i}_relatorio{'_final' if i == 4 else ''}.html</code>", f"<code>fase_{i}/fase{i}_grafo.html</code>",
          f"<code>fase_{i}/fase{i}_grafo.excalidraw</code>") for i in (1, 2, 3, 4)])}"""
+
+
+def _delta(m):
+    c = CMP.get((m, "OOT"))
+    if not c:
+        return "—"
+    return f"{'+' if c['dif_gini'] >= 0 else ''}{num(c['dif_gini'], 3)} [{num(c['dif_inf'], 3)}; {num(c['dif_sup'], 3)}]"
 
 
 def secao_v1v2():
@@ -126,7 +152,8 @@ def secao_v1v2():
         ("ENG-15 a 20", "Releituras, toPandas/collect, loops pareados, 7 joins com checkpoint",
          f"Uma agregação por fonte (pipeline), Arrow → Polars no driver só para o binning; fases 1–3 em {num(sum(T.values()), 0)} min."),
         ("ENG-26", "Modelo não persistido",
-         "pd_scorecard@champion e pd_xgboost@challenger no MLflow + Unity Catalog; o pyfunc reproduz o escore do Spark."),
+         f"{len(MOD3)} modelos no MLflow + Unity Catalog (pd_scorecard@champion, pd_{DESAF}@challenger, demais como referência ou "
+         "candidato); o pyfunc do scorecard reproduz o escore do Spark."),
     ]
     return f"""<p>Os problemas mais graves do catálogo de 72 itens (<code>TCC_Recomendacoes_Melhorias.md</code> da V1) e como a V2 os resolveu,
 com a evidência que está nas tabelas e relatórios.</p>
@@ -139,7 +166,13 @@ com a evidência que está nas tabelas e relatórios.</p>
         ("Validação", "randomSplit por linha, com vazamento", "holdout fora do tempo, sem vazamento", "holdout fora do tempo, sem vazamento"),
         ("Estabilidade (competição)", "não medida", num(EST[('scorecard', 'OOT (holdout)')]['metrica'], 3), num(EST[(DESAF, 'OOT (holdout)')]['metrica'], 3)),
     ])}
-<p class="sub">Os números da V1 não são comparáveis (grão errado, vazamento, avaliação aleatória). A comparação honesta é a da V2 entre os dois modelos, no holdout.</p>"""
+<p class="sub">Os números da V1 não são comparáveis (grão errado, vazamento, avaliação aleatória). A comparação honesta é a da V2 entre os modelos, no holdout.</p>
+<h3>Todos os modelos da V2 no holdout</h3>
+{tabela(["Modelo", "Alias", "Variáveis", "Gini OOT", "KS OOT", "Estabilidade", "Δ Gini vs scorecard [IC 95% pareado]"],
+        [(NOMES.get(m, m), f"<code>@{MOD3[m]['alias']}</code>", str(MOD3[m]['n_variaveis']), num(g(m, 'OOT'), 3), num(MET[(m, 'OOT')]['ks'], 3),
+          num(EST[(m, 'OOT (holdout)')]['metrica'], 3), _delta(m)) for m in MODELOS],
+        numericas=[2, 3, 4, 5], classe="compacta")}
+<p class="sub">Detalhes, importância das variáveis e a leitura da comparação estão na seção de comparação do relatório da Fase 3.</p>"""
 
 
 def secao_achados():
@@ -200,12 +233,23 @@ funil {'idêntico' if REPRO['mesmo_funil'] else 'diferente'}.</p></div>
 
 
 def secao_skills():
+    ygg = ""
+    if YGG:
+        h = {x["modelo"]: x for x in YGG["holdout"]}
+        ygg = (f": scorecard WoE do Yggdrasil com Gini {num(h['Yggdrasil · scorecard WoE']['gini'], 3)} "
+               f"({len(YGG['selecionadas_scorecard'])} variáveis) contra {num(h['Fase 3 · scorecard']['gini'], 3)} do nosso; XGBoost monotônico "
+               f"{num(h['Yggdrasil · XGBoost monotônico']['gini'], 3)} contra {num(h['Fase 3 · XGBoost monotônico']['gini'], 3)}. Mesma ordem de "
+               "grandeza: o pipeline da V2 não deixa desempenho na mesa")
     return """<table><tbody>
 <tr><td><strong>credit-analytics</strong></td><td>Definições de AUC (Mann-Whitney), Gini, KS, PSI por decis e tabela de calibração adotadas em
 <code>tcc_metricas.py</code>, com o formato de documentação do pacote (o que mede, como ler, armadilhas, pergunta de comitê) e testes contra o sklearn.</td></tr>
 <tr><td><strong>data-science</strong></td><td>Contrato de amostras (ajuste, validação, holdout intocado), WoE = ln(%bons/%maus), limites de IV e PSI, IC por bootstrap,
 calibração (slope/intercept, Hosmer-Lemeshow), mínimo de 100 casos por faixa, direção da escala em toda tabela; checagens gravadas em
 <code>tcc_relatorios.checagens_modelo</code>.</td></tr>
+<tr><td><strong>data-science · Yggdrasil</strong></td><td>Verificação cruzada local com o motor da skill, nas mesmas linhas do holdout""" + ygg + """.
+Monotonicidade nos boostings (XGBoost e LightGBM), com a direção tirada da taxa de maus por bin, como a skill pede para modelos de comitê.</td></tr>
+<tr><td><strong>data-profiler</strong></td><td>Triagem de poder preditivo e de suspeita de vazamento nas variáveis candidatas. Achado: o pacote quebra com
+Polars 2 (<code>cast(Date)</code> de texto) e funciona com <code>polars&lt;2</code>, fixado no ambiente local da skill.</td></tr>
 <tr><td><strong>revisor</strong></td><td>Revisão de correção com contexto limpo antes da execução da Fase 3: 6 apontamentos (1 derrubaria o job, 5 mudariam números),
 todos corrigidos e registrados no histórico do git.</td></tr>
 <tr><td><strong>Plugin Databricks</strong></td><td>Bundles, Jobs (for_each, run_job_task, repair run), pipeline declarativo, MLflow + Unity Catalog e dashboard AI/BI.</td></tr>
@@ -234,9 +278,9 @@ def secao_proximos():
 holdout com IC, estabilidade por semana, calibração e limitações. As tabelas estão em <code>tcc_relatorios</code>.</li>
 <li><strong>Variável de sexo no scorecard</strong> (<code>pe__sex_738L</code>): entrou pelo critério estatístico; reajustar sem ela e
 reportar o efeito no Gini do holdout, por equidade.</li>
-<li><strong>Recalibração de nível</strong> para a safra-alvo (intercepto), mantendo a ordenação.</li>
-<li><strong>Yggdrasil</strong> (skill data-science): avaliar quando houver runtime com MLflow &lt; 3, ou isolar num job com ambiente próprio.</li>
-<li><strong>Monotonicidade no XGBoost</strong> e comparação de KS no holdout, como a skill pede para boosting em comitê.</li>
+<li><strong>Recalibração de nível</strong> para a safra-alvo (intercepto), mantendo a ordenação: a PD média dos modelos fica abaixo da taxa de
+maus no OOT_A e acima no OOT_B. O CatBoost mostra o custo disso: ganha do scorecard em cada período separado e perde no agregado.</li>
+<li><strong>Skill data-profiler</strong>: incluir <code>polars&lt;2</code> no <code>restricoes.txt</code> (decisão sua, no repositório das skills).</li>
 <li><strong>Repositório</strong>: o GitHub da V2 está privado; decidir o que publicar (sem material de terceiros).</li>
 </ul>"""
 
@@ -274,6 +318,7 @@ def gerar_grafo():
     f3 = Grupo("f3", "Fase 3 · tcc_v2_fase3", [
         No("f3a", "Binning e funil (DES)", [f"{FUNIL.get('no_scorecard', N_VARS)} no scorecard"], "task", "<p>optbinning + funil.</p>"),
         No("f3b", "Modelos", ["scorecard + XGBoost"], "task", "<p>MLflow + UC.</p>"),
+        *([No("f3d", "Modelos adicionais", [f"for_each × {len(ADIC)}"], "task", "<p>" + ", ".join(NOMES[m] for m in ADIC) + ".</p>")] if ADIC else []),
         No("f3c", "Avaliação", ["holdout 2020"], "task", "<p>Relatório da Fase 3.</p>"),
     ], "task")
     uc = Grupo("uc", "Unity Catalog", [
@@ -285,16 +330,18 @@ def gerar_grafo():
     ], "silver")
     r1 = No("r1", "pd_scorecard @champion", [f"Gini OOT {num(g('scorecard', 'OOT'), 3)}", f"{N_VARS} variáveis"], "resultado", "")
     r2 = No("r2", ("pd_xgboost_mono" if DESAF == "xgboost_mono" else "pd_xgboost") + " @challenger", [f"Gini OOT {num(g(DESAF, 'OOT'), 3)}"], "resultado", "")
+    r3 = No("r3", f"Mais {len(MOD3) - 2} modelos", [f"{NOMES[m].split(' (')[0]} {num(g(m, 'OOT'), 3)}" for m in MODELOS if m not in ("scorecard", DESAF)],
+            "resultado", "<p>Referência (@sem_restricao) e candidatos (@candidato).</p>")
     dash = No("dash", "Dashboard AI/BI", ["estabilidade, faixas,", "calibração"], "resultado", "")
     docs = No("docs", "Documentação", ["4 relatórios, 4 grafos,", "4 excalidraws"], "config", "")
-    colunas = [("Entrada", [k, cfg]), ("Fases (Jobs)", [f1, f2, f3]), ("Unity Catalog", [uc]), ("Entregas", [r1, r2, dash, docs])]
+    colunas = [("Entrada", [k, cfg]), ("Fases (Jobs)", [f1, f2, f3]), ("Unity Catalog", [uc]), ("Entregas", [r1, r2] + ([r3] if len(MOD3) > 2 else []) + [dash, docs])]
     arestas = [
         Aresta("f1", "f2", "dep"), Aresta("f2", "f3", "dep"), Aresta("kaggle", "f1"), Aresta("cfg", "f1"),
         Aresta("f1", "bronze"), Aresta("f1", "silver"), Aresta("f2", "silver"), Aresta("f2", "gold"), Aresta("f3", "gold"),
-        Aresta("f3", "ml"), Aresta("f3", "rel"), Aresta("ml", "r1"), Aresta("ml", "r2"), Aresta("rel", "dash"), Aresta("rel", "docs"),
+        Aresta("f3", "ml"), Aresta("f3", "rel"), Aresta("ml", "r1"), Aresta("ml", "r2"), *([Aresta("ml", "r3")] if len(MOD3) > 2 else []), Aresta("rel", "dash"), Aresta("rel", "docs"),
     ]
     gr = Grafo("TCC V2 — pipeline completo", f"Do parquet do Kaggle ao modelo registrado: três Jobs serverless encadeados ({num(sum(T.values()), 0)} min), "
-               "cinco schemas no Unity Catalog, dois modelos no MLflow e um dashboard.", colunas, arestas,
+               f"cinco schemas no Unity Catalog, {len(MOD3)} modelos no MLflow e um dashboard.", colunas, arestas,
                rodape="Relatório final: fase4_relatorio_final.html. Detalhes de cada fase em fase_1/, fase_2/ e fase_3/.")
     gr.html(PASTA / "fase4_grafo.html")
     gr.excalidraw(PASTA / "fase4_grafo.excalidraw")

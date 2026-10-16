@@ -22,6 +22,11 @@ from relatorio import (barras_empilhadas, barras_horizontais, cartoes, compacto,
 PASTA = Path(__file__).resolve().parents[1] / "fase_3"
 D = json.loads((PASTA / "dados_fase3.json").read_text(encoding="utf-8"))
 EXEC = D["execucao"]
+EXEC_ADIC = D.get("execucao_adicionais") or EXEC
+# duração por task: execução completa, sobreposta pelas tasks que rodaram de fato na execução dos adicionais
+DUR = {x["task"]: x["duracao_min"] for x in EXEC["tasks"] if x["estado"] == "SUCCESS"}
+DUR.update({x["task"]: x["duracao_min"] for x in EXEC_ADIC["tasks"] if x["estado"] == "SUCCESS"})
+TEMPO_JOB = sum(DUR.values())
 FUNIL = D["funil"]
 REGRAS = {r["feature"]: r for r in D["regras"]}
 COEF = D["coeficientes"]
@@ -80,7 +85,7 @@ def secao_resumo():
         (f"Gini OOT · {NOME[DESAFIANTE]}", num(gini(DESAFIANTE, "OOT"), 3), f"IC 95% {ci(DESAFIANTE, 'OOT')}"),
         ("KS OOT · scorecard", num(MET[('scorecard', 'OOT')]['ks'], 3), f"{NOME[DESAFIANTE]}: {num(MET[(DESAFIANTE, 'OOT')]['ks'], 3)}"),
         ("Estabilidade (competição)", num(EST[('scorecard', 'OOT (holdout)')]['metrica'], 3), f"{NOME[DESAFIANTE]}: {num(EST[(DESAFIANTE, 'OOT (holdout)')]['metrica'], 3)}"),
-        ("Tempo do Job", f"{num(EXEC.get('duracao_tarefas_min', EXEC['duracao_min']), 1)} min", "binning + modelos + avaliação"),
+        ("Tempo do Job", f"{num(TEMPO_JOB, 1)} min", "binning + modelos + adicionais + avaliação"),
     ])
     falhas = [c for c in D["checagens"] if not c["ok"]]
     melhor = max(MODELOS, key=lambda m: gini(m, "OOT"))
@@ -108,16 +113,25 @@ Da OOS para o OOT a variação é de {num(gini('scorecard', 'OOT') - gini('score
 
 
 def secao_feito():
-    t = {x["task"]: x["duracao_min"] for x in EXEC["tasks"]}
+    t = DUR
     h = tabela(["Task", "O que faz", "Grava", "Duração"], [
         ("<code>binning_selecao</code>", "Etapas 1 a 5 do funil (Spark + optbinning em DES); WoE de todas as partições",
          "<code>tcc_ml.binning_regras</code>, <code>funil_selecao</code>, <code>tcc_gold.base_woe</code>", f"{num(t.get('binning_selecao'), 1)} min"),
         ("<code>modelos</code>", "Etapas 6 e 7; logística statsmodels; XGBoost + Optuna; MLflow; registro no UC; escores",
          "<code>coeficientes</code>, <code>modelos_registrados</code>, <code>tcc_gold.dados_com_score</code>", f"{num(t.get('modelos'), 1)} min"),
+        ("<code>modelos_adicionais</code>", "<code>for_each</code> sobre LightGBM monotônico, CatBoost e EBM (um de cada vez); cada iteração "
+         "treina, registra no UC com <code>@candidato</code> e grava suas próprias tabelas",
+         "<code>tcc_gold.pd_adicional_*</code>, <code>tcc_ml.registro_adicional_*</code>", f"{num(t.get('modelos_adicionais'), 1)} min"),
+        ("<code>juntar_adicionais</code>", "Junta as PDs dos adicionais em <code>dados_com_score</code> (roda mesmo se um modelo falhar)",
+         "<code>dados_com_score</code>, <code>importancia_modelos_adicionais</code>", f"{num(t.get('juntar_adicionais'), 1)} min"),
         ("<code>avaliacao</code>", "Discriminação com IC, estabilidade, PSI/CSI, calibração, escala e faixas, checagens",
          "13 tabelas em <code>tcc_relatorios</code>", f"{num(t.get('avaliacao'), 1)} min"),
     ], numericas=[3])
-    h += f"""<p class="sub">Execução de referência: run <code>{EXEC['run_id']}</code> em {EXEC['inicio'][:16].replace('T', ' ')} UTC.</p>
+    ref_adic = ("" if EXEC_ADIC is EXEC else
+                f"; modelos adicionais, junção e avaliação: run <code>{EXEC_ADIC['run_id']}</code> em "
+                f"{EXEC_ADIC['inicio'][:16].replace('T', ' ')} UTC (repetição só dessas tasks com <code>--only</code>)")
+    h += f"""<p class="sub">Execução de referência: binning e modelos principais no run <code>{EXEC['run_id']}</code> em
+{EXEC['inicio'][:16].replace('T', ' ')} UTC{ref_adic}.</p>
 <h3>Contrato das amostras (skill <code>data-science</code>)</h3>
 {tabela(["Partição", "Papel", "Quem usa"], [
         ("DES (70% de 2019)", "ajuste", "binning, funil, coeficientes, árvores do XGBoost"),
@@ -419,6 +433,31 @@ def secao_comparacao():
                               *[num(por_mod[m].get(i["feature"], {}).get("importancia"), 4) for m in mods_imp]) for i in top],
                             numericas=list(range(2, 3 + len(mods_imp))), classe="compacta")
                    + "<p class='sub'>|SHAP| médio no LightGBM e no CatBoost; importância média absoluta dos termos no EBM.</p>")
+    # leitura gerada dos números (nada escrito à mão que possa ficar desatualizado)
+    outros = [m for m in MODELOS if m != "scorecard" and (m, "OOT") in cmp_]
+    ordem = sorted(MODELOS, key=lambda m: -gini(m, "OOT"))
+    acima = [m for m in outros if cmp_[(m, "OOT")]["significativa"] and cmp_[(m, "OOT")]["dif_gini"] > 0]
+    abaixo = [m for m in outros if cmp_[(m, "OOT")]["significativa"] and cmp_[(m, "OOT")]["dif_gini"] < 0]
+    paradoxo = [m for m in abaixo if all((m, r) in cmp_ and cmp_[(m, r)]["dif_gini"] > 0 for r in ("OOT_A", "OOT_B"))]
+    nomes = lambda ms: ", ".join(NOME[m] for m in ms) or "nenhum"  # noqa: E731
+    leitura = ("<p><strong>Leitura.</strong> Ordem pelo Gini no OOT: "
+               + " &gt; ".join(f"{NOME[m]} ({num(gini(m, 'OOT'), 3)})" for m in ordem) + ". "
+               + f"Superam o scorecard com diferença demonstrada: {nomes(acima)}; ficam abaixo: {nomes(abaixo)}.")
+    for m in paradoxo:
+        c = CAL.get((m, "OOT_A")), CAL.get((m, "OOT_B"))
+        leitura += (f" O {NOME[m]} ganha do scorecard em OOT_A ({num(cmp_[(m, 'OOT_A')]['dif_gini'], 3)}) e em OOT_B "
+                    f"({num(cmp_[(m, 'OOT_B')]['dif_gini'], 3)}), mas perde no OOT agregado: o Gini do conjunto mistura os dois períodos, e a PD "
+                    f"média do modelo quase não muda entre eles ({pct(c[0]['pd_media'], 1)} → {pct(c[1]['pd_media'], 1)}) enquanto a taxa de maus "
+                    f"cai de {pct(c[0]['taxa_maus'], 1)} para {pct(c[1]['taxa_maus'], 1)}. Ordenar bem dentro de cada período não basta "
+                    "quando o nível do escore não acompanha a mudança de período." if all(c) else "")
+    leitura += ("</p><p>Nenhum dos adicionais passa o XGBoost monotônico de forma relevante: o LightGBM monotônico chega ao mesmo Gini "
+                f"({num(gini('lightgbm_mono', 'OOT'), 3)} contra {num(gini('xgboost_mono', 'OOT'), 3)}), o que confirma que o teto da base, com "
+                "estas variáveis e monotonicidade, está perto de 0,62 no holdout. O ganho dos boostings que superam o scorecard (de "
+                + " a ".join(num(f(cmp_[(m, "OOT")]["dif_gini"] for m in acima), 3) for f in (min, max))
+                + " de Gini) é pequeno diante do custo de explicar 150 variáveis.</p>"
+                if {"lightgbm_mono", "xgboost_mono"} <= set(MODELOS)
+                and max(gini(m, "OOT") for m in ("lightgbm_mono", "catboost", "ebm") if m in MOD) - gini("xgboost_mono", "OOT") < 0.005
+                else "</p>")
     return f"""<p>Todos os modelos estimados nas mesmas condições (mesmas variáveis, ajuste em DES, tuning na OOS, holdout intocado) e
 avaliados com as mesmas métricas. A última coluna é a diferença de Gini contra o scorecard no OOT, com IC de 95% por bootstrap
 <strong>pareado</strong> (os dois modelos avaliados nos mesmos casos reamostrados); <strong>*</strong> = diferença demonstrada.</p>
@@ -428,6 +467,7 @@ avaliados com as mesmas métricas. A última coluna é a diferença de Gini cont
 <strong>CatBoost</strong>: categóricas cruas com <em>ordered target statistics</em>, parâmetros fixos da melhor de duas tentativas (cada tentativa
 levava de 22 a 55 min no CPU do serverless e as duas deram a mesma AUC na OOS); <strong>EBM</strong>: modelo aditivo puro (uma curva por
 variável, sem interações), ajustado numa amostra de 200 mil casos de DES.</p>
+{leitura}
 {tab_imp}"""
 
 
@@ -488,13 +528,15 @@ def gerar_relatorio():
         ("reproduzir", "Como reproduzir", secao_reproduzir()),
     ]
     secoes = [(i, f"{n}. {t}", h) for n, (i, t, h) in enumerate([b for b in blocos if b[2]], start=1)]
-    sub = (f"TCC V2 — scorecard WoE (champion) e XGBoost (challenger), avaliados no holdout de 2020. Dados extraídos em "
-           f"{D['gerado_em'][:10]}; Job executado em {EXEC['inicio'][:10]}.")
+    sub = (f"TCC V2 — scorecard WoE (champion), XGBoost monotônico (challenger) e {len(MODELOS) - 2} modelos de comparação, "
+           f"avaliados no holdout de 2020. Dados extraídos em "
+           f"{D['gerado_em'][:10]}; Job executado em {EXEC['inicio'][:10]}"
+           + (f" e {EXEC_ADIC['inicio'][:10]}." if EXEC_ADIC is not EXEC and EXEC_ADIC['inicio'][:10] != EXEC['inicio'][:10] else "."))
     (PASTA / "fase3_relatorio.html").write_text(pagina("Relatório da Fase 3: modelagem e avaliação", sub, secoes), encoding="utf-8")
 
 
 def gerar_grafo():
-    t = {x["task"]: x["duracao_min"] for x in EXEC["tasks"]}
+    t = DUR
     cont = Counter(f["etapa_saida"] or "aprovada" for f in FUNIL)
     base = No("base", "tcc_gold.base_features", [f"{num(len(FUNIL))} features", "partição DES/OOS/OOT"], "gold", "<p>Saída da Fase 2.</p>")
     metr = No("metr", "tcc_metricas.py", ["definições credit-analytics", "testado contra sklearn"], "config",
@@ -506,6 +548,12 @@ def gerar_grafo():
             "<p>Correlação de WoE, logística com eliminação para trás, XGBoost com Optuna, MLflow, registro no UC, escores.</p>")
     t3 = No("t3", "10_avaliacao", [f"métricas e checagens · {num(t.get('avaliacao'), 1)} min"], "task",
             "<p>Discriminação com IC, estabilidade, PSI/CSI, calibração, escala de score e faixas, checagens da skill.</p>")
+    adic = [m for m in ("lightgbm_mono", "catboost", "ebm") if m in MOD]
+    t4 = No("t4", "11_modelos_adicionais", [f"for_each: {len(adic)} modelos · {num(t.get('modelos_adicionais'), 1)} min"], "task",
+            "<p>Uma iteração por modelo (LightGBM monotônico, CatBoost, EBM), uma de cada vez; cada uma grava suas tabelas, "
+            "então um modelo lento não derruba os outros.</p>")
+    t5 = No("t5", "12_juntar_adicionais", [f"run_if ALL_DONE · {num(t.get('juntar_adicionais'), 1)} min"], "task",
+            "<p>Junta as PDs dos adicionais em dados_com_score e consolida a importância das variáveis.</p>")
     regras = No("regras", "tcc_ml.binning_regras", [f"{len(D['regras'])} variáveis binadas"], "relatorio", "<p>Bins, WoE, contagens, IV, PSI.</p>")
     funil = No("funil", "tcc_ml.funil_selecao", [f"{cont.get('no_scorecard', 0)} no scorecard"], "relatorio", "<p>Etapa e motivo de saída de cada variável.</p>")
     woe = No("woe", "tcc_gold.base_woe", ["WoE das aprovadas"], "gold", "<p>WoE aplicado em Spark, todas as partições.</p>")
@@ -514,30 +562,35 @@ def gerar_grafo():
     xg = No("xg", f"{MOD[DESAFIANTE]['nome_uc'].split('.')[-1]} @challenger",
             [f"{MOD[DESAFIANTE]['n_variaveis']} variáveis · v{MOD[DESAFIANTE]['versao']}"], "resultado",
             f"<p>{NOME[DESAFIANTE]} registrado no Unity Catalog.</p>")
-    score = No("score", "tcc_gold.dados_com_score", ["PD dos 2 modelos", "score e faixa A–J"], "gold", "<p>Todos os 1.526.659 casos.</p>")
+    cand = [No(f"c_{m}", f"pd_{m} @{MOD[m]['alias']}", [f"{MOD[m]['n_variaveis']} variáveis · v{MOD[m]['versao']}"], "resultado",
+               f"<p>{NOME[m]}: Gini OOT {num(gini(m, 'OOT'), 3)}.</p>") for m in MODELOS if m not in ("scorecard", DESAFIANTE)]
+    score = No("score", "tcc_gold.dados_com_score", [f"PD dos {len(MODELOS)} modelos", "score e faixa A–J"], "gold", "<p>Todos os 1.526.659 casos.</p>")
     rel = No("rel", "tcc_relatorios (13 tabelas)", ["métricas, PSI/CSI,", "calibração, faixas, checagens"], "relatorio", "<p>Base deste relatório.</p>")
-    r1 = No("r1", "Gini no holdout", [f"scorecard {num(gini('scorecard', 'OOT'), 3)}", f"{NOME[DESAFIANTE]} {num(gini(DESAFIANTE, 'OOT'), 3)}"],
+    r1 = No("r1", "Gini no holdout", [f"{NOME[m].split(' (')[0]} {num(gini(m, 'OOT'), 3)}" for m in sorted(MODELOS, key=lambda m: -gini(m, 'OOT'))],
             "resultado", "<p>" + "; ".join(f"{NOME[k]}: OOT_A {num(gini(k, 'OOT_A'), 3)}, OOT_B {num(gini(k, 'OOT_B'), 3)}" for k in MODELOS) + ".</p>")
     falhas = [c for c in D["checagens"] if not c["ok"]]
     r2 = No("r2", "Checagens", [f"{len(D['checagens']) - len(falhas)}/{len(D['checagens'])} passaram"], "alerta" if falhas else "resultado",
             "<p>" + (", ".join(f"{c['modelo']}.{c['checagem']}" for c in falhas) or "Todas passaram.") + "</p>")
     colunas = [
         ("Entradas", [base, metr, rev]),
-        ("Job tcc_v2_fase3", [t1, t2, t3]),
-        ("Tabelas e modelos", [regras, funil, woe, Grupo("uc", "Unity Catalog · modelos", [sc, xg], "gold", "<p>MLflow + UC.</p>"), score, rel]),
+        ("Job tcc_v2_fase3", [t1, t2] + ([t4, t5] if adic else []) + [t3]),
+        ("Tabelas e modelos", [regras, funil, woe, Grupo("uc", "Unity Catalog · modelos", [sc, xg] + cand, "gold", "<p>MLflow + UC.</p>"), score, rel]),
         ("Resultados", [r1, r2]),
     ]
     arestas = [
-        Aresta("t1", "t2", "dep"), Aresta("t2", "t3", "dep"),
+        *([Aresta("t2", "t4", "dep"), Aresta("t4", "t5", "dep"), Aresta("t5", "t3", "dep"), Aresta("t4", "uc", rotulo="@candidato"),
+           Aresta("t5", "score")] if adic else [Aresta("t2", "t3", "dep")]),
+        Aresta("t1", "t2", "dep"),
         Aresta("base", "t1", rotulo="DES"), Aresta("rev", "t1"), Aresta("metr", "t3"),
         Aresta("t1", "regras"), Aresta("t1", "funil"), Aresta("t1", "woe"),
         Aresta("woe", "t2"), Aresta("regras", "t2"), Aresta("t2", "uc", rotulo="registra"), Aresta("t2", "score"),
         Aresta("score", "t3"), Aresta("t3", "rel"), Aresta("rel", "r1"), Aresta("rel", "r2"),
     ]
     g = Grafo("Fase 3 — modelagem e avaliação",
-              f"Funil em DES → scorecard WoE ({len(VARS)} variáveis, champion) e XGBoost (challenger) → avaliação no holdout de 2020. "
-              f"Job serverless de {num(EXEC.get('duracao_tarefas_min', EXEC['duracao_min']), 1)} min.", colunas, arestas,
-              rodape=f"Números da execução {EXEC['run_id']} ({EXEC['inicio'][:10]}). Relatório: fase3_relatorio.html.")
+              f"Funil em DES → scorecard WoE ({len(VARS)} variáveis, champion), {NOME[DESAFIANTE]} (challenger) e "
+              f"{len(MODELOS) - 2} modelos de comparação → avaliação no holdout de 2020. Job serverless de {num(TEMPO_JOB, 1)} min.", colunas, arestas,
+              rodape=f"Números das execuções {EXEC['run_id']} ({EXEC['inicio'][:10]})"
+                     + (f" e {EXEC_ADIC['run_id']} ({EXEC_ADIC['inicio'][:10]})" if EXEC_ADIC is not EXEC else "") + ". Relatório: fase3_relatorio.html.")
     g.html(PASTA / "fase3_grafo.html")
     g.excalidraw(PASTA / "fase3_grafo.excalidraw")
 
