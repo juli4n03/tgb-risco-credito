@@ -163,8 +163,15 @@ def _exprs_historico(nome, fonte, p, g, contrato, tem_ancora, janelas, tem_grupo
         f = cfg.nome_feature(p, c, "n_distintos")
         E.append((F.countDistinct(c).alias(f), m(f, coluna=c, estatistica="distintos", descricao=d(c))))
     for c in g["categorica"]:
-        for v in contrato.get((fonte, c), {}).get("top_valores") or []:
-            f = cfg.nome_feature(p, c, "n_" + cfg.slug(v))
+        usados = set()
+        for k, v in enumerate(contrato.get((fonte, c), {}).get("top_valores") or [], start=1):
+            # Valores sem letras ASCII (ex.: em cirílico em credit_bureau_b_1) ou que colidem
+            # viram nome posicional; o valor original fica no dicionário de features.
+            s = cfg.slug(v)
+            if s == "vazio" or s in usados or not any(ch.isalpha() for ch in s):
+                s = f"cat{k}" if not s.isdigit() or s in usados else s
+            usados.add(s)
+            f = cfg.nome_feature(p, c, "n_" + s)
             E.append((F.sum(F.when(F.col(c) == v, 1).otherwise(0)).alias(f),
                       m(f, coluna=c, estatistica=f"contagem de '{v}'", descricao=d(c))))
         if tem_ancora:

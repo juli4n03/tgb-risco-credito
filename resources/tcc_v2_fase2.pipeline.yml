@@ -15,6 +15,8 @@ resources:
         - glob:
             include: ../Projeto_V2/pipeline/fase2_pipeline/**
       configuration:
+        # 2 novas tentativas cobrem o limite de compute da Free Edition sem repetir 5x um erro de código
+        pipelines.numUpdateRetryAttempts: "2"
         tcc.catalogo: ${var.catalogo}
         tcc.prefixo_schema: ${var.prefixo_schema}
         tcc.raiz: ${workspace.file_path}/Projeto_V2/pipeline
