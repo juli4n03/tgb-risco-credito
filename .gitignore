@@ -1,0 +1,9 @@
+
+.databricks
+.venv
+.venv.blocked
+__pycache__/
+*.pyc
+requirements.lock.txt
+*.pdf
+.venv.quebrado
