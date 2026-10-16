@@ -16,7 +16,7 @@
    "name": "ds_particao",
    "displayName": "Métricas por partição",
    "queryLines": [
-    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' ELSE 'XGBoost sem restrição' END AS modelo, recorte,\n",
+    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, recorte,\n",
     "       n AS casos, bad_rate AS taxa_maus, auc, gini, gini_inf, gini_sup, ks\n",
     "FROM metricas_particao ORDER BY modelo, recorte\n"
    ]
@@ -25,7 +25,7 @@
    "name": "ds_semana",
    "displayName": "Gini por semana",
    "queryLines": [
-    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' ELSE 'XGBoost sem restrição' END AS modelo, WEEK_NUM AS semana, gini, n AS casos\n",
+    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, WEEK_NUM AS semana, gini, n AS casos\n",
     "FROM metricas_semana WHERE recorte = 'OOT' ORDER BY semana\n"
    ]
   },
@@ -33,7 +33,7 @@
    "name": "ds_safra",
    "displayName": "Métricas por safra",
    "queryLines": [
-    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' ELSE 'XGBoost sem restrição' END AS modelo,\n",
+    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo,\n",
     "       to_date(concat(CAST(MONTH AS STRING), '01'), 'yyyyMMdd') AS safra, recorte, gini, ks, bad_rate AS taxa_maus\n",
     "FROM metricas_safra WHERE recorte IN ('OOS', 'OOT_A', 'OOT_B') ORDER BY safra\n"
    ]
@@ -49,7 +49,7 @@
    "name": "ds_estabilidade",
    "displayName": "Estabilidade",
    "queryLines": [
-    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' ELSE 'XGBoost sem restrição' END AS modelo, recorte,\n",
+    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, recorte,\n",
     "       media_gini, inclinacao, dp_residuos, metrica, semanas\n",
     "FROM estabilidade_competicao ORDER BY recorte, modelo\n"
    ]

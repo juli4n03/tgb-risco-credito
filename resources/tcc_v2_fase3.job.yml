@@ -27,9 +27,16 @@ resources:
           notebook_task:
             notebook_path: ../Projeto_V2/pipeline/09_modelos.py
 
-        - task_key: avaliacao
+        - task_key: modelos_adicionais
           depends_on:
             - task_key: modelos
+          timeout_seconds: 14400
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/11_modelos_adicionais.py
+
+        - task_key: avaliacao
+          depends_on:
+            - task_key: modelos_adicionais
           timeout_seconds: 7200
           notebook_task:
             notebook_path: ../Projeto_V2/pipeline/10_avaliacao.py

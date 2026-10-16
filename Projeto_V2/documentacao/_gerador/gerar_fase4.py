@@ -26,6 +26,9 @@ F4 = json.loads((DOC / "fase_4" / "dados_fase4.json").read_text(encoding="utf-8"
 PASTA = DOC / "fase_4"
 
 MET = {(m["modelo"], m["recorte"]): m for m in F3["metricas"]}
+# Desafiante: XGBoost monotônico (skill data-science); dados antigos só têm o XGBoost sem restrição.
+DESAF = "xgboost_mono" if any(m["modelo"] == "xgboost_mono" for m in F3["metricas"]) else "xgboost"
+NOME_DESAF = "XGBoost monotônico" if DESAF == "xgboost_mono" else "XGBoost"
 EST = {(x["modelo"], x["recorte"]): x for x in F3["estabilidade"]}
 CAL = {(c["modelo"], c["recorte"]): c for c in F3["calibracao"]}
 POP = F1["inventario"] and next(i for i in F1["inventario"] if i["fonte"] == "train_base")["linhas_bronze"]
@@ -53,7 +56,7 @@ def secao_resumo():
         ("População", num(POP), "1 linha por case_id"),
         ("Features point-in-time", num(N_FEAT), f"{compacto(DESC)} registros futuros descartados"),
         ("Variáveis no scorecard", str(N_VARS), f"funil de {num(len(F3['funil']))} features"),
-        ("Gini no holdout (2020)", num(g('scorecard', 'OOT'), 3), f"XGBoost: {num(g('xgboost', 'OOT'), 3)}"),
+        ("Gini no holdout (2020)", num(g('scorecard', 'OOT'), 3), f"{NOME_DESAF}: {num(g(DESAF, 'OOT'), 3)}"),
         ("Tempo de processamento", f"{num(sum(T.values()), 0)} min", "fases 1 a 3, serverless"),
     ])
     h += f"""<p>A V2 refaz o TCC <em>Análise Comportamental de Clientes usando Big Data</em> sobre o Databricks, do parquet do Kaggle ao modelo
@@ -66,7 +69,7 @@ revelou datas de consulta, sentinelas, fontes que mudam de cobertura e o desloca
 <li><strong>Fase 2</strong>: um pipeline declarativo (Lakeflow) gera {len(F2['conjuntos'])} conjuntos de features com corte temporal; {pct(DESC / TOTAL_HIST, 1)}
 dos registros de histórico tinham data na decisão ou depois e foram descartados.</li>
 <li><strong>Fase 3</strong>: funil de seleção só em DES, scorecard WoE com {N_VARS} variáveis (<code>@champion</code>) e XGBoost (<code>@challenger</code>),
-registrados no MLflow/Unity Catalog e avaliados no holdout de 2020: Gini {num(g('scorecard', 'OOT'), 3)} (scorecard) e {num(g('xgboost', 'OOT'), 3)} (XGBoost).</li>
+registrados no MLflow/Unity Catalog e avaliados no holdout de 2020: Gini {num(g('scorecard', 'OOT'), 3)} (scorecard) e {num(g(DESAF, 'OOT'), 3)} ({NOME_DESAF}, <code>@challenger</code>){' — o XGBoost sem restrição, registrado como referência, chega a ' + num(g('xgboost', 'OOT'), 3) if DESAF != 'xgboost' else ''}.</li>
 <li><strong>Fase 4</strong>: execução ponta a ponta, dashboard de acompanhamento e esta consolidação.</li>
 </ul>"""
     return h
@@ -129,12 +132,12 @@ def secao_v1v2():
 com a evidência que está nas tabelas e relatórios.</p>
 {tabela(["ID", "Problema na V1", "Como a V2 resolveu (evidência)"], linhas)}
 <h3>Resultado</h3>
-{tabela(["", "V1", "V2 (scorecard)", "V2 (XGBoost)"], [
+{tabela(["", "V1", "V2 (scorecard)", f"V2 ({NOME_DESAF})"], [
         ("AUC / Gini", "AUC treino 0,624 (Gini 0,248)", f"Gini OOT {num(g('scorecard', 'OOT'), 3)} · OOS {num(g('scorecard', 'OOS'), 3)}",
-         f"Gini OOT {num(g('xgboost', 'OOT'), 3)} · OOS {num(g('xgboost', 'OOS'), 3)}"),
-        ("KS", "0,178 (teste aleatório)", f"OOT {num(MET[('scorecard', 'OOT')]['ks'], 3)}", f"OOT {num(MET[('xgboost', 'OOT')]['ks'], 3)}"),
+         f"Gini OOT {num(g(DESAF, 'OOT'), 3)} · OOS {num(g(DESAF, 'OOS'), 3)}"),
+        ("KS", "0,178 (teste aleatório)", f"OOT {num(MET[('scorecard', 'OOT')]['ks'], 3)}", f"OOT {num(MET[(DESAF, 'OOT')]['ks'], 3)}"),
         ("Validação", "randomSplit por linha, com vazamento", "holdout fora do tempo, sem vazamento", "holdout fora do tempo, sem vazamento"),
-        ("Estabilidade (competição)", "não medida", num(EST[('scorecard', 'OOT (holdout)')]['metrica'], 3), num(EST[('xgboost', 'OOT (holdout)')]['metrica'], 3)),
+        ("Estabilidade (competição)", "não medida", num(EST[('scorecard', 'OOT (holdout)')]['metrica'], 3), num(EST[(DESAF, 'OOT (holdout)')]['metrica'], 3)),
     ])}
 <p class="sub">Os números da V1 não são comparáveis (grão errado, vazamento, avaliação aleatória). A comparação honesta é a da V2 entre os dois modelos, no holdout.</p>"""
 
@@ -281,7 +284,7 @@ def gerar_grafo():
         No("rel", "tcc_relatorios", ["métricas e perfis"], "relatorio", ""),
     ], "silver")
     r1 = No("r1", "pd_scorecard @champion", [f"Gini OOT {num(g('scorecard', 'OOT'), 3)}", f"{N_VARS} variáveis"], "resultado", "")
-    r2 = No("r2", "pd_xgboost @challenger", [f"Gini OOT {num(g('xgboost', 'OOT'), 3)}"], "resultado", "")
+    r2 = No("r2", ("pd_xgboost_mono" if DESAF == "xgboost_mono" else "pd_xgboost") + " @challenger", [f"Gini OOT {num(g(DESAF, 'OOT'), 3)}"], "resultado", "")
     dash = No("dash", "Dashboard AI/BI", ["estabilidade, faixas,", "calibração"], "resultado", "")
     docs = No("docs", "Documentação", ["4 relatórios, 4 grafos,", "4 excalidraws"], "config", "")
     colunas = [("Entrada", [k, cfg]), ("Fases (Jobs)", [f1, f2, f3]), ("Unity Catalog", [uc]), ("Entregas", [r1, r2, dash, docs])]

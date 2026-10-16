@@ -43,7 +43,7 @@ print("amostras:", tamanhos, "| features:", len(FEATS))
 des, val = treino[treino["amostra"] == "DES"], treino[treino["amostra"] == "OOT"]
 pp = dp.poder_preditivo(des[FEATS + ["target", "safra"]], "target", colunas=FEATS, coluna_safra="safra",
                         df_validacao=val[FEATS + ["target", "safra"]])
-resumo_pp = pp.resumo.copy()
+resumo_pp = pp.resumo.to_pandas() if hasattr(pp.resumo, "to_pandas") else pp.resumo.copy()   # data_profiler devolve Polars
 print("data_profiler:", resumo_pp.columns.tolist()[:20])
 
 # 3. Scorecard WoE do Yggdrasil -------------------------------------------------------------------------

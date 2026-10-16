@@ -10,16 +10,16 @@ SELECT
 FROM metricas_particao;
 
 -- ds_particao
-SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' ELSE 'XGBoost sem restrição' END AS modelo, recorte,
+SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, recorte,
        n AS casos, bad_rate AS taxa_maus, auc, gini, gini_inf, gini_sup, ks
 FROM metricas_particao ORDER BY modelo, recorte;
 
 -- ds_semana
-SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' ELSE 'XGBoost sem restrição' END AS modelo, WEEK_NUM AS semana, gini, n AS casos
+SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, WEEK_NUM AS semana, gini, n AS casos
 FROM metricas_semana WHERE recorte = 'OOT' ORDER BY semana;
 
 -- ds_safra
-SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' ELSE 'XGBoost sem restrição' END AS modelo,
+SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo,
        to_date(concat(CAST(MONTH AS STRING), '01'), 'yyyyMMdd') AS safra, recorte, gini, ks, bad_rate AS taxa_maus
 FROM metricas_safra WHERE recorte IN ('OOS', 'OOT_A', 'OOT_B') ORDER BY safra;
 
@@ -27,7 +27,7 @@ FROM metricas_safra WHERE recorte IN ('OOS', 'OOT_A', 'OOT_B') ORDER BY safra;
 SELECT faixa, recorte, casos, taxa_maus FROM faixas_score WHERE recorte IN ('DES', 'OOT_A', 'OOT_B') ORDER BY faixa, recorte;
 
 -- ds_estabilidade
-SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' ELSE 'XGBoost sem restrição' END AS modelo, recorte,
+SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, recorte,
        media_gini, inclinacao, dp_residuos, metrica, semanas
 FROM estabilidade_competicao ORDER BY recorte, modelo;
 

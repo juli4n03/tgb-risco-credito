@@ -45,7 +45,10 @@ catalogo = dbutils.widgets.get("catalogo")
 prefixo = dbutils.widgets.get("prefixo_schema")
 T = lambda camada, nome: cfg.tabela(camada, nome, catalogo, prefixo)  # noqa: E731
 agora = datetime.now(timezone.utc)
-MODELOS = {"scorecard": "pd_scorecard", "xgboost_mono": "pd_xgboost_mono", "xgboost": "pd_xgboost"}
+# Todos os modelos com coluna de PD em dados_com_score (09 e 11), com o scorecard (champion) primeiro.
+_pds = [c for c in spark.table(T("gold", "dados_com_score")).columns if c.startswith("pd_")]
+MODELOS = {c[3:]: c for c in sorted(_pds, key=lambda c: (c != "pd_scorecard", c))}
+print("modelos avaliados:", list(MODELOS))
 RECORTES = ["DES", "OOS", "OOT_A", "OOT_B", "OOT"]
 
 d = pl.from_arrow(spark.table(T("gold", "dados_com_score"))
@@ -84,6 +87,16 @@ for modelo, col in MODELOS.items():
 metricas = pl.DataFrame(linhas)
 gravar(metricas, "metricas_particao", "TCC V2 - AUC, Gini, KS por partição (PD maior = mais risco), IC 95% bootstrap")
 print(metricas.select("modelo", "recorte", "n", "auc", "gini", "ks"))
+
+# Comparação pareada com o champion: diferença de Gini e IC por bootstrap nos mesmos casos.
+comparacao = []
+for modelo, col in MODELOS.items():
+    if modelo == "scorecard":
+        continue
+    for r in ["OOS", "OOT_A", "OOT_B", "OOT"]:
+        comparacao.append({"modelo": modelo, "recorte": r, **tm.bootstrap_diferenca(recorte(r), "pd_scorecard", col, n=200, seed=7)})
+gravar(pl.DataFrame(comparacao), "comparacao_modelos",
+       "TCC V2 - diferença de Gini de cada modelo contra o scorecard (champion), IC 95% por bootstrap pareado")
 
 # COMMAND ----------
 
@@ -240,7 +253,7 @@ def ks(modelo, r):
 
 
 # Skill data-science: boosting só se o ganho de KS no holdout pagar a perda de interpretabilidade.
-for modelo in ("xgboost_mono", "xgboost"):
+for modelo in [m for m in MODELOS if m != "scorecard"]:
     checagens.append({"modelo": modelo, "checagem": "ganho_ks_holdout_vs_scorecard",
                       "valor": ks(modelo, "OOT") - ks("scorecard", "OOT"), "ok": bool(ks(modelo, "OOT") > ks("scorecard", "OOT"))})
 gravar(pl.DataFrame(checagens), "checagens_modelo", "TCC V2 - checagens da skill data-science sobre os modelos")

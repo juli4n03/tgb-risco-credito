@@ -46,6 +46,17 @@ def test_score_invertido_da_auc_complementar():
     assert abs(inv["auc"] - (1 - tm.discrimination(DF)["auc"])) < 1e-12
 
 
+def test_bootstrap_diferenca_pareada():
+    melhor = pd_ + 0.5 * y * rng.uniform(0, 1, N)          # modelo b separa mais
+    d = DF.with_columns(pl.Series("pd_b", melhor))
+    r = tm.bootstrap_diferenca(d, "pd", "pd_b", n=50, seed=1)
+    ponto = tm.discrimination(d, "pd_b")["gini"] - tm.discrimination(d, "pd")["gini"]
+    assert abs(r["dif_gini"] - ponto) < 1e-12 and r["dif_inf"] <= r["dif_gini"] <= r["dif_sup"]
+    assert r["significativa"] and r["dif_inf"] > 0
+    igual = tm.bootstrap_diferenca(DF.with_columns(pl.col("pd").alias("pd_b")), "pd", "pd_b", n=20, seed=1)
+    assert igual["dif_gini"] == 0 and not igual["significativa"]
+
+
 def test_psi():
     assert tm.psi(DF, DF)["psi"] < 1e-12
     deslocado = DF.with_columns(pl.col("pd") * 1.5)

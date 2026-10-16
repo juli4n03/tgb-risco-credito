@@ -144,6 +144,32 @@ def bootstrap_ci(df, score_col: str = "pd", target: str = "target", n: int = 200
     return {f"{k}_{lado}": float(v) for k, vals in res.items() for lado, v in zip(("inf", "sup"), np.percentile(vals, q))}
 
 
+def bootstrap_diferenca(df, col_a: str, col_b: str, target: str = "target", n: int = 200, seed: int = 0,
+                        alpha: float = 0.05) -> dict:
+    """Diferença de Gini (b − a) com IC por bootstrap **pareado**: cada reamostra avalia os dois modelos nos
+    mesmos casos.
+
+    Como ler
+        IC que não contém 0 = diferença demonstrada entre os modelos naquela população.
+
+    Armadilhas
+        Comparar dois ICs individuais sobrepostos não basta (é conservador); use a diferença pareada.
+    """
+    d = _pl(df).select(col_a, col_b, target).drop_nulls()
+    a, b = d[col_a].to_numpy().astype(float), d[col_b].to_numpy().astype(float)
+    y = d[target].to_numpy().astype(int)
+    rng = np.random.default_rng(seed)
+    difs = []
+    for _ in range(n):
+        i = rng.integers(0, len(y), len(y))
+        ga = discrimination(pl.DataFrame({"s": a[i], "y": y[i]}), "s", "y")["gini"]
+        gb = discrimination(pl.DataFrame({"s": b[i], "y": y[i]}), "s", "y")["gini"]
+        difs.append(gb - ga)
+    ponto = discrimination(pl.DataFrame({"s": b, "y": y}), "s", "y")["gini"] - discrimination(pl.DataFrame({"s": a, "y": y}), "s", "y")["gini"]
+    inf, sup = np.percentile(difs, [100 * alpha / 2, 100 * (1 - alpha / 2)])
+    return {"dif_gini": float(ponto), "dif_inf": float(inf), "dif_sup": float(sup), "significativa": bool(inf > 0 or sup < 0)}
+
+
 def calibration_slope_intercept(df, pd_col: str = "pd", target: str = "target") -> dict:
     """Regressão logística do target sobre logit(PD): slope ≈ 1 e intercept ≈ 0 é calibrado.
 
