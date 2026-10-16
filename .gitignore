@@ -7,3 +7,4 @@ __pycache__/
 requirements.lock.txt
 *.pdf
 .venv.quebrado
+.claude/

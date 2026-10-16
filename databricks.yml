@@ -5,6 +5,25 @@
 bundle:
   name: Projetos
 
+include:
+  - resources/*.yml
+
+# Parâmetros do pipeline da V2. Os notebooks recebem os mesmos nomes como parâmetros do Job.
+variables:
+  catalogo:
+    description: Catálogo do Unity Catalog (Free Edition só tem 'workspace')
+    default: workspace
+  prefixo_schema:
+    description: Prefixo dos schemas das camadas (tcc_bronze, tcc_silver, ...)
+    default: tcc
+
+# Material da V1 e planilhas não precisam ir para o workspace
+# (o que está no .gitignore, como o PDF e o .venv, já fica de fora).
+sync:
+  exclude:
+    - Projeto_V2/00_Scripts_V1/**
+    - "*.xlsx"
+
 targets:
   dev:
     mode: development
