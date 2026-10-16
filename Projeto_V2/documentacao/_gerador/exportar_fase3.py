@@ -44,6 +44,8 @@ def main():
         "calibracao_decis": tabela(f"{R}.calibracao_decis", "modelo, recorte, decil"),
         "faixas": tabela(f"{R}.faixas_score", "recorte, faixa"),
         "checagens": tabela(f"{R}.checagens_modelo", "modelo, checagem"),
+        "comparacao": tabela(f"{R}.comparacao_modelos", "modelo, recorte"),
+        "importancia_adicionais": tabela(f"{R}.importancia_modelos_adicionais", "shap_catboost DESC"),
         "base": consultar(f"SELECT COUNT(*) AS linhas, COUNT(DISTINCT case_id) AS casos, SUM(target) AS maus, "
                           f"MIN(score_scorecard) AS score_min, MAX(score_scorecard) AS score_max FROM {G}.dados_com_score")[0],
     }

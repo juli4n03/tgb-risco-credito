@@ -31,10 +31,13 @@ MET = {(m["modelo"], m["recorte"]): m for m in D["metricas"]}
 CAL = {(c["modelo"], c["recorte"]): c for c in D["calibracao"]}
 EST = {(x["modelo"], x["recorte"]): x for x in D["estabilidade"]}
 PSI = {(p["modelo"], p["recorte"]): p["psi"] for p in D["psi"]}
-NOME = {"scorecard": "Scorecard (logística WoE)", "xgboost_mono": "XGBoost monotônico", "xgboost": "XGBoost sem restrição"}
-COR = {"scorecard": "--serie-1", "xgboost_mono": "--serie-2", "xgboost": "--serie-3"}
+NOME = {"scorecard": "Scorecard (logística WoE)", "xgboost_mono": "XGBoost monotônico", "xgboost": "XGBoost sem restrição",
+        "lightgbm_mono": "LightGBM monotônico", "catboost": "CatBoost", "ebm": "EBM"}
+COR = {"scorecard": "--serie-1", "xgboost_mono": "--serie-2", "xgboost": "--serie-3", "lightgbm_mono": "--serie-4",
+       "catboost": "--serie-5", "ebm": "--serie-7"}
 # Desafiante: o XGBoost monotônico (skill data-science); dados antigos só têm o XGBoost sem restrição.
-MODELOS = [m for m in ("scorecard", "xgboost_mono", "xgboost") if m in MOD]
+MODELOS = [m for m in ("scorecard", "xgboost_mono", "xgboost", "lightgbm_mono", "catboost", "ebm") if m in MOD]
+PRINCIPAIS = [m for m in ("scorecard", "xgboost_mono", "xgboost") if m in MOD]   # séries dos gráficos
 DESAFIANTE = "xgboost_mono" if "xgboost_mono" in MOD else "xgboost"
 ETAPAS = [
     ("1_cobertura", "1. Cobertura em DES < 5%"),
@@ -244,7 +247,7 @@ def secao_discriminacao():
         if s["recorte"] in ("OOS", "OOT_A", "OOT_B"):
             safras[s["modelo"]][s["MONTH"]] = s["gini"]
     meses = sorted({m for d_ in safras.values() for m in d_})
-    g1 = linhas([str(m) for m in meses], [(NOME[mo], COR[mo], [safras[mo].get(m) for m in meses]) for mo in MODELOS],
+    g1 = linhas([str(m) for m in meses], [(NOME[mo], COR[mo], [safras[mo].get(m) for m in meses]) for mo in PRINCIPAIS],
                 "Gini por safra", fmt_y=lambda v: num(v, 2), rotulo_x=lambda s: mes(int(s)),
                 marcas_x={meses.index(202001): "OOT_A", meses.index(202004): "OOT_B"} if 202004 in meses else None, minimo=0.0)
     sem = defaultdict(dict)
@@ -252,17 +255,17 @@ def secao_discriminacao():
         if s["recorte"] == "OOT":
             sem[s["modelo"]][s["WEEK_NUM"]] = s["gini"]
     ws = sorted({w for d_ in sem.values() for w in d_})
-    g2 = linhas([str(w) for w in ws], [(NOME[mo], COR[mo], [sem[mo].get(w) for w in ws]) for mo in MODELOS],
+    g2 = linhas([str(w) for w in ws], [(NOME[mo], COR[mo], [sem[mo].get(w) for w in ws]) for mo in PRINCIPAIS],
                 "Gini por semana no holdout", fmt_y=lambda v: num(v, 2), rotulo_x=lambda s: s if int(s) % 4 == 0 else "", minimo=0.0)
     return f"""<p>Métricas de <code>tcc_metricas.discrimination</code> (definição do <code>credit-analytics</code>) sobre a PD
 (<strong>PD maior = mais risco</strong>). IC de 95% por bootstrap com 200 reamostragens (não calculado em DES).</p>
 {tabela(["Modelo", "Recorte", "Casos", "Taxa de maus", "AUC", "Gini", "IC 95% Gini", "KS", "IC 95% KS"], linhas_,
         numericas=[2, 3, 4, 5, 7], classe="compacta")}
 <div class="figura"><h4>Gini por safra (OOS em 2019; holdout em 2020)</h4>
-{legenda([(COR[m], NOME[m]) for m in MODELOS])}{g1}</div>
+{legenda([(COR[m], NOME[m]) for m in PRINCIPAIS])}{g1}</div>
 <div class="figura"><h4>Gini por semana no holdout (WEEK_NUM, só casos de 2020)</h4>
 <p class="sub">É a série que entra na métrica de estabilidade da competição. Semanas com menos de 30 maus ficam de fora.</p>
-{legenda([(COR[m], NOME[m]) for m in MODELOS])}{g2}</div>"""
+{legenda([(COR[m], NOME[m]) for m in PRINCIPAIS])}{g2}</div>"""
 
 
 def secao_estabilidade():
@@ -382,22 +385,96 @@ py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase3.py
 py -3.12 tests/test_tcc_metricas.py                           # métricas contra o sklearn</code></pre>"""
 
 
+YGG_ARQ = PASTA / "verificacao_yggdrasil.json"
+
+
+def secao_comparacao():
+    if len(MODELOS) <= 3 and not D.get("comparacao"):
+        return ""
+    cmp_ = {(c["modelo"], c["recorte"]): c for c in D.get("comparacao", [])}
+
+    def dif(m):
+        c = cmp_.get((m, "OOT"))
+        if not c:
+            return "—"
+        sinal = "+" if c["dif_gini"] >= 0 else ""
+        return (f"{sinal}{num(c['dif_gini'], 4)} [{num(c['dif_inf'], 4)}; {num(c['dif_sup'], 4)}]"
+                + (" <strong>*</strong>" if c["significativa"] else ""))
+
+    linhas_ = [(NOME[m], f"<code>@{MOD[m]['alias']}</code>", num(gini(m, 'OOS'), 4), num(gini(m, 'OOT_A'), 4), num(gini(m, 'OOT_B'), 4),
+                f"<strong>{num(gini(m, 'OOT'), 4)}</strong>", num(MET[(m, 'OOT')]['ks'], 4),
+                num(EST[(m, 'OOT (holdout)')]['metrica'], 4) if (m, 'OOT (holdout)') in EST else "—", dif(m)) for m in MODELOS]
+    imp = D.get("importancia_adicionais", [])[:15]
+    return f"""<p>Todos os modelos estimados nas mesmas condições (mesmas variáveis, ajuste em DES, tuning na OOS, holdout intocado) e
+avaliados com as mesmas métricas. A última coluna é a diferença de Gini contra o scorecard no OOT, com IC de 95% por bootstrap
+<strong>pareado</strong> (os dois modelos avaliados nos mesmos casos reamostrados); <strong>*</strong> = diferença demonstrada.</p>
+{tabela(["Modelo", "Alias", "Gini OOS", "Gini OOT_A", "Gini OOT_B", "Gini OOT", "KS OOT", "Estabilidade OOT", "Δ Gini vs scorecard (OOT)"],
+        linhas_, numericas=[2, 3, 4, 5, 6, 7], classe="compacta")}
+<p class="sub"><strong>CatBoost</strong>: categóricas cruas com <em>ordered target statistics</em>; <strong>LightGBM</strong>: mesmas restrições
+monotônicas do XGBoost monotônico; <strong>EBM</strong>: modelo aditivo com uma curva de efeito por variável (e 10 interações), ajustado numa
+amostra de 300 mil casos de DES.</p>
+{('<h3>Importância nos modelos adicionais (15 maiores pelo CatBoost)</h3>' + tabela(["Feature", "Conjunto", "IV", "|SHAP| CatBoost", "|SHAP| LightGBM", "Importância EBM"],
+        [(f"<code>{i['feature']}</code>", i["conjunto"], num(i["iv"], 4), num(i["shap_catboost"], 4), num(i["shap_lightgbm"], 4),
+          num(i["ebm_importancia"], 4) if i.get("ebm_importancia") is not None else "—") for i in imp], numericas=[2, 3, 4, 5], classe="compacta")) if imp else ''}"""
+
+
+def secao_yggdrasil():
+    if not YGG_ARQ.exists():
+        return "<p>Verificação ainda não executada.</p>"
+    y = json.loads(YGG_ARQ.read_text(encoding="utf-8"))
+    am = y["amostras"]
+    hold = tabela(["Modelo", "AUC", "IC 95% AUC", "Gini", "KS", "IC 95% KS"],
+                  [(e(h["modelo"]), num(h["auc"], 4), f"[{num(h['auc_ic'][0], 4)}; {num(h['auc_ic'][1], 4)}]", num(h["gini"], 4),
+                    num(h["ks"], 4), f"[{num(h['ks_ic'][0], 4)}; {num(h['ks_ic'][1], 4)}]") for h in y["holdout"]],
+                  numericas=[1, 3, 4], classe="compacta")
+    funil_y = tabela(["Etapa", "Entrada", "Excluídas", "Saída"],
+                     [(f["etapa"], num(f["n_entrada"]), num(f["n_excluidas"]), num(f["n_saida"])) for f in y["selecao_funil"]],
+                     numericas=[1, 2, 3], classe="compacta")
+    chk = y["checagens_skill"]
+    pp = y["data_profiler"]["resumo"]
+    descartar_nulos = sum(1 for r in pp if (r.get("motivo_recomendacao") or "").startswith("nao eleita no profiling: nulos"))
+    vaz = [r["variavel"] for r in pp if r.get("suspeita_vazamento")]
+    return f"""<p>Verificação cruzada com o <strong>motor da skill <code>data-science</code></strong> — Yggdrasil {y['yggdrasil']} num ambiente local com as
+restrições da skill (<code>scikit-learn&lt;1.8</code>, <code>pandas&lt;3</code>, <code>mlflow&lt;3</code>) — e com a triagem da skill
+<code>data-profiler</code>. Amostra determinística por hash do <code>case_id</code>: {num(am['DES'])} casos de DES, {num(am['OOT'])} da OOS
+(validação, o "OOT" da skill) e {num(am['HOLDOUT'])} do holdout de 2020, com as {y['n_features_candidatas']} variáveis aprovadas até a etapa 5.
+O holdout ficou fora do <code>ModelSegmenter</code> e só foi pontuado no fim, como a skill manda.</p>
+<h3>Holdout: Yggdrasil × Fase 3 nas mesmas linhas</h3>{hold}
+<div class="caixa ok"><p>Os dois motores chegam ao mesmo patamar: o scorecard WoE do Yggdrasil (seleção própria, {len(y['selecionadas_scorecard'])} variáveis,
+ajustado em 15% de DES) e o da Fase 3 (25 variáveis, DES inteiro) têm ICs de AUC sobrepostos; os XGBoost monotônicos praticamente coincidem.
+O Hosmer-Lemeshow também rejeita no Yggdrasil (p = {y['hosmer_lemeshow_scorecard']['p_value']:.1e}): efeito do tamanho da amostra.</p></div>
+<h3>Seleção do Yggdrasil (<code>select_features</code>)</h3>{funil_y}
+<h3>Triagem do <code>data_profiler</code></h3>
+<p>{descartar_nulos} das {len(pp)} variáveis mais fortes recebem "Descartar" por <em>nulos &gt; 5%</em> — o critério de elegibilidade herdado da V1.
+Aqui ele é conservador demais: o nulo carrega informação (o próprio profiler mede <code>poder_do_nulo</code>), e o binning trata o nulo como faixa
+própria. Suspeita de vazamento sinalizada: {len(vaz)} variáveis{(' (' + ', '.join(f'<code>{v}</code>' for v in vaz[:8]) + ')') if vaz else ''} — o padrão
+<code>over</code> do profiler casa com <em>overdue</em> (atraso <strong>passado</strong>), que é legítimo.</p>
+<h3>Checagens da skill no holdout</h3>
+{tabela(["Checagem", "Resultado"], [(f"<code>{k}</code>", "ok" if v else "<strong>falha</strong>") for k, v in chk.items()], classe="compacta")}
+<p class="sub">Ambiente: venv <code>~/.claude-local/venvs/data-science</code> (Python 3.13). Achado: o <code>data_profiler</code> não funciona com
+Polars 2 (<code>cast(Date)</code> de texto foi removido); foi preciso fixar <code>polars&lt;2</code>, que vale incluir no <code>restricoes.txt</code>
+da skill. Script: <code>Projeto_V2/yggdrasil/verificacao.py</code>; tempo: {num(y['minutos'], 1)} min.</p>"""
+
+
 def gerar_relatorio():
-    secoes = [
-        ("resumo", "1. Resumo", secao_resumo()),
-        ("feito", "2. O que foi feito", secao_feito()),
-        ("funil", "3. Funil de seleção (DES)", secao_funil()),
-        ("scorecard", "4. Scorecard: coeficientes e binning", secao_scorecard()),
-        ("xgb", "5. XGBoost desafiante", secao_xgb()),
-        ("discriminacao", "6. Discriminação por partição, safra e semana", secao_discriminacao()),
-        ("estabilidade", "7. Estabilidade: métrica da competição, PSI e CSI", secao_estabilidade()),
-        ("calibracao", "8. Calibração", secao_calibracao()),
-        ("faixas", "9. Escala de score e faixas de risco", secao_faixas()),
-        ("checagens", "10. Checagens", secao_checagens()),
-        ("registro", "11. MLflow e Unity Catalog", secao_registro()),
-        ("limitacoes", "12. Limitações", secao_limitacoes()),
-        ("reproduzir", "13. Como reproduzir", secao_reproduzir()),
+    blocos = [
+        ("resumo", "Resumo", secao_resumo()),
+        ("feito", "O que foi feito", secao_feito()),
+        ("funil", "Funil de seleção (DES)", secao_funil()),
+        ("scorecard", "Scorecard: coeficientes e binning", secao_scorecard()),
+        ("xgb", "XGBoost desafiante", secao_xgb()),
+        ("comparacao", "Comparação de todos os modelos", secao_comparacao()),
+        ("discriminacao", "Discriminação por partição, safra e semana", secao_discriminacao()),
+        ("estabilidade", "Estabilidade: métrica da competição, PSI e CSI", secao_estabilidade()),
+        ("calibracao", "Calibração", secao_calibracao()),
+        ("faixas", "Escala de score e faixas de risco", secao_faixas()),
+        ("checagens", "Checagens", secao_checagens()),
+        ("yggdrasil", "Verificação cruzada com a skill data-science (Yggdrasil)", secao_yggdrasil()),
+        ("registro", "MLflow e Unity Catalog", secao_registro()),
+        ("limitacoes", "Limitações", secao_limitacoes()),
+        ("reproduzir", "Como reproduzir", secao_reproduzir()),
     ]
+    secoes = [(i, f"{n}. {t}", h) for n, (i, t, h) in enumerate([b for b in blocos if b[2]], start=1)]
     sub = (f"TCC V2 — scorecard WoE (champion) e XGBoost (challenger), avaliados no holdout de 2020. Dados extraídos em "
            f"{D['gerado_em'][:10]}; Job executado em {EXEC['inicio'][:10]}.")
     (PASTA / "fase3_relatorio.html").write_text(pagina("Relatório da Fase 3: modelagem e avaliação", sub, secoes), encoding="utf-8")
