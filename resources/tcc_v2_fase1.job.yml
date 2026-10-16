@@ -48,3 +48,9 @@ resources:
             - task_key: validar_bronze
           notebook_task:
             notebook_path: ../Projeto_V2/pipeline/03_spine.py
+
+        - task_key: perfil_bronze
+          depends_on:
+            - task_key: spine
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/04_perfil_bronze.py

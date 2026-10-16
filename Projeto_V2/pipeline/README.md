@@ -7,9 +7,13 @@ os notebooks numerados de `Projeto_V2/01_…` a `06_01_…`, que ficam como refe
 ## Fase 1: bronze e spine
 
 ```
-00_preparar ──► ingestao (for_each, 4 em paralelo) ──► 02_validar_bronze ──► 03_spine
+00_preparar ──► ingestao (for_each, 4 em paralelo) ──► 02_validar_bronze ──► 03_spine ──► 04_perfil_bronze
                 └─ 01_ingestao_fonte × 17 fontes
 ```
+
+Documentação da fase em [`../documentacao/fase_1/`](../documentacao/fase_1): relatório descritivo
+(`fase1_relatorio.html`), grafo interativo (`fase1_grafo.html`) e o mesmo grafo para o Excalidraw
+(`fase1_grafo.excalidraw`).
 
 | Notebook | Lê | Grava |
 |---|---|---|
@@ -17,6 +21,7 @@ os notebooks numerados de `Projeto_V2/01_…` a `06_01_…`, que ficam como refe
 | `01_ingestao_fonte` | Volume `00_dados/v2_projeto/parquet_files/train` | `tcc_bronze.<fonte>` (datas `DATE`, comentários de coluna, `CLUSTER BY case_id` nas grandes) |
 | `02_validar_bronze` | parquet de origem + `tcc_bronze.*` | `tcc_relatorios.inventario_bronze` |
 | `03_spine` | `tcc_bronze.train_base` | `tcc_silver.spine`, `tcc_relatorios.volumetria_particao` |
+| `04_perfil_bronze` | `tcc_bronze.*`, `tcc_silver.spine` | `tcc_relatorios.perfil_{fontes,colunas,categorias,datas_decisao}`, `cobertura_fonte_safra` |
 
 `tcc_config.py` é Python puro: fontes, nomes no Unity Catalog, regra de tipos e períodos da
 partição ficam só nele. Os testes em [`tests/`](../../tests) rodam sem Spark.
