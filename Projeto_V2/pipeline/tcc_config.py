@@ -148,3 +148,101 @@ def periodo(month: int) -> str:
     if month >= MES_INICIO_OOT:
         return "OOT_A"
     return "DEV"
+
+
+# ---------------------------------------------------------------------------
+# Fase 2: features point-in-time
+# ---------------------------------------------------------------------------
+# Todas as regras abaixo vêm de achados medidos no perfil da Fase 1
+# (Projeto_V2/documentacao/fase_1/fase1_relatorio.html).
+
+# Código que o Kaggle usa como "sem informação" nas categóricas mascaradas (moda de 53 colunas).
+DESCONHECIDO = "a55475b1"
+
+# Datas fora deste intervalo são sentinelas (1900-01-01, 1900-01-15, 2098-01-15) e viram nulo.
+DATA_MIN_VALIDA = "1901-01-01"
+DATA_MAX_VALIDA = "2050-12-31"
+
+# Datas de consulta/atualização: ficam de 0 a +14 dias depois da decisão em quase todos os
+# registros. São metadados da extração, não eventos do cliente: saem das features.
+COLUNAS_METADADO: Dict[str, List[str]] = {
+    "static_cb_0": ["assignmentdate_4527235D", "responsedate_4527233D", "responsedate_1012D",
+                    "responsedate_4917613D"],
+    "tax_registry_a_1": ["recorddate_4527225D"],
+    "credit_bureau_a_1": ["refreshdate_3813885D", "lastupdate_1112D", "lastupdate_388D"],
+    "credit_bureau_b_1": ["lastupdate_260D"],
+}
+
+# Datas planejadas (vencimento, fim previsto): ficar depois da decisão é legítimo.
+# Viram "dias até" a data, em vez de "dias desde".
+DATAS_PLANEJADAS: Dict[str, List[str]] = {
+    "credit_bureau_a_1": ["dateofcredend_289D", "dateofcredend_353D"],
+    "credit_bureau_b_1": ["contractmaturitydate_151D"],
+    "deposit_1": ["contractenddate_991D"],
+}
+
+JANELAS_MESES = (3, 6, 12)        # a janela de 1 mês da V1 fica vazia para quase todos os casos
+LIMITE_ALTA_CARDINALIDADE = 200   # categóricas acima disso viram só contagem de distintos
+TOP_CATEGORIAS = 5                # contagens por categoria: as 5 mais frequentes em DES
+
+# Conjuntos de features. Tipos:
+#   caso      - 1 linha por caso na origem: colunas tratadas, sem agregação
+#   pessoa    - person_1: linha do requerente (num_group1 = 0) + contagem de pessoas ligadas
+#   historico - várias linhas por caso: agregação por case_id, com corte temporal e janelas
+#   fiscal    - registros fiscais padronizados (valor, empregador, data) e agregados
+# Âncora = data do evento do registro. Registros com âncora >= date_decision são descartados;
+# registros sem âncora ficam no histórico, mas fora das janelas.
+CONJUNTOS_FEATURES: Dict[str, dict] = {
+    "static": {"tipo": "caso", "fonte": "static_0", "prefixo": "st"},
+    "static_cb": {"tipo": "caso", "fonte": "static_cb_0", "prefixo": "cb"},
+    "pessoa": {"tipo": "pessoa", "fonte": "person_1", "prefixo": "pe"},
+    "pessoa_detalhe": {"tipo": "historico", "fonte": "person_2", "prefixo": "pe2"},
+    "pedidos": {"tipo": "historico", "fonte": "applprev_1", "prefixo": "ap",
+                "ancora": "creationdate_885D"},
+    "pedidos_detalhe": {"tipo": "historico", "fonte": "applprev_2", "prefixo": "ap2",
+                        "ancora_pai": {"fonte": "applprev_1", "coluna": "creationdate_885D"}},
+    # Bureau A mistura contrato ativo (739D) e encerrado (181D) na mesma linha.
+    "bureau_a": {"tipo": "historico", "fonte": "credit_bureau_a_1", "prefixo": "ba",
+                 "ancora_expr": "coalesce(dateofcredstart_739D, dateofcredstart_181D)"},
+    # Pares ano/mês verificados no dado: (1139T, 158T) e (507T, 706T). O mês só conta
+    # se terminou antes da decisão (ancora_fim_mes).
+    "bureau_a_pagamentos": {"tipo": "historico", "fonte": "credit_bureau_a_2", "prefixo": "ba2",
+                            "ancora_expr": "coalesce(make_date(int(pmts_year_1139T), int(pmts_month_158T), 1), "
+                                           "make_date(int(pmts_year_507T), int(pmts_month_706T), 1))",
+                            "ancora_fim_mes": True,
+                            "excluir": ["pmts_year_1139T", "pmts_month_158T", "pmts_year_507T", "pmts_month_706T"]},
+    "bureau_b": {"tipo": "historico", "fonte": "credit_bureau_b_1", "prefixo": "bb",
+                 "ancora": "contractdate_551D"},
+    "bureau_b_pagamentos": {"tipo": "historico", "fonte": "credit_bureau_b_2", "prefixo": "bb2",
+                            "ancora": "pmts_date_1107D"},
+    # Provedores A e C têm a mesma escala de valores (mediana ~1.400, máximo 87.115,6) e
+    # cobrem períodos complementares: unificados. B (valores ~10x maiores, só 2020) fica à parte.
+    "fiscal_ac": {"tipo": "fiscal", "prefixo": "fac", "janelas": False, "partes": [
+        {"fonte": "tax_registry_a_1", "valor": "amount_4527230A", "empregador": "name_4527232M", "data": None},
+        {"fonte": "tax_registry_c_1", "valor": "pmtamount_36A", "empregador": "employername_160M",
+         "data": "processingdate_168D"},
+    ]},
+    "fiscal_b": {"tipo": "fiscal", "prefixo": "fb", "janelas": False, "partes": [
+        {"fonte": "tax_registry_b_1", "valor": "amount_4917619A", "empregador": "name_4917606M",
+         "data": "deductiondate_4917603D"},
+    ]},
+    "deposito": {"tipo": "historico", "fonte": "deposit_1", "prefixo": "dp", "ancora": "openingdate_313D"},
+    "cartao_debito": {"tipo": "historico", "fonte": "debitcard_1", "prefixo": "dc", "ancora": "openingdate_857D"},
+    "outros": {"tipo": "historico", "fonte": "other_1", "prefixo": "ot"},
+}
+
+
+def fontes_do_conjunto(conjunto: str) -> List[str]:
+    d = CONJUNTOS_FEATURES[conjunto]
+    return [p["fonte"] for p in d["partes"]] if d["tipo"] == "fiscal" else [d["fonte"]]
+
+
+def nome_feature(prefixo: str, *partes: str) -> str:
+    """('ap', 'credamount_590A', 'max', '6m') -> 'ap__credamount_590A__max__6m'"""
+    return "__".join([prefixo, *[p for p in partes if p]])
+
+
+def slug(valor) -> str:
+    """Valor de categoria -> pedaço de nome de coluna: 'PRIMARY_MOBILE' -> 'primary_mobile'."""
+    s = re.sub(r"[^0-9a-zA-Z]+", "_", str(valor)).strip("_").lower()
+    return (s or "vazio")[:30]

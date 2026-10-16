@@ -72,6 +72,29 @@ def test_periodo():
     assert cfg.periodo(202010) == "OOT_B"
 
 
+def test_fase2_nomes_e_slug():
+    assert cfg.nome_feature("ap", "credamount_590A", "max", "6m") == "ap__credamount_590A__max__6m"
+    assert cfg.nome_feature("ba", "n_registros") == "ba__n_registros"
+    assert cfg.slug("PRIMARY_MOBILE") == "primary_mobile"
+    assert cfg.slug("P33_145_161") == "p33_145_161"
+    assert cfg.slug("a b/c") == "a_b_c"
+    assert cfg.slug("") == "vazio"
+
+
+def test_fase2_conjuntos_coerentes():
+    prefixos = [c["prefixo"] for c in cfg.CONJUNTOS_FEATURES.values()]
+    assert len(prefixos) == len(set(prefixos)), "prefixos repetidos geram nomes de feature iguais"
+    usadas = {f for n in cfg.CONJUNTOS_FEATURES for f in cfg.fontes_do_conjunto(n)}
+    assert usadas == set(cfg.FONTES) - {"train_base"}, "toda fonte (menos train_base) entra em algum conjunto"
+    assert cfg.fontes_do_conjunto("fiscal_ac") == ["tax_registry_a_1", "tax_registry_c_1"]
+    for fonte in list(cfg.COLUNAS_METADADO) + list(cfg.DATAS_PLANEJADAS):
+        assert fonte in cfg.FONTES
+    # metadado e data planejada são categorias exclusivas, e todas são datas (sufixo D)
+    for fonte, cols in cfg.COLUNAS_METADADO.items():
+        assert not set(cols) & set(cfg.DATAS_PLANEJADAS.get(fonte, []))
+        assert all(cfg.eh_coluna_data(c) for c in cols)
+
+
 if __name__ == "__main__":
     testes = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for teste in testes:

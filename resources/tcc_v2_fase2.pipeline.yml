@@ -1,0 +1,20 @@
+# Pipeline declarativo da Fase 2: features point-in-time (silver), base de modelagem (gold) e dicionário (ml).
+# Normalmente roda dentro do Job tcc_v2_fase2 (depois do contrato). Para rodar sozinho:
+#   databricks bundle run tcc_v2_fase2_features -t dev
+resources:
+  pipelines:
+    tcc_v2_fase2_features:
+      name: tcc_v2_fase2_features
+      catalog: ${var.catalogo}
+      schema: ${var.prefixo_schema}_silver
+      serverless: true
+      continuous: false
+      channel: CURRENT
+      root_path: ../Projeto_V2/pipeline
+      libraries:
+        - glob:
+            include: ../Projeto_V2/pipeline/fase2_pipeline/**
+      configuration:
+        tcc.catalogo: ${var.catalogo}
+        tcc.prefixo_schema: ${var.prefixo_schema}
+        tcc.raiz: ${workspace.file_path}/Projeto_V2/pipeline

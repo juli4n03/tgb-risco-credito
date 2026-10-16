@@ -1,0 +1,38 @@
+# Fase 2 da V2: contrato (DES) -> pipeline de features -> validação -> perfil descritivo.
+#   databricks bundle deploy -t dev
+#   databricks bundle run tcc_v2_fase2 -t dev
+resources:
+  jobs:
+    tcc_v2_fase2:
+      name: tcc_v2_fase2_features
+      description: "TCC V2 - Fase 2: features point-in-time por conjunto, base de modelagem e perfil"
+      max_concurrent_runs: 1
+
+      parameters:
+        - name: catalogo
+          default: ${var.catalogo}
+        - name: prefixo_schema
+          default: ${var.prefixo_schema}
+
+      tasks:
+        - task_key: contrato
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/05_contrato_features.py
+
+        - task_key: features
+          depends_on:
+            - task_key: contrato
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.tcc_v2_fase2_features.id}
+
+        - task_key: validar_features
+          depends_on:
+            - task_key: features
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/06_validar_features.py
+
+        - task_key: perfil_features
+          depends_on:
+            - task_key: validar_features
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/07_perfil_features.py
