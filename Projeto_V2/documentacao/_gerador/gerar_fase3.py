@@ -404,18 +404,31 @@ def secao_comparacao():
     linhas_ = [(NOME[m], f"<code>@{MOD[m]['alias']}</code>", num(gini(m, 'OOS'), 4), num(gini(m, 'OOT_A'), 4), num(gini(m, 'OOT_B'), 4),
                 f"<strong>{num(gini(m, 'OOT'), 4)}</strong>", num(MET[(m, 'OOT')]['ks'], 4),
                 num(EST[(m, 'OOT (holdout)')]['metrica'], 4) if (m, 'OOT (holdout)') in EST else "—", dif(m)) for m in MODELOS]
-    imp = D.get("importancia_adicionais", [])[:15]
+    # importância por modelo adicional: uma linha por variável, colunas por modelo (ordem pelo primeiro modelo presente)
+    por_mod = {}
+    for i in D.get("importancia_adicionais", []):
+        por_mod.setdefault(i["modelo"], {})[i["feature"]] = i
+    mods_imp = [m for m in ("catboost", "lightgbm_mono", "ebm") if m in por_mod]
+    ref = mods_imp[0] if mods_imp else None
+    top = sorted(por_mod.get(ref, {}).values(), key=lambda i: -(i["importancia"] or 0))[:15] if ref else []
+    tab_imp = ""
+    if top:
+        tab_imp = (f"<h3>Importância nos modelos adicionais (15 maiores pelo {NOME[ref]})</h3>"
+                   + tabela(["Feature", "Conjunto", "IV"] + [NOME[m] for m in mods_imp],
+                            [(f"<code>{i['feature']}</code>", i["conjunto"], num(i["iv"], 4),
+                              *[num(por_mod[m].get(i["feature"], {}).get("importancia"), 4) for m in mods_imp]) for i in top],
+                            numericas=list(range(2, 3 + len(mods_imp))), classe="compacta")
+                   + "<p class='sub'>|SHAP| médio no LightGBM e no CatBoost; importância média absoluta dos termos no EBM.</p>")
     return f"""<p>Todos os modelos estimados nas mesmas condições (mesmas variáveis, ajuste em DES, tuning na OOS, holdout intocado) e
 avaliados com as mesmas métricas. A última coluna é a diferença de Gini contra o scorecard no OOT, com IC de 95% por bootstrap
 <strong>pareado</strong> (os dois modelos avaliados nos mesmos casos reamostrados); <strong>*</strong> = diferença demonstrada.</p>
 {tabela(["Modelo", "Alias", "Gini OOS", "Gini OOT_A", "Gini OOT_B", "Gini OOT", "KS OOT", "Estabilidade OOT", "Δ Gini vs scorecard (OOT)"],
         linhas_, numericas=[2, 3, 4, 5, 6, 7], classe="compacta")}
-<p class="sub"><strong>CatBoost</strong>: categóricas cruas com <em>ordered target statistics</em>; <strong>LightGBM</strong>: mesmas restrições
-monotônicas do XGBoost monotônico; <strong>EBM</strong>: modelo aditivo com uma curva de efeito por variável (e 10 interações), ajustado numa
-amostra de 300 mil casos de DES.</p>
-{('<h3>Importância nos modelos adicionais (15 maiores pelo CatBoost)</h3>' + tabela(["Feature", "Conjunto", "IV", "|SHAP| CatBoost", "|SHAP| LightGBM", "Importância EBM"],
-        [(f"<code>{i['feature']}</code>", i["conjunto"], num(i["iv"], 4), num(i["shap_catboost"], 4), num(i["shap_lightgbm"], 4),
-          num(i["ebm_importancia"], 4) if i.get("ebm_importancia") is not None else "—") for i in imp], numericas=[2, 3, 4, 5], classe="compacta")) if imp else ''}"""
+<p class="sub"><strong>LightGBM</strong>: mesmas restrições monotônicas do XGBoost monotônico, Optuna com 10 tentativas;
+<strong>CatBoost</strong>: categóricas cruas com <em>ordered target statistics</em>, parâmetros fixos da melhor de duas tentativas (cada tentativa
+levava de 22 a 55 min no CPU do serverless e as duas deram a mesma AUC na OOS); <strong>EBM</strong>: modelo aditivo puro (uma curva por
+variável, sem interações), ajustado numa amostra de 200 mil casos de DES.</p>
+{tab_imp}"""
 
 
 def secao_yggdrasil():
