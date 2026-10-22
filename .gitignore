@@ -1,0 +1,14 @@
+# Ambientes e ferramentas locais
+.venv/
+.claude/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+mlruns/
+.databricks/
+
+# Dados nunca entram no git (ficam no Drive ou no Unity Catalog)
+v3/dados/
+*.parquet
+*.pdf
+.env
