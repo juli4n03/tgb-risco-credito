@@ -1,0 +1,17 @@
+# Fase 3.1 da V3: triagem com o data_profiler (skill data-profiler) na base inteira, em Spark serverless.
+resources:
+  jobs:
+    tgb_v3_triagem:
+      name: tgb_v3_31_triagem
+      description: "TGB V3 - Fase 3.1: profile + poder preditivo (data_profiler) em DES/OOS de 2019 e exportação das candidatas"
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalogo
+          default: ${var.catalogo}
+        - name: schema_v3
+          default: ${var.schema_v3}
+      tasks:
+        - task_key: triagem
+          timeout_seconds: 10800
+          notebook_task:
+            notebook_path: ../pipeline/31_triagem.py

@@ -1,0 +1,25 @@
+# Bundle da V3 do TGB. Lê as tabelas da V2 (bundle em ../v2) e escreve só no schema tcc_v3.
+#   cd v3 && databricks bundle deploy -t dev -p DEFAULT && databricks bundle run tgb_v3_triagem -t dev -p DEFAULT
+
+bundle:
+  name: tgb_v3
+
+include:
+  - resources/*.yml
+
+variables:
+  catalogo:
+    description: Catálogo do Unity Catalog (Free Edition só tem 'workspace')
+    default: workspace
+  schema_v3:
+    description: Schema onde a V3 grava (tabelas e o Volume 'artefatos')
+    default: tcc_v3
+
+# Dados ficam fora pelo .gitignore (v3/dados/), que o bundle respeita.
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-1368c82e-501c.cloud.databricks.com

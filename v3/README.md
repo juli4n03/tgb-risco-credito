@@ -34,8 +34,34 @@ Cada fase termina com relatório descritivo, grafo HTML e `.excalidraw` em `docu
 
 | Fase | Conteúdo | Estado |
 |---|---|---|
-| 3.0 | Contexto, ambiente e plano | em andamento |
-| 3.1 | Triagem com o `data-profiler` | — |
+| 3.0 | Contexto, ambiente e plano | concluída: [`documentacao/fase_3_0/fase_3_0_relatorio.html`](documentacao/fase_3_0/fase_3_0_relatorio.html) |
+| 3.1 | Triagem com o `data-profiler` | código pronto (`pipeline/31_triagem.py`, Job `tgb_v3_31_triagem`); aguardando a cota do Free Edition |
 | 3.2 | Modelagem com o Yggdrasil | — |
 | 3.3 | Economia de crédito e política | — |
 | 3.4 | Revisão e relatório final V1 × V2 × V3 | — |
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`contexto/`](contexto) | `empresa.md` e `credito.md`: o contexto que as skills leem (fontes, sentinelas, premissas) |
+| [`lib/`](lib) | `extracao.py` (`extrai()`: SQL do Databricks → Polars via Arrow) e `kit.py` (clone e versões do kit) |
+| [`pipeline/`](pipeline) + [`resources/`](resources) | notebooks e Jobs do Databricks (bundle `tgb_v3` em [`databricks.yml`](databricks.yml)) |
+| `notebooks/` | notebooks locais no padrão da `estilo-analise` (a partir da 3.1) |
+| [`documentacao/`](documentacao) | relatório, grafo e `.excalidraw` de cada fase, e os geradores em `_gerador/` |
+| `dados/` | extrações e amostras locais (fora do git) |
+
+## Como rodar
+
+```bash
+# ambiente: venv da skill data-science (Yggdrasil 0.0.22, data_profiler, credit_analytics, kernel "data-science")
+~/.claude-local/venvs/data-science/Scripts/python -c "import sys; sys.path.insert(0, '.'); from v3.lib import kit; print(kit.confere())"
+
+# Databricks (a partir de v3/)
+cd v3 && databricks bundle deploy -t dev -p DEFAULT && databricks bundle run tgb_v3_triagem -t dev -p DEFAULT
+
+# documentação da fase 3.0
+~/.claude-local/venvs/data-science/Scripts/python v3/documentacao/_gerador/exportar_fase_3_0.py
+~/.claude-local/venvs/data-science/Scripts/python v3/documentacao/_gerador/ensaio_profiler_3_0.py
+py -3.13 v3/documentacao/_gerador/gerar_fase_3_0.py
+```

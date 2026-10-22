@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3 · Fase 3.0: contexto, ambiente e plano</title>
+<style>
+:root {
+  color-scheme: light;
+  --pagina: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --muda: #898781;
+  --grade: #e1e0d9; --base: #c3c2b7; --borda: rgba(11,11,11,0.10); --vazio: #f0efec; --zero: #eef3fa;
+  --alerta-fundo: #fff4e6; --alerta-borda: #e8590c; --ok-fundo: #ebfbee; --ok-borda: #2b8a3e;
+  --serie-1: #2a78d6; --serie-2: #eb6834; --serie-3: #1baf7a; --serie-4: #eda100; --serie-5: #e87ba4; --serie-6: #008300; --serie-7: #6250d6; --serie-8: #e34948; 
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+    --grade: #2c2c2a; --base: #383835; --borda: rgba(255,255,255,0.10); --vazio: #262624; --zero: #1f2a38;
+    --alerta-fundo: #3a2a1a; --alerta-borda: #f08c4b; --ok-fundo: #17331d; --ok-borda: #51cf66;
+    --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300; --serie-7: #9085e9; --serie-8: #e66767; 
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+  --grade: #2c2c2a; --base: #383835; --borda: rgba(255,255,255,0.10); --vazio: #262624; --zero: #1f2a38;
+  --alerta-fundo: #3a2a1a; --alerta-borda: #f08c4b; --ok-fundo: #17331d; --ok-borda: #51cf66;
+  --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300; --serie-7: #9085e9; --serie-8: #e66767; 
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--pagina); color: var(--tinta);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topo { padding: 28px 16px 8px; max-width: 1180px; margin: 0 auto; }
+.topo h1 { font-size: 28px; margin: 0 0 6px; line-height: 1.2; }
+.topo p { margin: 0; color: var(--tinta-2); }
+.topo button { float: right; font: inherit; font-size: 13px; background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--borda); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+nav { max-width: 1180px; margin: 12px auto 0; padding: 0 16px; }
+nav ol { columns: 2; column-gap: 32px; margin: 0; padding: 12px 16px 12px 36px; background: var(--superficie);
+  border: 1px solid var(--borda); border-radius: 10px; font-size: 14px; }
+nav a { color: var(--tinta); }
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 60px; }
+section { margin-top: 36px; }
+h2 { font-size: 22px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--borda); }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+h4 { font-size: 15px; margin: 16px 0 4px; }
+p, li { color: var(--tinta); max-width: 980px; }
+.sub { color: var(--tinta-2); font-size: 13.5px; }
+code { font-size: 13px; background: var(--vazio); padding: 1px 4px; border-radius: 4px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+.cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
+.cartao .rotulo { font-size: 12.5px; color: var(--tinta-2); }
+.cartao .valor { font-size: 24px; font-weight: 600; margin: 2px 0; }
+.cartao .nota { font-size: 12px; color: var(--muda); }
+.figura { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 14px; margin: 12px 0; }
+.figura h4 { margin: 0 0 2px; }
+.figura .sub { margin: 0 0 8px; }
+.grafico { width: 100%; height: auto; display: block; }
+.grade { stroke: var(--grade); stroke-width: 1; }
+.base { stroke: var(--base); stroke-width: 1; }
+.marco { stroke: var(--tinta-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.eixo { font-size: 11px; fill: var(--muda); font-variant-numeric: tabular-nums; }
+.eixo.forte { fill: var(--tinta-2); font-weight: 600; }
+.valor { font-size: 11px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.serie-linha { fill: none; stroke-width: 2; }
+.ponto { stroke: var(--superficie); stroke-width: 2; }
+.alvo { fill: transparent; }
+.marca:hover { stroke: var(--tinta); stroke-width: 1.5; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--tinta-2); margin: 4px 0 8px; }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.escala { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--muda); margin: 6px 0; }
+.escala i { width: 22px; height: 10px; display: inline-block; }
+.escala span { margin: 0 6px; }
+.tabela-rolagem { overflow-x: auto; margin: 8px 0; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { position: sticky; top: 0; background: var(--superficie); text-align: left; font-weight: 600;
+  color: var(--tinta-2); border-bottom: 1px solid var(--base); padding: 6px 8px; white-space: nowrap; }
+td { padding: 5px 8px; border-bottom: 1px solid var(--grade); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+table.compacta td, table.compacta th { padding: 3px 6px; font-size: 12.5px; }
+.busca { font: inherit; font-size: 13px; padding: 6px 10px; width: min(420px, 100%); border-radius: 6px;
+  border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta); margin-top: 6px; }
+details { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; margin: 10px 0; }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details > div { padding: 0 14px 12px; }
+.caixa { border-left: 4px solid var(--alerta-borda); background: var(--alerta-fundo); padding: 10px 14px;
+  border-radius: 6px; margin: 10px 0; }
+.caixa.ok { border-color: var(--ok-borda); background: var(--ok-fundo); }
+.caixa p { margin: 4px 0; }
+.etq { display: inline-block; font-size: 11.5px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--borda);
+  color: var(--tinta-2); white-space: nowrap; }
+.barra-pct { display: inline-block; height: 8px; background: var(--serie-1); border-radius: 2px; vertical-align: middle; }
+#dica { position: fixed; pointer-events: none; z-index: 10; background: var(--tinta); color: var(--pagina);
+  font-size: 12.5px; padding: 5px 8px; border-radius: 6px; max-width: 360px; display: none; }
+@media (max-width: 700px) { nav ol { columns: 1; } .topo h1 { font-size: 23px; } }
+@media print { .topo button, .busca { display: none; } details { break-inside: avoid; } details:not([open]) > div { display: block; } }
+</style>
+</head>
+<body>
+<div class="topo">
+  <button id="tema" type="button">Alternar tema</button>
+  <h1>V3 · Fase 3.0: contexto, ambiente e plano</h1>
+  <p>TGB V3 — skills do kit claude-agents (9e12ba9) aplicadas sobre a base da V2. Ambiente registrado em 2026-10-22.</p>
+</div>
+<nav><ol><li><a href="#resumo">1. Resumo</a></li><li><a href="#skills">2. As skills do kit e onde cada uma entra</a></li><li><a href="#ambiente">3. Ambiente</a></li><li><a href="#contexto">4. Contexto do projeto (setup-empresa)</a></li><li><a href="#contrato">5. Contrato das amostras</a></li><li><a href="#ensaio">6. Ensaio do data_profiler na amostra da V2</a></li><li><a href="#engenharia">7. Decisões de engenharia</a></li><li><a href="#bloqueio">8. Bloqueio de compute do Free Edition</a></li><li><a href="#proximos">9. Próximas fases</a></li></ol></nav>
+<main><section id="resumo"><h2>1. Resumo</h2><div class="cartoes"><div class="cartao"><div class="rotulo">Skills e agentes aplicados</div><div class="valor">7</div><div class="nota">kit claude-agents</div></div><div class="cartao"><div class="rotulo">Commit do kit</div><div class="valor">9e12ba9</div><div class="nota">fixado em v3/lib/kit.py</div></div><div class="cartao"><div class="rotulo">Testes das skills</div><div class="valor">58/58</div><div class="nota">credit_analytics + data_profiler</div></div><div class="cartao"><div class="rotulo">Candidatas no ensaio</div><div class="valor">176</div><div class="nota">de 194 variáveis da amostra</div></div></div><p>A V3 aplica as skills de data science do kit <a href="https://github.com/juli4n03/claude-agents">claude-agents</a> sobre a base
+de modelagem da V2. Esta fase prepara o terreno: o contexto do projeto no formato que as skills esperam, o ambiente com os pacotes
+delas testados, a extração do Databricks para Polars, o bundle da V3 e um ensaio do <code>data_profiler</code> que já mudou a
+configuração da triagem.</p>
+<ul>
+<li><strong>Repositório novo</strong>: <code>juli4n03/tgb-risco-credito</code> (privado), com a V1 em <code>v1/</code> e a V2 em <code>v2/</code>
+importadas com o histórico (<code>git subtree</code>, 30 commits) e a V3 em <code>v3/</code>.</li>
+<li><strong>Configuração mudada pelo ensaio</strong>: o limite padrão de nulos do pacote (5%) elegeria 9
+variáveis de 194; com cobertura mínima de 5% (o critério da V2) são 176.</li>
+<li><strong>Dois achados para a fase 3.1</strong>: 24 variáveis de atraso do bureau marcadas como suspeitas de
+vazamento pelo nome (e instáveis dentro de 2019), e 14 pares de variáveis perfeitamente redundantes
+gerados pela V2.</li>
+<li><strong>Bloqueio do Free Edition</strong>: em 22/10/2026 o Databricks recusou compute ("Triggering new runs … is currently disabled
+temporarily"). A 3.1 está pronta e roda quando a cota liberar.</li>
+</ul></section><section id="skills"><h2>2. As skills do kit e onde cada uma entra</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Skill / agente</th><th class="">Fase</th><th class="">O que faz na V3</th><th class="">Instrumento</th></tr></thead><tbody><tr><td class=""><strong>setup-empresa</strong></td><td class="">3.0</td><td class="">Contexto do projeto em <code>v3/contexto/</code> (fontes, grão, sentinelas, premissas econômicas)</td><td class=""><code>empresa.md</code>, <code>credito.md</code></td></tr><tr><td class=""><strong>estilo-analise</strong></td><td class="">todas</td><td class="">Notebooks com 5 células, Polars lazy, joins com <code>validate=</code>, asserts, sem output</td><td class=""><code>check_nb.py</code> do kit em todo notebook</td></tr><tr><td class=""><strong>agente dados</strong></td><td class="">3.1</td><td class="">Grão, escala, sentinelas e maturidade da base antes da triagem</td><td class="">perfil curto, só leitura</td></tr><tr><td class=""><strong>data-profiler</strong></td><td class="">3.1</td><td class="">Profile, IV/KS/Gini por binning ótimo, estabilidade por safra, vazamento, redundância e VIF</td><td class=""><code>data_profiler</code> 1.0.0 (Spark no Databricks + Polars local)</td></tr><tr><td class=""><strong>data-science</strong></td><td class="">3.2</td><td class="">Seleção, scorecard WoE, boostings monotônicos com tuning por safra, ratings, backtest, calibração, motivos, SQL</td><td class="">Yggdrasil 0.0.22</td></tr><tr><td class=""><strong>analise-credito</strong></td><td class="">3.3</td><td class="">PD → perda esperada em valor → margem em NPV → corte por rating → swap V2 × V3, com sensibilidade</td><td class=""><code>credit_analytics</code></td></tr><tr><td class=""><strong>agente revisor</strong></td><td class="">3.4</td><td class="">Revisão de correção com contexto limpo, só o que muda número</td><td class="">veredito por notebook</td></tr></tbody></table></div></section><section id="ambiente"><h2>3. Ambiente</h2><p>O kit não foi instalado no <code>~/.claude</code>: o <code>install.sh</code> troca por symlinks o <code>CLAUDE.md</code>, as
+configurações, os agentes e os hooks globais da máquina, o que vai além do projeto. A V3 usa o kit a partir do clone local
+<code>Projetos/GitHub/claude-agents</code>, fixado no commit <code>9e12ba9</code>; <code>v3/lib/kit.py</code> confere
+clone, commit e versões e falha cedo se algo divergir.</p>
+<div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Componente</th><th class="">Versão / local</th><th class="">Observação</th></tr></thead><tbody><tr><td class="">claude-agents</td><td class=""><code>9e12ba9</code></td><td class="">skills, agentes e <code>check_nb.py</code></td></tr><tr><td class="">Yggdrasil</td><td class="">0.0.22</td><td class="">cópia privada fixada pela skill <code>data-science</code></td></tr><tr><td class="">data_profiler</td><td class="">1.0.0</td><td class="">local pelo clone; no Databricks por <code>pip</code> do GitHub no mesmo commit</td></tr><tr><td class="">credit_analytics</td><td class="">instalado em modo editável</td><td class="">clone de <code>juli4n03/credit-analytics</code></td></tr><tr><td class="">venv da skill</td><td class=""><code>~/.claude-local/venvs/data-science</code></td><td class="">Python 3.13.15; kernel Jupyter <code>data-science</code></td></tr><tr><td class="">polars · pandas · scikit-learn · mlflow</td><td class="">1.44.2 · 2.3.3 · 1.7.2 · 2.22.5</td><td class="">restrições da skill: <code>pandas&lt;3</code>, <code>scikit-learn&lt;1.8</code>, <code>mlflow&lt;3</code>; <code>polars&lt;2</code> pelo data_profiler</td></tr><tr><td class="">lightgbm · xgboost · optuna · optbinning</td><td class="">4.7.0 · 3.4.1 · 5.0.0 · 1.0.0</td><td class=""></td></tr></tbody></table></div>
+<h3>Testes dos pacotes das skills, neste ambiente</h3>
+<div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Pacote</th><th class="">Comando</th><th class="">Resultado</th></tr></thead><tbody><tr><td class="">credit_analytics</td><td class=""><code>pytest tests</code></td><td class="">23 passed, 5 warnings in 1.42s</td></tr><tr><td class="">data_profiler</td><td class=""><code>pytest tests -m not spark</code></td><td class="">35 passed, 6 deselected in 3.85s</td></tr></tbody></table></div>
+<p class="sub">Os 6 testes de Spark do <code>data_profiler</code> ficam de fora localmente (sem Java/PySpark); o backend Spark é exercitado
+pela própria fase 3.1 no Databricks.</p>
+<h3>Instalado nesta fase</h3>
+<p><code>nbformat</code>, <code>nbclient</code> e <code>ipykernel</code> (notebooks criados por código e executados para verificação, como pede a
+<code>estilo-analise</code>), <code>pytest</code> e o <code>credit_analytics</code> em modo editável — tudo no venv da skill, nada no Python
+principal.</p></section><section id="contexto"><h2>4. Contexto do projeto (setup-empresa)</h2><p>A skill <code>setup-empresa</code> gera, numa entrevista curta, a parte privada do kit (<code>~/.claude/local/empresa.md</code> e
+<code>credito.md</code>). Aqui a "empresa" é a base pública e o workspace do TCC, então os dois arquivos ficam versionados com o projeto em
+<code>v3/contexto/</code> e não sobrescrevem o contexto de trabalho da máquina.</p>
+<table><tbody>
+<tr><td><strong>empresa.md</strong></td><td>Domínio e target; warehouse (Databricks Free Edition, CLI da extensão do VS Code, a função
+<code>extrai()</code>); as cinco tabelas centrais da V2 com grão e partição; as sentinelas e armadilhas já verificadas (datas de consulta
++14 dias, bureau A invertido no dicionário, cirílico, fontes fiscais, OOT_A × OOT_B); convenções e proibições (a V3 só escreve em
+<code>tcc_v3</code>).</td></tr>
+<tr><td><strong>credito.md</strong></td><td>Variáveis do contrato atual (valor, parcela, número de parcelas, taxa) e as premissas que a
+base não traz (moeda, hurdle, funding, LGD), todas marcadas como premissa com sensibilidade obrigatória; os parâmetros padrão do
+<code>credit_analytics</code> são de outra operação e não valem aqui. Direção das escalas (PD alta = pior; score do Yggdrasil alto =
+melhor) e a limitação do target sem data de default.</td></tr>
+</tbody></table>
+<p class="sub">Verificação pedida pela skill (schema e extração com <code>LIMIT 5</code>): o <code>extrai()</code> foi testado e
+reconhece a cota esgotada (<code>ComputeIndisponivel</code>); a extração de teste roda junto com a fase 3.1.</p></section><section id="contrato"><h2>5. Contrato das amostras</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Amostra da skill</th><th class="">Partição da V2</th><th class="">Papel</th><th class="">Entra no <code>ModelSegmenter</code>?</th></tr></thead><tbody><tr><td class=""><code>DES</code></td><td class="">DES (70% de 2019)</td><td class="">treino e cortes de binning</td><td class="">sim</td></tr><tr><td class=""><code>OOT</code> (validação)</td><td class="">OOS (30% de 2019)</td><td class="">tuning do Optuna, fusão de ratings</td><td class="">sim</td></tr><tr><td class=""><code>HOLDOUT</code></td><td class="">OOT_A + OOT_B (2020)</td><td class="">teste final, nunca visto</td><td class="">não: <code>seg.predict</code> no fim</td></tr></tbody></table></div><p>A amostra de validação da skill se chama "OOT", mas aqui ela é do mesmo período do treino: a V2 reservou 2020 inteiro como
+holdout, e tirar parte dele para tuning quebraria a comparação V2 × V3. A consequência (o tuning não vê mudança de período) fica
+declarada e é medida no holdout, que é o número que vai para o texto.</p></section><section id="ensaio"><h2>6. Ensaio do data_profiler na amostra da V2</h2><p>Antes de gastar cota na base inteira, as chamadas da skill rodaram em Polars na amostra que a V2 exportou para a
+verificação com o Yggdrasil: 112.528 casos de DES (3.493 maus) e
+97.094 de OOS, 194 variáveis que passaram da etapa 5 do funil da V2. <strong>É um
+ensaio</strong>: a triagem que vale é a da fase 3.1, nas 1.217 features.</p>
+<h3>Regra de eleição: nulo como informação</h3>
+<div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Limite de nulos para eleger</th><th class="">Eleição no profile</th><th class="">Recomendação do poder preditivo</th><th class="">Tempo</th></tr></thead><tbody><tr><td class="">5% (padrão do pacote)</td><td class="">Nao Eleita (nulos > 5%): 191; Eleita (ok): 11; Nao Eleita (nulos > 5%; quase constante): 6; Nao Eleita (quase constante): 2</td><td class="">Descartar 185, Revisar 9</td><td class="">24,6 s</td></tr><tr><td class="">95% (cobertura ≥ 5%, critério da V2)</td><td class="">Eleita (ok): 202; Nao Eleita (quase constante): 8</td><td class="">Descartar 18, Revisar 170, Selecionar 6</td><td class="">22,3 s</td></tr></tbody></table></div>
+<p>Na base de bureau, nulo quase sempre é "sem registro na fonte", e isso separa risco: o pacote mede o <code>poder_do_nulo</code> justamente
+por isso. Com o padrão de 5%, a variável de maior IV da amostra seria descartada antes de ser medida. A triagem usa
+<code>pct_nulos_max_eleita=95</code> — uma configuração do próprio pacote, sem consertar nada por fora, como a skill pede.</p>
+<h3>As 15 primeiras do ranking (cobertura ≥ 5%)</h3>
+<div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">#</th><th class="">Variável</th><th class="">Recomendação</th><th class="n">IV</th><th class="n">KS</th><th class="n">Gini (WoE)</th><th class="n">Gini validação</th><th class="n">gap_gini</th><th class="n">cv_iv</th><th class="n">Poder do nulo</th></tr></thead><tbody><tr><td class="">1</td><td class=""><code>st__avgdpdtolclosure24_3658938P</code></td><td class="">Selecionar</td><td class="n">0,327</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">2,4</td><td class="n">0,19</td><td class="n">-0,32</td></tr><tr><td class="">2</td><td class=""><code>ap__maxdpdtolerance_577P__media</code></td><td class="">Revisar</td><td class="n">0,257</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">2,0</td><td class="n">0,24</td><td class="n">-0,37</td></tr><tr><td class="">3</td><td class=""><code>ba2__pmts_overdue_1140A__media</code></td><td class="">Revisar</td><td class="n">0,253</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">0,4</td><td class="n">0,20</td><td class="n">0,64</td></tr><tr><td class="">4</td><td class=""><code>ba__overdueamountmax_155A__media</code></td><td class="">Revisar</td><td class="n">0,246</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">1,8</td><td class="n">0,21</td><td class="n">0,49</td></tr><tr><td class="">5</td><td class=""><code>ba__overdueamountmax_155A__max</code></td><td class="">Revisar</td><td class="n">0,237</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">1,8</td><td class="n">0,21</td><td class="n">0,49</td></tr><tr><td class="">6</td><td class=""><code>st__pctinstlsallpaidlate1d_3546856L</code></td><td class="">Selecionar</td><td class="n">0,230</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">1,0</td><td class="n">0,28</td><td class="n">-0,34</td></tr><tr><td class="">7</td><td class=""><code>ba__overdueamountmax_155A__soma</code></td><td class="">Revisar</td><td class="n">0,228</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">1,7</td><td class="n">0,22</td><td class="n">0,49</td></tr><tr><td class="">8</td><td class=""><code>ba2__pmts_overdue_1140A__soma__12m</code></td><td class="">Revisar</td><td class="n">0,225</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">1,2</td><td class="n">0,23</td><td class="n">0,65</td></tr><tr><td class="">9</td><td class=""><code>st__numinstlswithdpd10_728L</code></td><td class="">Selecionar</td><td class="n">0,221</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">2,2</td><td class="n">0,29</td><td class="n">-0,34</td></tr><tr><td class="">10</td><td class=""><code>ap__maxdpdtolerance_577P__max</code></td><td class="">Revisar</td><td class="n">0,220</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">1,6</td><td class="n">0,20</td><td class="n">-0,37</td></tr><tr><td class="">11</td><td class=""><code>ba__dpdmax_139P__max</code></td><td class="">Revisar</td><td class="n">0,219</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">1,9</td><td class="n">0,22</td><td class="n">0,48</td></tr><tr><td class="">12</td><td class=""><code>ba2__pmts_dpd_1073P__media</code></td><td class="">Revisar</td><td class="n">0,219</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">0,5</td><td class="n">0,19</td><td class="n">0,63</td></tr><tr><td class="">13</td><td class=""><code>st__pctinstlsallpaidlate4d_3546849L</code></td><td class="">Revisar</td><td class="n">0,216</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">2,4</td><td class="n">0,20</td><td class="n">-0,34</td></tr><tr><td class="">14</td><td class=""><code>ba2__pmts_overdue_1140A__soma</code></td><td class="">Revisar</td><td class="n">0,214</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">0,8</td><td class="n">0,21</td><td class="n">0,64</td></tr><tr><td class="">15</td><td class=""><code>ba__dpdmax_139P__media</code></td><td class="">Revisar</td><td class="n">0,211</td><td class="n">0,3</td><td class="n">0,2</td><td class="n">0,2</td><td class="n">1,6</td><td class="n">0,26</td><td class="n">0,48</td></tr></tbody></table></div>
+<p class="sub">KS, Gini e gap em pontos percentuais (escala 0–100 do pacote). <code>cv_iv</code> &gt; 0,30 = IV instável entre safras.</p>
+<h3>Suspeita de vazamento: 24 variáveis de atraso do bureau</h3>
+<p>A regra do pacote marca por nome (<code>atraso</code>, <code>default</code>, <code>overdue</code>, <code>dpd</code>…) ou por IV &gt; 0,5 /
+AUC &gt; 0,85. Todas as 24 marcadas aqui são por nome, com IV entre 0,004 e
+0,253 — nenhuma chega perto do limite de IV. A V2 garante o corte temporal (âncora anterior a
+<code>date_decision</code>), então a hipótese é falso positivo de nome; a skill manda investigar antes de seguir, e a fase 3.1 vai
+<strong>comprovar</strong> com os dados (datas das âncoras contra a decisão) em vez de liberar por argumento.</p>
+<p>O que o ensaio mostrou além do nome: várias delas têm PSI das faixas entre 0,43 e 0,48 e ordem instável <strong>dentro de 2019</strong>.
+Isso não é vazamento, é instabilidade — e é exatamente o que derrubaria uma variável boa no holdout.</p>
+<div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Variável</th><th class="n">IV</th><th class="">Observação do pacote</th></tr></thead><tbody><tr><td class=""><code>ba2__pmts_overdue_1140A__media</code></td><td class="n">0,253</td><td class="">suspeita de vazamento (nome); PSI=0.44</td></tr><tr><td class=""><code>ba__overdueamountmax_155A__media</code></td><td class="n">0,246</td><td class="">suspeita de vazamento (nome); ordem instavel (36% das safras); PSI=0.47</td></tr><tr><td class=""><code>ba__overdueamountmax_155A__max</code></td><td class="n">0,237</td><td class="">suspeita de vazamento (nome); ordem instavel (64% das safras); PSI=0.48</td></tr><tr><td class=""><code>ba__overdueamountmax_155A__soma</code></td><td class="n">0,228</td><td class="">suspeita de vazamento (nome); PSI=0.47</td></tr><tr><td class=""><code>ba2__pmts_overdue_1140A__soma__12m</code></td><td class="n">0,225</td><td class="">suspeita de vazamento (nome); ordem instavel (27% das safras); PSI=0.43</td></tr><tr><td class=""><code>ba2__pmts_overdue_1140A__soma</code></td><td class="n">0,214</td><td class="">suspeita de vazamento (nome); PSI=0.44</td></tr><tr><td class=""><code>ba__overdueamountmax2_14A__media</code></td><td class="n">0,209</td><td class="">suspeita de vazamento (nome); PSI=0.47</td></tr><tr><td class=""><code>ba2__pmts_overdue_1140A__max</code></td><td class="n">0,206</td><td class="">suspeita de vazamento (nome); PSI=0.44</td></tr><tr><td class=""><code>ba__numberofoverdueinstlmax_1039L__media</code></td><td class="n">0,203</td><td class="">suspeita de vazamento (nome); PSI=0.48</td></tr><tr><td class=""><code>ba__overdueamountmax2_14A__soma</code></td><td class="n">0,201</td><td class="">suspeita de vazamento (nome); ordem instavel (36% das safras); PSI=0.48</td></tr><tr><td class=""><code>ba__numberofoverdueinstlmax_1039L__max</code></td><td class="n">0,195</td><td class="">suspeita de vazamento (nome); PSI=0.48</td></tr><tr><td class=""><code>ba__overdueamountmax2_14A__max</code></td><td class="n">0,195</td><td class="">suspeita de vazamento (nome); ordem instavel (36% das safras); PSI=0.48</td></tr></tbody></table></div>
+<h3>14 pares perfeitamente redundantes gerados pela V2</h3>
+<div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Variável 1</th><th class="">Variável 2</th><th class="">Método</th><th class="n">Valor</th><th class="n">Observações em comum</th></tr></thead><tbody><tr><td class=""><code>ba__overdueamountmax_155A__soma__12m</code></td><td class=""><code>ba__overdueamountmax2_14A__soma__12m</code></td><td class="">pearson</td><td class="n">0,999</td><td class="n">63.658</td></tr><tr><td class=""><code>ap__pmtnum_8L__max</code></td><td class=""><code>ap__tenor_203L__max</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">85.511</td></tr><tr><td class=""><code>ap__credtype_587L__n_cal</code></td><td class=""><code>ap__inittransactioncode_279L__n_cash</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">86.773</td></tr><tr><td class=""><code>ap__dias_desde_ultimo</code></td><td class=""><code>ap2__dias_desde_ultimo</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">86.773</td></tr><tr><td class=""><code>ap__tenor_203L__media</code></td><td class=""><code>ap__pmtnum_8L__media</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">85.511</td></tr><tr><td class=""><code>ap__pmtnum_8L__min</code></td><td class=""><code>ap__tenor_203L__min</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">85.511</td></tr><tr><td class=""><code>fac__n_registros</code></td><td class=""><code>cb__pmtcount_693L</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">292</td></tr><tr><td class=""><code>ap__n_registros</code></td><td class=""><code>ap__n_grupos</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">86.773</td></tr><tr><td class=""><code>ap__n_registros</code></td><td class=""><code>ap2__n_grupos</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">86.773</td></tr><tr><td class=""><code>ap__n_grupos</code></td><td class=""><code>ap2__n_grupos</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">86.773</td></tr><tr><td class=""><code>ap__firstnonzeroinstldate_307D__dias_desde_antigo</code></td><td class=""><code>ap__dias_desde_primeiro</code></td><td class="">pearson</td><td class="n">0,999</td><td class="n">84.119</td></tr><tr><td class=""><code>ap__firstnonzeroinstldate_307D__dias_desde_antigo</code></td><td class=""><code>ap2__dias_desde_primeiro</code></td><td class="">pearson</td><td class="n">0,999</td><td class="n">84.119</td></tr><tr><td class=""><code>ap__dias_desde_primeiro</code></td><td class=""><code>ap2__dias_desde_primeiro</code></td><td class="">pearson</td><td class="n">1,000</td><td class="n">86.773</td></tr><tr><td class=""><code>ap__rejectreasonclient_4145042M__recente</code></td><td class=""><code>ap__cancelreason_3545846M__recente</code></td><td class="">cramer_v</td><td class="n">1,000</td><td class="n">20.962</td></tr></tbody></table></div>
+<p>Correlação 1 entre <code>ap__*</code> e <code>ap2__*</code> (contagens e datas do mesmo histórico de pedidos agregadas duas vezes), entre
+<code>tenor</code> e <code>pmtnum</code> (mesmo conceito com dois nomes no Kaggle) e entre contagens. Não muda o resultado da V2 (o funil
+dela eliminava por correlação de WoE), mas são candidatas desperdiçadas: a redundância do <code>data_profiler</code> resolve, e a fase 3.1
+registra quais sobram. O par <code>fac__n_registros</code> × <code>cb__pmtcount_693L</code> tem só 292 observações em comum: correlação perfeita em base pequena, sem conclusão.</p></section><section id="engenharia"><h2>7. Decisões de engenharia</h2><table><tbody>
+<tr><td><strong>Triagem na base inteira em Spark</strong></td><td>1,5 milhão de casos × 1.217 features. O backend Polars do pacote monta
+uma consulta com todas as colunas e materializaria ~15 GB; esta máquina tem 16 GB. A skill indica Spark acima dessa escala.</td></tr>
+<tr><td><strong><code>persistir=False</code></strong></td><td>O serverless do Databricks roda Spark Connect, que não aceita <code>cache()</code>.</td></tr>
+<tr><td><strong>Correlação e VIF locais</strong></td><td>No Spark, o V de Cramér faz um <code>groupBy</code> por par de variáveis (horas de cota) e o
+Spearman usa <code>pyspark.ml.stat.Correlation</code>. A fase 3.1 exporta DES restrita às candidatas e calcula a redundância em Polars,
+na base de DES inteira (não em amostra).</td></tr>
+<tr><td><strong>Extração</strong></td><td><code>v3/lib/extracao.py</code>: SQL Statements API com resultado em Arrow (links externos) direto para
+Polars, com cache em parquet em <code>v3/dados/</code> (fora do git); erro de cota vira <code>ComputeIndisponivel</code>.</td></tr>
+<tr><td><strong>Bundle próprio</strong></td><td><code>v3/databricks.yml</code> (<code>tgb_v3</code>), Job <code>tgb_v3_31_triagem</code>; escreve só em
+<code>workspace.tcc_v3</code> (tabelas e o Volume <code>artefatos</code>). <code>bundle validate --strict</code> OK.</td></tr>
+<tr><td><strong>Notebooks locais</strong></td><td><code>v3/notebooks/AAAAMMDD_nome.ipynb</code>, criados com <code>nbformat</code>, kernel
+<code>data-science</code>, executados para verificação e entregues sem output, aprovados no <code>check_nb.py</code> do kit.</td></tr>
+</tbody></table></section><section id="bloqueio"><h2>8. Bloqueio de compute do Free Edition</h2><p>Em 22/10/2026, sem nada rodando no workspace, o Databricks recusou as três formas de compute testadas:</p>
+<ul>
+<li>SQL warehouse: "The request could not be processed by the warehouse" e, ao ligar, "Cannot create the resource, please try again later";</li>
+<li>Job serverless (<code>jobs submit</code>): "Triggering new runs for organization … is currently disabled temporarily".</li>
+</ul>
+<p>É o limite do Free Edition, não um erro de código. Um verificador tenta ligar o warehouse a cada 15 minutos; quando o Databricks
+aceitar, a fase 3.1 roda. Nada da V3 depende de compute para ser escrito e validado (o bundle valida sem compute).</p></section><section id="proximos"><h2>9. Próximas fases</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Fase</th><th class="">Skill</th><th class="">Entrega</th></tr></thead><tbody><tr><td class="">3.1</td><td class="">agente dados + data-profiler</td><td class="">Perfil da base; triagem nas 1.217 features; investigação das suspeitas de vazamento com as datas; redundância e VIF locais; lista final de candidatas</td></tr><tr><td class="">3.2</td><td class="">data-science</td><td class="">Scorecard WoE e LightGBM/XGBoost monotônicos no Yggdrasil; ratings; backtest; calibração; motivos; régua em SQL validada no Databricks</td></tr><tr><td class="">3.3</td><td class="">analise-credito</td><td class="">Perda esperada e margem em NPV por rating; corte; swap entre a política da V2 e a da V3; tornado das premissas</td></tr><tr><td class="">3.4</td><td class="">agente revisor</td><td class="">Revisão de cada notebook com contexto limpo; relatório final V1 × V2 × V3</td></tr></tbody></table></div></section></main>
+<div id="dica" role="tooltip"></div>
+<script>
+const dica = document.getElementById('dica');
+document.addEventListener('mousemove', ev => {
+  const alvo = ev.target.closest('[data-dica]');
+  if (!alvo) { dica.style.display = 'none'; return; }
+  dica.textContent = alvo.dataset.dica;
+  dica.style.display = 'block';
+  const x = Math.min(ev.clientX + 14, innerWidth - dica.offsetWidth - 8);
+  const y = ev.clientY + 16 + dica.offsetHeight > innerHeight ? ev.clientY - dica.offsetHeight - 10 : ev.clientY + 16;
+  dica.style.left = x + 'px'; dica.style.top = y + 'px';
+});
+document.querySelectorAll('.busca').forEach(campo => {
+  campo.addEventListener('input', () => {
+    const termo = campo.value.trim().toLowerCase();
+    document.querySelectorAll('#' + campo.dataset.alvo + ' tbody tr').forEach(tr => {
+      tr.style.display = !termo || tr.textContent.toLowerCase().includes(termo) ? '' : 'none';
+    });
+  });
+});
+document.getElementById('tema').addEventListener('click', () => {
+  const r = document.documentElement;
+  const escuro = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = escuro ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

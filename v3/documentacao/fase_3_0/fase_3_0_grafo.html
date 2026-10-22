@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3 · Fase 3.0 — contexto, ambiente e plano</title>
+<style>
+:root {
+  color-scheme: light;
+  --pagina: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --muda: #898781;
+  --borda: rgba(11,11,11,0.10); --aresta: #898781; --dep: #1c7ed6; --destaque: #e8590c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+    --borda: rgba(255,255,255,0.10); --aresta: #6f6e69; --dep: #4dabf7; --destaque: #ff922b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+  --borda: rgba(255,255,255,0.10); --aresta: #6f6e69; --dep: #4dabf7; --destaque: #ff922b;
+}
+.t-fonte > rect, i.t-fonte { fill: #e9ecef; stroke: #868e96; background: #e9ecef; border-color: #868e96; }
+.t-config > rect, i.t-config { fill: #fff4e6; stroke: #e8590c; background: #fff4e6; border-color: #e8590c; }
+.t-task > rect, i.t-task { fill: #d0ebff; stroke: #1c7ed6; background: #d0ebff; border-color: #1c7ed6; }
+.t-pipeline > rect, i.t-pipeline { fill: #e5dbff; stroke: #7048e8; background: #e5dbff; border-color: #7048e8; }
+.t-bronze > rect, i.t-bronze { fill: #ffd8a8; stroke: #d9480f; background: #ffd8a8; border-color: #d9480f; }
+.t-silver > rect, i.t-silver { fill: #dee2e6; stroke: #495057; background: #dee2e6; border-color: #495057; }
+.t-gold > rect, i.t-gold { fill: #fff3bf; stroke: #f08c00; background: #fff3bf; border-color: #f08c00; }
+.t-relatorio > rect, i.t-relatorio { fill: #e3fafc; stroke: #0c8599; background: #e3fafc; border-color: #0c8599; }
+.t-resultado > rect, i.t-resultado { fill: #d3f9d8; stroke: #2b8a3e; background: #d3f9d8; border-color: #2b8a3e; }
+.t-alerta > rect, i.t-alerta { fill: #ffe3e3; stroke: #c92a2a; background: #ffe3e3; border-color: #c92a2a; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .t-fonte > rect, :root:not([data-theme="light"]) i.t-fonte { fill: #2c2e33; stroke: #868e96; background: #2c2e33; border-color: #868e96; }
+:root:not([data-theme="light"]) .t-config > rect, :root:not([data-theme="light"]) i.t-config { fill: #3a2a1a; stroke: #f08c4b; background: #3a2a1a; border-color: #f08c4b; }
+:root:not([data-theme="light"]) .t-task > rect, :root:not([data-theme="light"]) i.t-task { fill: #1b2f45; stroke: #4dabf7; background: #1b2f45; border-color: #4dabf7; }
+:root:not([data-theme="light"]) .t-pipeline > rect, :root:not([data-theme="light"]) i.t-pipeline { fill: #2a2347; stroke: #9775fa; background: #2a2347; border-color: #9775fa; }
+:root:not([data-theme="light"]) .t-bronze > rect, :root:not([data-theme="light"]) i.t-bronze { fill: #3d2614; stroke: #ff922b; background: #3d2614; border-color: #ff922b; }
+:root:not([data-theme="light"]) .t-silver > rect, :root:not([data-theme="light"]) i.t-silver { fill: #30343a; stroke: #adb5bd; background: #30343a; border-color: #adb5bd; }
+:root:not([data-theme="light"]) .t-gold > rect, :root:not([data-theme="light"]) i.t-gold { fill: #3a3215; stroke: #fcc419; background: #3a3215; border-color: #fcc419; }
+:root:not([data-theme="light"]) .t-relatorio > rect, :root:not([data-theme="light"]) i.t-relatorio { fill: #163338; stroke: #3bc9db; background: #163338; border-color: #3bc9db; }
+:root:not([data-theme="light"]) .t-resultado > rect, :root:not([data-theme="light"]) i.t-resultado { fill: #17331d; stroke: #51cf66; background: #17331d; border-color: #51cf66; }
+:root:not([data-theme="light"]) .t-alerta > rect, :root:not([data-theme="light"]) i.t-alerta { fill: #3d1d1d; stroke: #ff6b6b; background: #3d1d1d; border-color: #ff6b6b; }
+}
+:root[data-theme="dark"] .t-fonte > rect, :root[data-theme="dark"] i.t-fonte { fill: #2c2e33; stroke: #868e96; background: #2c2e33; border-color: #868e96; }
+:root[data-theme="dark"] .t-config > rect, :root[data-theme="dark"] i.t-config { fill: #3a2a1a; stroke: #f08c4b; background: #3a2a1a; border-color: #f08c4b; }
+:root[data-theme="dark"] .t-task > rect, :root[data-theme="dark"] i.t-task { fill: #1b2f45; stroke: #4dabf7; background: #1b2f45; border-color: #4dabf7; }
+:root[data-theme="dark"] .t-pipeline > rect, :root[data-theme="dark"] i.t-pipeline { fill: #2a2347; stroke: #9775fa; background: #2a2347; border-color: #9775fa; }
+:root[data-theme="dark"] .t-bronze > rect, :root[data-theme="dark"] i.t-bronze { fill: #3d2614; stroke: #ff922b; background: #3d2614; border-color: #ff922b; }
+:root[data-theme="dark"] .t-silver > rect, :root[data-theme="dark"] i.t-silver { fill: #30343a; stroke: #adb5bd; background: #30343a; border-color: #adb5bd; }
+:root[data-theme="dark"] .t-gold > rect, :root[data-theme="dark"] i.t-gold { fill: #3a3215; stroke: #fcc419; background: #3a3215; border-color: #fcc419; }
+:root[data-theme="dark"] .t-relatorio > rect, :root[data-theme="dark"] i.t-relatorio { fill: #163338; stroke: #3bc9db; background: #163338; border-color: #3bc9db; }
+:root[data-theme="dark"] .t-resultado > rect, :root[data-theme="dark"] i.t-resultado { fill: #17331d; stroke: #51cf66; background: #17331d; border-color: #51cf66; }
+:root[data-theme="dark"] .t-alerta > rect, :root[data-theme="dark"] i.t-alerta { fill: #3d1d1d; stroke: #ff6b6b; background: #3d1d1d; border-color: #ff6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--pagina); color: var(--tinta);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 24px 8px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+header p { margin: 0; color: var(--tinta-2); max-width: 1100px; }
+.barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 24px; }
+.leg { display: inline-flex; align-items: center; gap: 6px; color: var(--tinta-2); font-size: 12.5px; }
+.leg i { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid; display: inline-block; }
+.leg svg { vertical-align: middle; }
+button { font: inherit; font-size: 12.5px; background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--borda); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 0; border-top: 1px solid var(--borda); }
+.tela { overflow: auto; height: calc(100vh - 150px); background: var(--superficie); }
+.tela svg { display: block; }
+aside { border-left: 1px solid var(--borda); padding: 16px 20px; overflow: auto; height: calc(100vh - 150px);
+  background: var(--pagina); }
+aside h2 { font-size: 17px; margin: 0 0 2px; }
+aside .tipo { color: var(--muda); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; }
+aside table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 8px 0; }
+aside th, aside td { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+aside td.n, aside th.n { text-align: right; font-variant-numeric: tabular-nums; }
+aside code { font-size: 12px; }
+aside ul { padding-left: 18px; }
+.vazio { color: var(--muda); }
+.no, .grupo { cursor: pointer; }
+.no > rect { stroke-width: 1.5; }
+.grupo > rect { fill-opacity: .25; stroke-dasharray: 6 4; stroke-width: 1.2; }
+.no:hover > rect, .no:focus > rect, .no.ativo > rect { stroke-width: 3; }
+.grupo.ativo > rect { stroke-width: 2.5; }
+.titulo { font-weight: 600; font-size: 13.5px; fill: var(--tinta); }
+.grupo .titulo { font-size: 14px; }
+.linha { font-size: 12px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.cab-col { font-size: 13px; font-weight: 600; fill: var(--muda); text-transform: uppercase; letter-spacing: .05em; }
+.aresta { fill: none; stroke: var(--aresta); stroke-width: 1.3; }
+.aresta.dado { stroke-dasharray: 5 4; }
+.aresta.dep { stroke: var(--dep); stroke-width: 2; }
+.aresta.ativa { stroke: var(--destaque); stroke-width: 2.6; }
+.rotulo-aresta { font-size: 11px; fill: var(--muda); paint-order: stroke; stroke: var(--superficie); stroke-width: 4px; }
+.apagado { opacity: .25; }
+footer { padding: 10px 24px 18px; color: var(--muda); font-size: 12px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .tela, aside { height: auto; max-height: 70vh; }
+  aside { border-left: 0; border-top: 1px solid var(--borda); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>V3 · Fase 3.0 — contexto, ambiente e plano</h1>
+  <p>As skills do kit claude-agents aplicadas sobre a base da V2: o que cada uma faz, onde roda e o que o ensaio já mostrou.</p>
+</header>
+<div class="barra">
+  <span class="leg"><i class="t-config"></i>Configuração / código</span><span class="leg"><i class="t-task"></i>Task do Job (notebook)</span><span class="leg"><i class="t-gold"></i>Tabela gold</span><span class="leg"><i class="t-resultado"></i>Resultado verificado</span><span class="leg"><i class="t-alerta"></i>Achado / ponto de atenção</span>
+  <span class="leg"><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--dep)" stroke-width="2"/></svg>dependência entre tasks</span>
+  <span class="leg"><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--aresta)" stroke-width="1.3" stroke-dasharray="5 4"/></svg>leitura / escrita de dados</span>
+  <button id="ajustar" type="button">Ajustar à tela</button>
+  <button id="tema" type="button">Alternar tema</button>
+</div>
+<div class="layout">
+  <div class="tela" id="tela">
+    <svg id="svg" width="1550" height="660" viewBox="0 0 1550 660" role="img" aria-label="V3 · Fase 3.0 — contexto, ambiente e plano">
+      <defs>
+        <marker id="seta-dado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--aresta)"/></marker>
+        <marker id="seta-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--dep)"/></marker>
+      </defs>
+      <text class="cab-col" x="40" y="88">Kit</text><text class="cab-col" x="430" y="88">Entradas</text><text class="cab-col" x="820" y="88">Fases da V3</text><text class="cab-col" x="1210" y="88">Achados</text>
+      <g id="arestas"><path class="aresta dep" data-o="f30" data-d="f31" d="M970.0,182 L970.0,198" marker-end="url(#seta-dep)"/><path class="aresta dep" data-o="f31" data-d="f32" d="M970.0,270 L970.0,286" marker-end="url(#seta-dep)"/><path class="aresta dep" data-o="f32" data-d="f33" d="M970.0,341 L970.0,357" marker-end="url(#seta-dep)"/><path class="aresta dep" data-o="f33" data-d="f34" d="M970.0,412 L970.0,428" marker-end="url(#seta-dep)"/><path class="aresta dado" data-o="v2" data-d="f31" d="M730,146.0 C775.0,146.0 775.0,234.0 820,234.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="v2s" data-d="f33" d="M730,225.5 C775.0,225.5 775.0,384.5 820,384.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="ctx" data-d="f30" d="M730,296.5 C775.0,296.5 775.0,146.0 820,146.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="lib" data-d="f31" d="M730,376.0 C775.0,376.0 775.0,234.0 820,234.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="kit" data-d="f30" d="M340,150 C580.0,150 580.0,146.0 820,146.0" marker-end="url(#seta-dado)"/><text class="rotulo-aresta" x="580.0" y="142.0" text-anchor="middle">skills</text><path class="aresta dado" data-o="f30" data-d="a1" d="M1120,146.0 C1165.0,146.0 1165.0,146.0 1210,146.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="f30" data-d="a2" d="M1120,146.0 C1165.0,146.0 1165.0,234.0 1210,234.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="f30" data-d="a3" d="M1120,146.0 C1165.0,146.0 1165.0,313.5 1210,313.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="f31" data-d="a4" d="M1120,234.0 C1165.0,234.0 1165.0,393.0 1210,393.0" marker-end="url(#seta-dado)"/></g>
+      <g id="nos"><g class="grupo t-config" data-id="kit" tabindex="0" role="button" aria-label="Kit claude-agents @9e12ba9"><rect x="40" y="110" width="300" height="494" rx="8"/><text class="titulo" x="52" y="131">Kit claude-agents @9e12ba9</text></g><g class="no t-config" data-id="s_setup" tabindex="0" role="button" aria-label="setup-empresa"><rect x="54" y="140" width="272" height="55" rx="8"/><text class="titulo" x="66" y="160">setup-empresa</text><text class="linha" x="66" y="179">contexto do projeto</text></g><g class="no t-config" data-id="s_estilo" tabindex="0" role="button" aria-label="estilo-analise"><rect x="54" y="203" width="272" height="72" rx="8"/><text class="titulo" x="66" y="223">estilo-analise</text><text class="linha" x="66" y="242">template de notebook</text><text class="linha" x="66" y="259">check_nb.py</text></g><g class="no t-config" data-id="s_dados" tabindex="0" role="button" aria-label="agente dados"><rect x="54" y="283" width="272" height="55" rx="8"/><text class="titulo" x="66" y="303">agente dados</text><text class="linha" x="66" y="322">grão, escala, sentinelas</text></g><g class="no t-config" data-id="s_prof" tabindex="0" role="button" aria-label="data-profiler"><rect x="54" y="346" width="272" height="55" rx="8"/><text class="titulo" x="66" y="366">data-profiler</text><text class="linha" x="66" y="385">data_profiler 1.0.0</text></g><g class="no t-config" data-id="s_ds" tabindex="0" role="button" aria-label="data-science"><rect x="54" y="409" width="272" height="55" rx="8"/><text class="titulo" x="66" y="429">data-science</text><text class="linha" x="66" y="448">Yggdrasil 0.0.22</text></g><g class="no t-config" data-id="s_cred" tabindex="0" role="button" aria-label="analise-credito"><rect x="54" y="472" width="272" height="55" rx="8"/><text class="titulo" x="66" y="492">analise-credito</text><text class="linha" x="66" y="511">credit_analytics</text></g><g class="no t-config" data-id="s_rev" tabindex="0" role="button" aria-label="agente revisor"><rect x="54" y="535" width="272" height="55" rx="8"/><text class="titulo" x="66" y="555">agente revisor</text><text class="linha" x="66" y="574">contexto limpo</text></g><g class="no t-gold" data-id="v2" tabindex="0" role="button" aria-label="V2 · tcc_gold.base_features"><rect x="430" y="110" width="300" height="72" rx="8"/><text class="titulo" x="442" y="130">V2 · tcc_gold.base_features</text><text class="linha" x="442" y="149">1.526.659 casos</text><text class="linha" x="442" y="166">1.217 features point-in-time</text></g><g class="no t-gold" data-id="v2s" tabindex="0" role="button" aria-label="V2 · dados_com_score"><rect x="430" y="198" width="300" height="55" rx="8"/><text class="titulo" x="442" y="218">V2 · dados_com_score</text><text class="linha" x="442" y="237">PD dos 6 modelos da V2</text></g><g class="no t-config" data-id="ctx" tabindex="0" role="button" aria-label="v3/contexto"><rect x="430" y="269" width="300" height="55" rx="8"/><text class="titulo" x="442" y="289">v3/contexto</text><text class="linha" x="442" y="308">empresa.md · credito.md</text></g><g class="no t-config" data-id="lib" tabindex="0" role="button" aria-label="v3/lib"><rect x="430" y="340" width="300" height="72" rx="8"/><text class="titulo" x="442" y="360">v3/lib</text><text class="linha" x="442" y="379">extrai() → Polars</text><text class="linha" x="442" y="396">kit.confere()</text></g><g class="no t-resultado" data-id="f30" tabindex="0" role="button" aria-label="3.0 · contexto e ambiente"><rect x="820" y="110" width="300" height="72" rx="8"/><text class="titulo" x="832" y="130">3.0 · contexto e ambiente</text><text class="linha" x="832" y="149">58/58 testes</text><text class="linha" x="832" y="166">bundle valida</text></g><g class="no t-task" data-id="f31" tabindex="0" role="button" aria-label="3.1 · triagem (Spark)"><rect x="820" y="198" width="300" height="72" rx="8"/><text class="titulo" x="832" y="218">3.1 · triagem (Spark)</text><text class="linha" x="832" y="237">profile + poder preditivo</text><text class="linha" x="832" y="254">export das candidatas</text></g><g class="no t-task" data-id="f32" tabindex="0" role="button" aria-label="3.2 · modelagem (local)"><rect x="820" y="286" width="300" height="55" rx="8"/><text class="titulo" x="832" y="306">3.2 · modelagem (local)</text><text class="linha" x="832" y="325">Yggdrasil</text></g><g class="no t-task" data-id="f33" tabindex="0" role="button" aria-label="3.3 · economia (local)"><rect x="820" y="357" width="300" height="55" rx="8"/><text class="titulo" x="832" y="377">3.3 · economia (local)</text><text class="linha" x="832" y="396">credit_analytics</text></g><g class="no t-task" data-id="f34" tabindex="0" role="button" aria-label="3.4 · revisão e final"><rect x="820" y="428" width="300" height="55" rx="8"/><text class="titulo" x="832" y="448">3.4 · revisão e final</text><text class="linha" x="832" y="467">revisor + check_nb</text></g><g class="no t-alerta" data-id="a1" tabindex="0" role="button" aria-label="Eleição por cobertura"><rect x="1210" y="110" width="300" height="72" rx="8"/><text class="titulo" x="1222" y="130">Eleição por cobertura</text><text class="linha" x="1222" y="149">padrão: 9 candidatas</text><text class="linha" x="1222" y="166">cobertura ≥ 5%: 176</text></g><g class="no t-alerta" data-id="a2" tabindex="0" role="button" aria-label="Suspeita de vazamento"><rect x="1210" y="198" width="300" height="72" rx="8"/><text class="titulo" x="1222" y="218">Suspeita de vazamento</text><text class="linha" x="1222" y="237">24 variáveis de atraso</text><text class="linha" x="1222" y="254">por nome; instáveis em 2019</text></g><g class="no t-alerta" data-id="a3" tabindex="0" role="button" aria-label="Redundância da V2"><rect x="1210" y="286" width="300" height="55" rx="8"/><text class="titulo" x="1222" y="306">Redundância da V2</text><text class="linha" x="1222" y="325">14 pares com correlação 1</text></g><g class="no t-alerta" data-id="a4" tabindex="0" role="button" aria-label="Free Edition sem compute"><rect x="1210" y="357" width="300" height="72" rx="8"/><text class="titulo" x="1222" y="377">Free Edition sem compute</text><text class="linha" x="1222" y="396">22/10/2026</text><text class="linha" x="1222" y="413">3.1 pronta, aguardando</text></g></g>
+    </svg>
+  </div>
+  <aside id="painel" aria-live="polite">
+    <h2>Clique num elemento</h2>
+    <div class="tipo">detalhes</div>
+    <p class="vazio">Cada caixa do grafo tem uma explicação: o que lê, o que grava, a lógica e os números
+    medidos no workspace. As arestas do elemento selecionado ficam destacadas.</p>
+  </aside>
+</div>
+<footer>Relatório: fase_3_0_relatorio.html.</footer>
+<script>
+const DETALHES = {"s_setup": {"titulo": "setup-empresa", "tipo": "Configuração / código", "html": "<p>Gera empresa.md e credito.md.<\/p>"}, "s_estilo": {"titulo": "estilo-analise", "tipo": "Configuração / código", "html": "<p>5 células, Polars lazy, validate=, asserts.<\/p>"}, "s_dados": {"titulo": "agente dados", "tipo": "Configuração / código", "html": "<p>Perfil curto, só leitura.<\/p>"}, "s_prof": {"titulo": "data-profiler", "tipo": "Configuração / código", "html": "<p>Profile, IV/KS/PSI, vazamento, redundância.<\/p>"}, "s_ds": {"titulo": "data-science", "tipo": "Configuração / código", "html": "<p>Modelos, ratings, backtest, exportação.<\/p>"}, "s_cred": {"titulo": "analise-credito", "tipo": "Configuração / código", "html": "<p>Perda, margem em NPV, corte, swap.<\/p>"}, "s_rev": {"titulo": "agente revisor", "tipo": "Configuração / código", "html": "<p>Só o que muda número.<\/p>"}, "kit": {"titulo": "Kit claude-agents @9e12ba9", "tipo": "Configuração / código", "html": "<p>Clone local fixado no commit; nada instalado no ~/.claude.<\/p>"}, "v2": {"titulo": "V2 · tcc_gold.base_features", "tipo": "Tabela gold", "html": "<p>Saída da Fase 2 da V2.<\/p>"}, "v2s": {"titulo": "V2 · dados_com_score", "tipo": "Tabela gold", "html": "<p>Para comparar políticas na 3.3.<\/p>"}, "ctx": {"titulo": "v3/contexto", "tipo": "Configuração / código", "html": "<p>Premissas marcadas como premissa.<\/p>"}, "lib": {"titulo": "v3/lib", "tipo": "Configuração / código", "html": "<p>SQL Statements API em Arrow; detecção de cota.<\/p>"}, "f30": {"titulo": "3.0 · contexto e ambiente", "tipo": "Resultado verificado", "html": "<p>Esta fase.<\/p>"}, "f31": {"titulo": "3.1 · triagem (Spark)", "tipo": "Task do Job (notebook)", "html": "<p>Job tgb_v3_31_triagem.<\/p>"}, "f32": {"titulo": "3.2 · modelagem (local)", "tipo": "Task do Job (notebook)", "html": "<p>DES / OOS como validação / holdout 2020.<\/p>"}, "f33": {"titulo": "3.3 · economia (local)", "tipo": "Task do Job (notebook)", "html": "<p>Perda, margem, corte, swap.<\/p>"}, "f34": {"titulo": "3.4 · revisão e final", "tipo": "Task do Job (notebook)", "html": "<p>Relatório V1 × V2 × V3.<\/p>"}, "a1": {"titulo": "Eleição por cobertura", "tipo": "Achado / ponto de atenção", "html": "<p>pct_nulos_max_eleita=95 na triagem.<\/p>"}, "a2": {"titulo": "Suspeita de vazamento", "tipo": "Achado / ponto de atenção", "html": "<p>Comprovar com as datas na 3.1.<\/p>"}, "a3": {"titulo": "Redundância da V2", "tipo": "Achado / ponto de atenção", "html": "<p>ap × ap2, tenor × pmtnum.<\/p>"}, "a4": {"titulo": "Free Edition sem compute", "tipo": "Achado / ponto de atenção", "html": "<p>Verificador a cada 15 min.<\/p>"}};
+const painel = document.getElementById('painel');
+function selecionar(id) {
+  document.querySelectorAll('.ativo').forEach(n => n.classList.remove('ativo'));
+  document.querySelectorAll('.aresta').forEach(a => {
+    const liga = a.dataset.o === id || a.dataset.d === id;
+    a.classList.toggle('ativa', liga);
+    a.classList.toggle('apagado', !liga);
+  });
+  const g = document.querySelector('[data-id="' + id + '"]');
+  if (g) g.classList.add('ativo');
+  const d = DETALHES[id];
+  painel.innerHTML = '<h2></h2><div class="tipo"></div><div class="corpo"></div>';
+  painel.querySelector('h2').textContent = d.titulo;
+  painel.querySelector('.tipo').textContent = d.tipo;
+  painel.querySelector('.corpo').innerHTML = d.html || '<p class="vazio">Sem detalhes adicionais.</p>';
+}
+document.querySelectorAll('.no, .grupo').forEach(g => {
+  g.addEventListener('click', ev => { ev.stopPropagation(); selecionar(g.dataset.id); });
+  g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selecionar(g.dataset.id); } });
+});
+const svg = document.getElementById('svg');
+let ajustado = false;
+document.getElementById('ajustar').addEventListener('click', () => {
+  ajustado = !ajustado;
+  svg.setAttribute('width', ajustado ? '100%' : '1550');
+  svg.setAttribute('height', ajustado ? 'auto' : '660');
+  document.getElementById('ajustar').textContent = ajustado ? 'Tamanho real' : 'Ajustar à tela';
+});
+document.getElementById('tema').addEventListener('click', () => {
+  const r = document.documentElement;
+  const escuroAgora = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = escuroAgora ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>
