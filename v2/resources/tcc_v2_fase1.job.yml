@@ -1,0 +1,56 @@
+# Fase 1 da V2: Volume (parquet do Kaggle) -> bronze -> validação -> spine.
+# Sem cluster declarado = serverless. Rodar com:
+#   databricks bundle deploy -t dev
+#   databricks bundle run tcc_v2_fase1 -t dev
+#   databricks bundle run tcc_v2_fase1 -t dev --params fontes=deposit_1,other_1   (só algumas fontes)
+resources:
+  jobs:
+    tcc_v2_fase1:
+      name: tcc_v2_fase1_bronze_spine
+      description: "TCC V2 - Fase 1: ingestão bronze por fonte, validação e spine DES/OOS/OOT"
+      max_concurrent_runs: 1
+
+      parameters:
+        - name: catalogo
+          default: ${var.catalogo}
+        - name: prefixo_schema
+          default: ${var.prefixo_schema}
+        - name: fontes
+          default: todas
+
+      tasks:
+        - task_key: preparar
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/00_preparar.py
+
+        - task_key: ingestao
+          depends_on:
+            - task_key: preparar
+          for_each_task:
+            inputs: "{{tasks.preparar.values.fontes}}"
+            concurrency: 4
+            task:
+              task_key: ingestao_fonte
+              timeout_seconds: 10800
+              notebook_task:
+                notebook_path: ../Projeto_V2/pipeline/01_ingestao_fonte.py
+                base_parameters:
+                  fonte: "{{input}}"
+
+        - task_key: validar_bronze
+          depends_on:
+            - task_key: ingestao
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/02_validar_bronze.py
+
+        - task_key: spine
+          depends_on:
+            - task_key: validar_bronze
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/03_spine.py
+
+        - task_key: perfil_bronze
+          depends_on:
+            - task_key: spine
+          notebook_task:
+            notebook_path: ../Projeto_V2/pipeline/04_perfil_bronze.py

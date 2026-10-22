@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCC V2 — relatório final</title>
+<style>
+:root {
+  color-scheme: light;
+  --pagina: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --muda: #898781;
+  --grade: #e1e0d9; --base: #c3c2b7; --borda: rgba(11,11,11,0.10); --vazio: #f0efec; --zero: #eef3fa;
+  --alerta-fundo: #fff4e6; --alerta-borda: #e8590c; --ok-fundo: #ebfbee; --ok-borda: #2b8a3e;
+  --serie-1: #2a78d6; --serie-2: #eb6834; --serie-3: #1baf7a; --serie-4: #eda100; --serie-5: #e87ba4; --serie-6: #008300; --serie-7: #6250d6; --serie-8: #e34948; 
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+    --grade: #2c2c2a; --base: #383835; --borda: rgba(255,255,255,0.10); --vazio: #262624; --zero: #1f2a38;
+    --alerta-fundo: #3a2a1a; --alerta-borda: #f08c4b; --ok-fundo: #17331d; --ok-borda: #51cf66;
+    --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300; --serie-7: #9085e9; --serie-8: #e66767; 
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+  --grade: #2c2c2a; --base: #383835; --borda: rgba(255,255,255,0.10); --vazio: #262624; --zero: #1f2a38;
+  --alerta-fundo: #3a2a1a; --alerta-borda: #f08c4b; --ok-fundo: #17331d; --ok-borda: #51cf66;
+  --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300; --serie-7: #9085e9; --serie-8: #e66767; 
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--pagina); color: var(--tinta);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topo { padding: 28px 16px 8px; max-width: 1180px; margin: 0 auto; }
+.topo h1 { font-size: 28px; margin: 0 0 6px; line-height: 1.2; }
+.topo p { margin: 0; color: var(--tinta-2); }
+.topo button { float: right; font: inherit; font-size: 13px; background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--borda); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+nav { max-width: 1180px; margin: 12px auto 0; padding: 0 16px; }
+nav ol { columns: 2; column-gap: 32px; margin: 0; padding: 12px 16px 12px 36px; background: var(--superficie);
+  border: 1px solid var(--borda); border-radius: 10px; font-size: 14px; }
+nav a { color: var(--tinta); }
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 60px; }
+section { margin-top: 36px; }
+h2 { font-size: 22px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--borda); }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+h4 { font-size: 15px; margin: 16px 0 4px; }
+p, li { color: var(--tinta); max-width: 980px; }
+.sub { color: var(--tinta-2); font-size: 13.5px; }
+code { font-size: 13px; background: var(--vazio); padding: 1px 4px; border-radius: 4px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+.cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
+.cartao .rotulo { font-size: 12.5px; color: var(--tinta-2); }
+.cartao .valor { font-size: 24px; font-weight: 600; margin: 2px 0; }
+.cartao .nota { font-size: 12px; color: var(--muda); }
+.figura { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 14px; margin: 12px 0; }
+.figura h4 { margin: 0 0 2px; }
+.figura .sub { margin: 0 0 8px; }
+.grafico { width: 100%; height: auto; display: block; }
+.grade { stroke: var(--grade); stroke-width: 1; }
+.base { stroke: var(--base); stroke-width: 1; }
+.marco { stroke: var(--tinta-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.eixo { font-size: 11px; fill: var(--muda); font-variant-numeric: tabular-nums; }
+.eixo.forte { fill: var(--tinta-2); font-weight: 600; }
+.valor { font-size: 11px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.serie-linha { fill: none; stroke-width: 2; }
+.ponto { stroke: var(--superficie); stroke-width: 2; }
+.alvo { fill: transparent; }
+.marca:hover { stroke: var(--tinta); stroke-width: 1.5; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--tinta-2); margin: 4px 0 8px; }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.escala { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--muda); margin: 6px 0; }
+.escala i { width: 22px; height: 10px; display: inline-block; }
+.escala span { margin: 0 6px; }
+.tabela-rolagem { overflow-x: auto; margin: 8px 0; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { position: sticky; top: 0; background: var(--superficie); text-align: left; font-weight: 600;
+  color: var(--tinta-2); border-bottom: 1px solid var(--base); padding: 6px 8px; white-space: nowrap; }
+td { padding: 5px 8px; border-bottom: 1px solid var(--grade); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+table.compacta td, table.compacta th { padding: 3px 6px; font-size: 12.5px; }
+.busca { font: inherit; font-size: 13px; padding: 6px 10px; width: min(420px, 100%); border-radius: 6px;
+  border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta); margin-top: 6px; }
+details { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; margin: 10px 0; }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details > div { padding: 0 14px 12px; }
+.caixa { border-left: 4px solid var(--alerta-borda); background: var(--alerta-fundo); padding: 10px 14px;
+  border-radius: 6px; margin: 10px 0; }
+.caixa.ok { border-color: var(--ok-borda); background: var(--ok-fundo); }
+.caixa p { margin: 4px 0; }
+.etq { display: inline-block; font-size: 11.5px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--borda);
+  color: var(--tinta-2); white-space: nowrap; }
+.barra-pct { display: inline-block; height: 8px; background: var(--serie-1); border-radius: 2px; vertical-align: middle; }
+#dica { position: fixed; pointer-events: none; z-index: 10; background: var(--tinta); color: var(--pagina);
+  font-size: 12.5px; padding: 5px 8px; border-radius: 6px; max-width: 360px; display: none; }
+@media (max-width: 700px) { nav ol { columns: 1; } .topo h1 { font-size: 23px; } }
+@media print { .topo button, .busca { display: none; } details { break-inside: avoid; } details:not([open]) > div { display: block; } }
+</style>
+</head>
+<body>
+<div class="topo">
+  <button id="tema" type="button">Alternar tema</button>
+  <h1>TCC V2 — relatório final</h1>
+  <p>Risco de crédito (Home Credit) no Databricks: do parquet ao modelo registrado, avaliado fora do tempo.</p>
+</div>
+<nav><ol><li><a href="#resumo">1. Resumo do projeto</a></li><li><a href="#arquitetura">2. Arquitetura entregue</a></li><li><a href="#v1v2">3. V1 × V2</a></li><li><a href="#achados">4. Achados dos dados que viraram decisões</a></li><li><a href="#reprodutibilidade">5. Reprodutibilidade</a></li><li><a href="#skills">6. Skills e ferramentas aplicadas</a></li><li><a href="#reproduzir">7. Como reproduzir tudo</a></li><li><a href="#proximos">8. Próximos passos</a></li></ol></nav>
+<main><section id="resumo"><h2>1. Resumo do projeto</h2><div class="cartoes"><div class="cartao"><div class="rotulo">Linhas na bronze</div><div class="valor">243,47 mi</div><div class="nota">17 fontes do Kaggle</div></div><div class="cartao"><div class="rotulo">População</div><div class="valor">1.526.659</div><div class="nota">1 linha por case_id</div></div><div class="cartao"><div class="rotulo">Features point-in-time</div><div class="valor">1.217</div><div class="nota">23,79 mi registros futuros descartados</div></div><div class="cartao"><div class="rotulo">Variáveis no scorecard</div><div class="valor">25</div><div class="nota">funil de 1.232 features</div></div><div class="cartao"><div class="rotulo">Gini no holdout (2020)</div><div class="valor">0,603</div><div class="nota">XGBoost monotônico: 0,617</div></div><div class="cartao"><div class="rotulo">Tempo de processamento</div><div class="valor">230 min</div><div class="nota">fases 1 a 3, serverless</div></div></div><p>A V2 refaz o TCC <em>Análise Comportamental de Clientes usando Big Data</em> sobre o Databricks, do parquet do Kaggle ao modelo
+registrado, em quatro fases executadas como Jobs serverless definidos em bundle. Cada fase tem um relatório descritivo, um grafo
+interativo e um arquivo Excalidraw em <code>Projeto_V2/documentacao/</code>.</p>
+<ul>
+<li><strong>Fase 1</strong>: 17 fontes viraram tabelas gerenciadas no Unity Catalog (243.465.196 linhas, conferidas contra a origem);
+a população (1.526.659 casos) ganhou uma partição DES/OOS/OOT determinística; o perfil de todas as 503 variáveis
+revelou datas de consulta, sentinelas, fontes que mudam de cobertura e o deslocamento de até 14 dias.</li>
+<li><strong>Fase 2</strong>: um pipeline declarativo (Lakeflow) gera 15 conjuntos de features com corte temporal; 9,8%
+dos registros de histórico tinham data na decisão ou depois e foram descartados.</li>
+<li><strong>Fase 3</strong>: funil de seleção só em DES, scorecard WoE com 25 variáveis (<code>@champion</code>) e XGBoost (<code>@challenger</code>),
+registrados no MLflow/Unity Catalog e avaliados no holdout de 2020: Gini 0,603 (scorecard) e 0,617 (XGBoost monotônico, <code>@challenger</code>) — o XGBoost sem restrição, registrado como referência, chega a 0,627.
+Mais 3 modelos de comparação (LightGBM monotônico, CatBoost, EBM, alias <code>@candidato</code>) rodam num <code>for_each</code>; nenhum supera o XGBoost monotônico de forma relevante.</li>
+<li><strong>Fase 4</strong>: execução ponta a ponta, dashboard de acompanhamento e esta consolidação.</li>
+</ul></section><section id="arquitetura"><h2>2. Arquitetura entregue</h2><h3>Camadas no Unity Catalog</h3>
+<div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Schema</th><th class="">Conteúdo</th><th class="">Produzido por</th><th class="">Observação</th></tr></thead><tbody><tr><td class=""><code>workspace.tcc_bronze</code></td><td class="">17 tabelas, uma por fonte</td><td class="">Fase 1</td><td class="">datas em DATE, comentários do dicionário, liquid clustering</td></tr><tr><td class=""><code>workspace.tcc_silver</code></td><td class=""><code>spine</code> + 15 <code>features_*</code></td><td class="">Fases 1 e 2</td><td class="">1 linha por case_id; features são materialized views</td></tr><tr><td class=""><code>workspace.tcc_gold</code></td><td class=""><code>base_features</code>, <code>base_woe</code>, <code>dados_com_score</code></td><td class="">Fases 2 e 3</td><td class="">base de modelagem, WoE e escores</td></tr><tr><td class=""><code>workspace.tcc_ml</code></td><td class="">contrato, dicionário, binning, funil, coeficientes, modelos</td><td class="">Fases 2 e 3</td><td class="">decisões e modelos registrados</td></tr><tr><td class=""><code>workspace.tcc_relatorios</code></td><td class="">inventário, perfis, validações, métricas, PSI/CSI, calibração, faixas</td><td class="">Fases 1 a 3</td><td class="">fonte das tabelas do TCC e do dashboard</td></tr></tbody></table></div>
+<h3>Jobs (bundle <code>databricks.yml</code> + <code>resources/</code>)</h3>
+<div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Job</th><th class="">Tasks</th><th class="n">Duração medida</th></tr></thead><tbody><tr><td class=""><code>tcc_v2_fase1</code></td><td class="">preparar → ingestão (for_each × 17) → validar → spine → perfil</td><td class="n">16,9 min</td></tr><tr><td class=""><code>tcc_v2_fase2</code></td><td class="">contrato → pipeline declarativo (15 views + gold) → validar → perfil</td><td class="n">60,7 min</td></tr><tr><td class=""><code>tcc_v2_fase3</code></td><td class="">binning e funil → modelos (MLflow/UC) → modelos adicionais (for_each × 3) → junção → avaliação</td><td class="n">151,9 min</td></tr><tr><td class=""><code>tcc_v2_ponta_a_ponta</code></td><td class="">dispara as fases 1, 2 e 3 em sequência (run_job_task)</td><td class="n">109,6 min</td></tr></tbody></table></div>
+<h3>Dashboard</h3>
+<p>AI/BI dashboard <strong>[dev julianocesarsilv] TCC V2 - risco de crédito</strong>: <a href="https://dbc-1368c82e-501c.cloud.databricks.com/dashboardsv3/01f1c926712d1c11bfd8aceae8fdd3b7/published">https://dbc-1368c82e-501c.cloud.databricks.com/dashboardsv3/01f1c926712d1c11bfd8aceae8fdd3b7/published</a> (definido no bundle, sobre as tabelas de <code>tcc_relatorios</code>).</p>
+<h3>Documentação por fase</h3>
+<div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Fase</th><th class="">Relatório</th><th class="">Grafo</th><th class="">Excalidraw</th></tr></thead><tbody><tr><td class="">1</td><td class=""><code>fase_1/fase1_relatorio.html</code></td><td class=""><code>fase_1/fase1_grafo.html</code></td><td class=""><code>fase_1/fase1_grafo.excalidraw</code></td></tr><tr><td class="">2</td><td class=""><code>fase_2/fase2_relatorio.html</code></td><td class=""><code>fase_2/fase2_grafo.html</code></td><td class=""><code>fase_2/fase2_grafo.excalidraw</code></td></tr><tr><td class="">3</td><td class=""><code>fase_3/fase3_relatorio.html</code></td><td class=""><code>fase_3/fase3_grafo.html</code></td><td class=""><code>fase_3/fase3_grafo.excalidraw</code></td></tr><tr><td class="">4</td><td class=""><code>fase_4/fase4_relatorio_final.html</code></td><td class=""><code>fase_4/fase4_grafo.html</code></td><td class=""><code>fase_4/fase4_grafo.excalidraw</code></td></tr></tbody></table></div></section><section id="v1v2"><h2>3. V1 × V2</h2><p>Os problemas mais graves do catálogo de 72 itens (<code>TCC_Recomendacoes_Melhorias.md</code> da V1) e como a V2 os resolveu,
+com a evidência que está nas tabelas e relatórios.</p>
+<div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">ID</th><th class="">Problema na V1</th><th class="">Como a V2 resolveu (evidência)</th></tr></thead><tbody><tr><td class="">DS-01</td><td class="">Grão: base de modelagem com 3,28 mi linhas para 1,53 mi casos; split por linha</td><td class="">Spine com 1 linha por case_id; toda base nasce de LEFT JOIN a partir dela; validado em cada fase (1.526.659 = casos distintos).</td></tr><tr><td class="">DS-02</td><td class="">Vazamento: features ancoradas no fim do mês, eventos depois da decisão</td><td class="">Corte temporal por âncora e por coluna; 23.785.748 registros descartados; nenhuma feature 'dias desde' &lt; 1.</td></tr><tr><td class="">DS-03</td><td class="">Binning, IV e seleção na base inteira</td><td class="">Funil e binning ajustados só em DES; estabilidade medida dentro de 2019; OOT intocado.</td></tr><tr><td class="">DS-04/05</td><td class="">Sem OOT; randomSplit por linha; DES/OOS descartado</td><td class="">Partição DES/OOS/OOT por hash gravada na spine; avaliação no holdout de 2020 (OOT_A e OOT_B).</td></tr><tr><td class="">DS-06</td><td class="">37,8% dos casos sem features (Missing codifica a safra)</td><td class="">Features para todas as safras; cobertura por safra medida (Fases 1 e 2) e CSI no holdout (Fase 3).</td></tr><tr><td class="">DS-07</td><td class="">monotonic_trend='ascending' colapsava 167 de 234 variáveis</td><td class="">optbinning com 'auto_asc_desc' e bins ≥ 5%; fallback sem tendência registrado.</td></tr><tr><td class="">DS-09</td><td class="">Seleção calculada e não aplicada</td><td class="">Funil codificado com etapa e motivo por variável (tcc_ml.funil_selecao): 25 no scorecard.</td></tr><tr><td class="">ENG-01/02</td><td class="">Linhagem quebrada; artefatos sem produtor</td><td class="">Toda tabela tem um produtor num Job versionado; execução ponta a ponta a partir do parquet.</td></tr><tr><td class="">ENG-03</td><td class="">Join que perdia as features de person</td><td class="">Join único da spine com os 15 conjuntos; flags tem__&lt;conjunto&gt;.</td></tr><tr><td class="">ENG-15 a 20</td><td class="">Releituras, toPandas/collect, loops pareados, 7 joins com checkpoint</td><td class="">Uma agregação por fonte (pipeline), Arrow → Polars no driver só para o binning; fases 1–3 em 230 min.</td></tr><tr><td class="">ENG-26</td><td class="">Modelo não persistido</td><td class="">6 modelos no MLflow + Unity Catalog (pd_scorecard@champion, pd_xgboost_mono@challenger, demais como referência ou candidato); o pyfunc do scorecard reproduz o escore do Spark.</td></tr></tbody></table></div>
+<h3>Resultado</h3>
+<div class="tabela-rolagem"><table class="" id=""><thead><tr><th class=""></th><th class="">V1</th><th class="">V2 (scorecard)</th><th class="">V2 (XGBoost monotônico)</th></tr></thead><tbody><tr><td class="">AUC / Gini</td><td class="">AUC treino 0,624 (Gini 0,248)</td><td class="">Gini OOT 0,603 · OOS 0,582</td><td class="">Gini OOT 0,617 · OOS 0,615</td></tr><tr><td class="">KS</td><td class="">0,178 (teste aleatório)</td><td class="">OOT 0,457</td><td class="">OOT 0,469</td></tr><tr><td class="">Validação</td><td class="">randomSplit por linha, com vazamento</td><td class="">holdout fora do tempo, sem vazamento</td><td class="">holdout fora do tempo, sem vazamento</td></tr><tr><td class="">Estabilidade (competição)</td><td class="">não medida</td><td class="">0,585</td><td class="">0,596</td></tr></tbody></table></div>
+<p class="sub">Os números da V1 não são comparáveis (grão errado, vazamento, avaliação aleatória). A comparação honesta é a da V2 entre os modelos, no holdout.</p>
+<h3>Todos os modelos da V2 no holdout</h3>
+<div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Modelo</th><th class="">Alias</th><th class="n">Variáveis</th><th class="n">Gini OOT</th><th class="n">KS OOT</th><th class="n">Estabilidade</th><th class="">Δ Gini vs scorecard [IC 95% pareado]</th></tr></thead><tbody><tr><td class="">XGBoost sem restrição</td><td class=""><code>@sem_restricao</code></td><td class="n">150</td><td class="n">0,627</td><td class="n">0,477</td><td class="n">0,606</td><td class="">+0,023 [0,019; 0,028]</td></tr><tr><td class="">LightGBM monotônico</td><td class=""><code>@candidato</code></td><td class="n">150</td><td class="n">0,617</td><td class="n">0,468</td><td class="n">0,597</td><td class="">+0,014 [0,010; 0,019]</td></tr><tr><td class="">XGBoost monotônico</td><td class=""><code>@challenger</code></td><td class="n">150</td><td class="n">0,617</td><td class="n">0,469</td><td class="n">0,596</td><td class="">+0,014 [0,010; 0,018]</td></tr><tr><td class="">Scorecard (logística WoE)</td><td class=""><code>@champion</code></td><td class="n">25</td><td class="n">0,603</td><td class="n">0,457</td><td class="n">0,585</td><td class="">—</td></tr><tr><td class="">CatBoost</td><td class=""><code>@candidato</code></td><td class="n">150</td><td class="n">0,598</td><td class="n">0,453</td><td class="n">0,591</td><td class="">-0,005 [-0,009; -0,001]</td></tr><tr><td class="">EBM</td><td class=""><code>@candidato</code></td><td class="n">150</td><td class="n">0,589</td><td class="n">0,449</td><td class="n">0,577</td><td class="">-0,014 [-0,018; -0,010]</td></tr></tbody></table></div>
+<p class="sub">Detalhes, importância das variáveis e a leitura da comparação estão na seção de comparação do relatório da Fase 3.</p></section><section id="achados"><h2>4. Achados dos dados que viraram decisões</h2><ol>
+<li><strong>Datas de consulta</strong> (<code>recorddate</code>, <code>responsedate_*</code>…) ficam sempre 0 a +14 dias depois da decisão: descartadas como
+metadado (Fase 1 → regra da Fase 2).</li>
+<li><strong>Deslocamento de até 14 dias</strong> entre as datas da base e a decisão: corte estrito (&lt;), conservador.</li>
+<li><strong>Bureau A</strong> mistura contrato ativo e encerrado na mesma linha e o dicionário descreve as datas de início ao contrário do dado:
+âncora unificada (739D, senão 181D).</li>
+<li><strong>Pares ano/mês do bureau A</strong> trocados em relação ao dicionário, verificados pela coocorrência de não nulos: (1139T, 158T) e (507T, 706T).</li>
+<li><strong>Registros fiscais</strong>: três provedores em períodos diferentes; A e C têm a mesma escala e foram unificados; B (só 2020) ficou à parte.
+Mesmo assim a cobertura de <code>fiscal_ac</code> cai no OOT_B — visível no CSI.</li>
+<li><strong>Sentinelas</strong>: <code>a55475b1</code> (desconhecido), datas 1900/2098, valores em cirílico em <code>credit_bureau_b_1</code> (tratados nos nomes de feature).</li>
+<li><strong>Presença na fonte já separa risco</strong> (bureau B: taxa de maus em DES de 6,1% com registro contra 3,0% sem).</li>
+<li><strong>OOT_A é o período mais arriscado</strong> (4,41% de maus) e OOT_B o mais benigno (2,19%): a ordenação se mantém, o nível da PD não.</li>
+</ol></section><section id="reprodutibilidade"><h2>5. Reprodutibilidade</h2><h3>Execução ponta a ponta</h3>
+<p>Job <code>tcc_v2_ponta_a_ponta</code>, run <code>309374415835923</code> em 2026-10-16 05:58 UTC: as três fases a partir do
+parquet do Kaggle em <strong>109,6 min</strong>, com sucesso.</p>
+<div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Task</th><th class="">Estado</th><th class="n">Duração</th></tr></thead><tbody><tr><td class=""><code>fase2</code></td><td class="">SUCCESS</td><td class="n">53,1 min</td></tr><tr><td class=""><code>fase1</code></td><td class="">SUCCESS</td><td class="n">16,7 min</td></tr><tr><td class=""><code>fase3</code></td><td class="">SUCCESS</td><td class="n">39,8 min</td></tr></tbody></table></div><h3>O que a reexecução revelou</h3>
+<p>Comparando a execução ponta a ponta com a Fase 3 documentada: o XGBoost reproduziu (diferenças de Gini abaixo de 0,001), mas o scorecard
+mudou — duas das 25 variáveis foram trocadas e o Gini no holdout passou de 0,603 para
+0,586. O binning era idêntico (mesmos IV); a diferença
+vinha da etapa 6: a amostra usada para medir a correlação entre WoE era tirada com <code>DataFrame.sample(seed)</code>, que depende do
+particionamento — e o particionamento do serverless muda entre execuções. Correlações perto do corte de 0,70 decidiam diferente e a
+eliminação para trás seguia outro caminho.</p>
+<p><strong>Correção</strong>: amostra por hash do <code>case_id</code> (mesmo princípio da partição da spine) e leituras para o driver ordenadas
+por <code>case_id</code> (a subamostragem do XGBoost depende da ordem das linhas).</p>
+<div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Modelo</th><th class="">Recorte</th><th class="n">Gini (Fase 3)</th><th class="n">Gini (ponta a ponta, antes da correção)</th><th class="n">Diferença</th></tr></thead><tbody><tr><td class="">scorecard</td><td class="">DES</td><td class="n">0,5909</td><td class="n">0,5778</td><td class="n">-0,0131</td></tr><tr><td class="">scorecard</td><td class="">OOS</td><td class="n">0,5819</td><td class="n">0,5706</td><td class="n">-0,0113</td></tr><tr><td class="">scorecard</td><td class="">OOT</td><td class="n">0,6030</td><td class="n">0,5860</td><td class="n">-0,0170</td></tr><tr><td class="">scorecard</td><td class="">OOT_A</td><td class="n">0,5728</td><td class="n">0,5580</td><td class="n">-0,0148</td></tr><tr><td class="">scorecard</td><td class="">OOT_B</td><td class="n">0,6352</td><td class="n">0,6159</td><td class="n">-0,0193</td></tr><tr><td class="">xgboost</td><td class="">DES</td><td class="n">0,7314</td><td class="n">0,7314</td><td class="n">-0,0001</td></tr><tr><td class="">xgboost</td><td class="">OOS</td><td class="n">0,6272</td><td class="n">0,6267</td><td class="n">-0,0005</td></tr><tr><td class="">xgboost</td><td class="">OOT</td><td class="n">0,6275</td><td class="n">0,6275</td><td class="n">-0,0000</td></tr><tr><td class="">xgboost</td><td class="">OOT_A</td><td class="n">0,6128</td><td class="n">0,6129</td><td class="n">0,0001</td></tr><tr><td class="">xgboost</td><td class="">OOT_B</td><td class="n">0,6547</td><td class="n">0,6554</td><td class="n">0,0007</td></tr></tbody></table></div><h3>Verificação depois da correção</h3>
+<div class="caixa ok"><p>Duas execuções seguidas do Job da Fase 3 (runs <code>112522187402066</code> e <code>631928766071736</code>):
+mesmas variáveis no scorecard; maior diferença de Gini entre as
+rodadas = 0.00e+00; maior diferença de coeficiente = 0.00e+00;
+funil idêntico.</p></div>
+<div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Modelo</th><th class="">Recorte</th><th class="n">Gini rodada 1</th><th class="n">Gini rodada 2</th></tr></thead><tbody><tr><td class="">scorecard</td><td class="">DES</td><td class="n">0,590923</td><td class="n">0,590923</td></tr><tr><td class="">scorecard</td><td class="">OOS</td><td class="n">0,581901</td><td class="n">0,581901</td></tr><tr><td class="">scorecard</td><td class="">OOT</td><td class="n">0,603023</td><td class="n">0,603023</td></tr><tr><td class="">scorecard</td><td class="">OOT_A</td><td class="n">0,572772</td><td class="n">0,572772</td></tr><tr><td class="">scorecard</td><td class="">OOT_B</td><td class="n">0,635178</td><td class="n">0,635178</td></tr><tr><td class="">xgboost</td><td class="">DES</td><td class="n">0,735355</td><td class="n">0,735355</td></tr><tr><td class="">xgboost</td><td class="">OOS</td><td class="n">0,626620</td><td class="n">0,626620</td></tr><tr><td class="">xgboost</td><td class="">OOT</td><td class="n">0,626514</td><td class="n">0,626514</td></tr><tr><td class="">xgboost</td><td class="">OOT_A</td><td class="n">0,611950</td><td class="n">0,611950</td></tr><tr><td class="">xgboost</td><td class="">OOT_B</td><td class="n">0,653708</td><td class="n">0,653708</td></tr></tbody></table></div></section><section id="skills"><h2>6. Skills e ferramentas aplicadas</h2><table><tbody>
+<tr><td><strong>credit-analytics</strong></td><td>Definições de AUC (Mann-Whitney), Gini, KS, PSI por decis e tabela de calibração adotadas em
+<code>tcc_metricas.py</code>, com o formato de documentação do pacote (o que mede, como ler, armadilhas, pergunta de comitê) e testes contra o sklearn.</td></tr>
+<tr><td><strong>data-science</strong></td><td>Contrato de amostras (ajuste, validação, holdout intocado), WoE = ln(%bons/%maus), limites de IV e PSI, IC por bootstrap,
+calibração (slope/intercept, Hosmer-Lemeshow), mínimo de 100 casos por faixa, direção da escala em toda tabela; checagens gravadas em
+<code>tcc_relatorios.checagens_modelo</code>.</td></tr>
+<tr><td><strong>data-science · Yggdrasil</strong></td><td>Verificação cruzada local com o motor da skill, nas mesmas linhas do holdout: scorecard WoE do Yggdrasil com Gini 0,618 (88 variáveis) contra 0,609 do nosso; XGBoost monotônico 0,626 contra 0,623. Mesma ordem de grandeza: o pipeline da V2 não deixa desempenho na mesa.
+Monotonicidade nos boostings (XGBoost e LightGBM), com a direção tirada da taxa de maus por bin, como a skill pede para modelos de comitê.</td></tr>
+<tr><td><strong>data-profiler</strong></td><td>Triagem de poder preditivo e de suspeita de vazamento nas variáveis candidatas. Achado: o pacote quebra com
+Polars 2 (<code>cast(Date)</code> de texto) e funciona com <code>polars&lt;2</code>, fixado no ambiente local da skill.</td></tr>
+<tr><td><strong>revisor</strong></td><td>Revisão de correção com contexto limpo antes da execução da Fase 3: 6 apontamentos (1 derrubaria o job, 5 mudariam números),
+todos corrigidos e registrados no histórico do git.</td></tr>
+<tr><td><strong>Plugin Databricks</strong></td><td>Bundles, Jobs (for_each, run_job_task, repair run), pipeline declarativo, MLflow + Unity Catalog e dashboard AI/BI.</td></tr>
+</tbody></table></section><section id="reproduzir"><h2>7. Como reproduzir tudo</h2><pre><code># na pasta Databricks/ (CLI da extensão do VS Code, perfil DEFAULT)
+databricks bundle validate --strict -t dev -p DEFAULT
+databricks bundle deploy -t dev -p DEFAULT
+databricks bundle run tcc_v2_ponta_a_ponta -t dev -p DEFAULT   # Fase 1 -> 2 -> 3 a partir do parquet do Kaggle
+
+# documentação (Python 3.12+, só stdlib para gerar; exportar precisa do workspace)
+py -3.12 Projeto_V2/documentacao/_gerador/exportar_fase1.py && py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase1.py
+py -3.12 Projeto_V2/documentacao/_gerador/exportar_fase2.py && py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase2.py
+py -3.12 Projeto_V2/documentacao/_gerador/exportar_fase3.py && py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase3.py
+py -3.12 Projeto_V2/documentacao/_gerador/gerar_fase4.py
+
+# testes locais
+py -3.12 tests/test_tcc_config.py && py -3.12 tests/test_tcc_metricas.py</code></pre></section><section id="proximos"><h2>8. Próximos passos</h2><ul>
+<li><strong>Texto do TCC</strong>: metodologia (spine, point-in-time, partição), funil, scorecard (coeficientes e binning da Fase 3), resultados no
+holdout com IC, estabilidade por semana, calibração e limitações. As tabelas estão em <code>tcc_relatorios</code>.</li>
+<li><strong>Variável de sexo no scorecard</strong> (<code>pe__sex_738L</code>): entrou pelo critério estatístico e foi <strong>mantida por
+decisão de 16/10/2026</strong>. Ela só está no scorecard (fora das 150 variáveis dos boostings). Para o texto final, reajustar o scorecard sem
+ela e reportar o efeito no Gini do holdout (cerca de 1h30; análise e base legal na seção de variáveis sensíveis do relatório da Fase 3).
+A idade fica: risco monotônico, sem penalizar idosos.</li>
+<li><strong>Recalibração de nível</strong> para a safra-alvo (intercepto), mantendo a ordenação: a PD média dos modelos fica abaixo da taxa de
+maus no OOT_A e acima no OOT_B. O CatBoost mostra o custo disso: ganha do scorecard em cada período separado e perde no agregado.</li>
+<li><strong>Skill data-profiler</strong>: incluir <code>polars&lt;2</code> no <code>restricoes.txt</code> (decisão sua, no repositório das skills).</li>
+<li><strong>Repositório</strong>: o GitHub da V2 está privado; decidir o que publicar (sem material de terceiros).</li>
+</ul></section></main>
+<div id="dica" role="tooltip"></div>
+<script>
+const dica = document.getElementById('dica');
+document.addEventListener('mousemove', ev => {
+  const alvo = ev.target.closest('[data-dica]');
+  if (!alvo) { dica.style.display = 'none'; return; }
+  dica.textContent = alvo.dataset.dica;
+  dica.style.display = 'block';
+  const x = Math.min(ev.clientX + 14, innerWidth - dica.offsetWidth - 8);
+  const y = ev.clientY + 16 + dica.offsetHeight > innerHeight ? ev.clientY - dica.offsetHeight - 10 : ev.clientY + 16;
+  dica.style.left = x + 'px'; dica.style.top = y + 'px';
+});
+document.querySelectorAll('.busca').forEach(campo => {
+  campo.addEventListener('input', () => {
+    const termo = campo.value.trim().toLowerCase();
+    document.querySelectorAll('#' + campo.dataset.alvo + ' tbody tr').forEach(tr => {
+      tr.style.display = !termo || tr.textContent.toLowerCase().includes(termo) ? '' : 'none';
+    });
+  });
+});
+document.getElementById('tema').addEventListener('click', () => {
+  const r = document.documentElement;
+  const escuro = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = escuro ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

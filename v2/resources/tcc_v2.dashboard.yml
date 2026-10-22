@@ -1,0 +1,10 @@
+# Dashboard AI/BI da V2 sobre as tabelas de tcc_relatorios (gerado por Projeto_V2/dashboard/gerar_dashboard.py).
+# As consultas usam nomes de tabela sem catálogo/schema: o padrão vem de dataset_catalog / dataset_schema.
+resources:
+  dashboards:
+    tcc_v2_painel:
+      display_name: "TCC V2 - risco de crédito"
+      file_path: ../Projeto_V2/dashboard/tcc_v2.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalogo}
+      dataset_schema: ${var.prefixo_schema}_relatorios

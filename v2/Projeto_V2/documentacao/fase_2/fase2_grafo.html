@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase 2 — features point-in-time</title>
+<style>
+:root {
+  color-scheme: light;
+  --pagina: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --muda: #898781;
+  --borda: rgba(11,11,11,0.10); --aresta: #898781; --dep: #1c7ed6; --destaque: #e8590c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+    --borda: rgba(255,255,255,0.10); --aresta: #6f6e69; --dep: #4dabf7; --destaque: #ff922b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+  --borda: rgba(255,255,255,0.10); --aresta: #6f6e69; --dep: #4dabf7; --destaque: #ff922b;
+}
+.t-fonte > rect, i.t-fonte { fill: #e9ecef; stroke: #868e96; background: #e9ecef; border-color: #868e96; }
+.t-config > rect, i.t-config { fill: #fff4e6; stroke: #e8590c; background: #fff4e6; border-color: #e8590c; }
+.t-task > rect, i.t-task { fill: #d0ebff; stroke: #1c7ed6; background: #d0ebff; border-color: #1c7ed6; }
+.t-pipeline > rect, i.t-pipeline { fill: #e5dbff; stroke: #7048e8; background: #e5dbff; border-color: #7048e8; }
+.t-bronze > rect, i.t-bronze { fill: #ffd8a8; stroke: #d9480f; background: #ffd8a8; border-color: #d9480f; }
+.t-silver > rect, i.t-silver { fill: #dee2e6; stroke: #495057; background: #dee2e6; border-color: #495057; }
+.t-gold > rect, i.t-gold { fill: #fff3bf; stroke: #f08c00; background: #fff3bf; border-color: #f08c00; }
+.t-relatorio > rect, i.t-relatorio { fill: #e3fafc; stroke: #0c8599; background: #e3fafc; border-color: #0c8599; }
+.t-resultado > rect, i.t-resultado { fill: #d3f9d8; stroke: #2b8a3e; background: #d3f9d8; border-color: #2b8a3e; }
+.t-alerta > rect, i.t-alerta { fill: #ffe3e3; stroke: #c92a2a; background: #ffe3e3; border-color: #c92a2a; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .t-fonte > rect, :root:not([data-theme="light"]) i.t-fonte { fill: #2c2e33; stroke: #868e96; background: #2c2e33; border-color: #868e96; }
+:root:not([data-theme="light"]) .t-config > rect, :root:not([data-theme="light"]) i.t-config { fill: #3a2a1a; stroke: #f08c4b; background: #3a2a1a; border-color: #f08c4b; }
+:root:not([data-theme="light"]) .t-task > rect, :root:not([data-theme="light"]) i.t-task { fill: #1b2f45; stroke: #4dabf7; background: #1b2f45; border-color: #4dabf7; }
+:root:not([data-theme="light"]) .t-pipeline > rect, :root:not([data-theme="light"]) i.t-pipeline { fill: #2a2347; stroke: #9775fa; background: #2a2347; border-color: #9775fa; }
+:root:not([data-theme="light"]) .t-bronze > rect, :root:not([data-theme="light"]) i.t-bronze { fill: #3d2614; stroke: #ff922b; background: #3d2614; border-color: #ff922b; }
+:root:not([data-theme="light"]) .t-silver > rect, :root:not([data-theme="light"]) i.t-silver { fill: #30343a; stroke: #adb5bd; background: #30343a; border-color: #adb5bd; }
+:root:not([data-theme="light"]) .t-gold > rect, :root:not([data-theme="light"]) i.t-gold { fill: #3a3215; stroke: #fcc419; background: #3a3215; border-color: #fcc419; }
+:root:not([data-theme="light"]) .t-relatorio > rect, :root:not([data-theme="light"]) i.t-relatorio { fill: #163338; stroke: #3bc9db; background: #163338; border-color: #3bc9db; }
+:root:not([data-theme="light"]) .t-resultado > rect, :root:not([data-theme="light"]) i.t-resultado { fill: #17331d; stroke: #51cf66; background: #17331d; border-color: #51cf66; }
+:root:not([data-theme="light"]) .t-alerta > rect, :root:not([data-theme="light"]) i.t-alerta { fill: #3d1d1d; stroke: #ff6b6b; background: #3d1d1d; border-color: #ff6b6b; }
+}
+:root[data-theme="dark"] .t-fonte > rect, :root[data-theme="dark"] i.t-fonte { fill: #2c2e33; stroke: #868e96; background: #2c2e33; border-color: #868e96; }
+:root[data-theme="dark"] .t-config > rect, :root[data-theme="dark"] i.t-config { fill: #3a2a1a; stroke: #f08c4b; background: #3a2a1a; border-color: #f08c4b; }
+:root[data-theme="dark"] .t-task > rect, :root[data-theme="dark"] i.t-task { fill: #1b2f45; stroke: #4dabf7; background: #1b2f45; border-color: #4dabf7; }
+:root[data-theme="dark"] .t-pipeline > rect, :root[data-theme="dark"] i.t-pipeline { fill: #2a2347; stroke: #9775fa; background: #2a2347; border-color: #9775fa; }
+:root[data-theme="dark"] .t-bronze > rect, :root[data-theme="dark"] i.t-bronze { fill: #3d2614; stroke: #ff922b; background: #3d2614; border-color: #ff922b; }
+:root[data-theme="dark"] .t-silver > rect, :root[data-theme="dark"] i.t-silver { fill: #30343a; stroke: #adb5bd; background: #30343a; border-color: #adb5bd; }
+:root[data-theme="dark"] .t-gold > rect, :root[data-theme="dark"] i.t-gold { fill: #3a3215; stroke: #fcc419; background: #3a3215; border-color: #fcc419; }
+:root[data-theme="dark"] .t-relatorio > rect, :root[data-theme="dark"] i.t-relatorio { fill: #163338; stroke: #3bc9db; background: #163338; border-color: #3bc9db; }
+:root[data-theme="dark"] .t-resultado > rect, :root[data-theme="dark"] i.t-resultado { fill: #17331d; stroke: #51cf66; background: #17331d; border-color: #51cf66; }
+:root[data-theme="dark"] .t-alerta > rect, :root[data-theme="dark"] i.t-alerta { fill: #3d1d1d; stroke: #ff6b6b; background: #3d1d1d; border-color: #ff6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--pagina); color: var(--tinta);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 24px 8px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+header p { margin: 0; color: var(--tinta-2); max-width: 1100px; }
+.barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 24px; }
+.leg { display: inline-flex; align-items: center; gap: 6px; color: var(--tinta-2); font-size: 12.5px; }
+.leg i { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid; display: inline-block; }
+.leg svg { vertical-align: middle; }
+button { font: inherit; font-size: 12.5px; background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--borda); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 0; border-top: 1px solid var(--borda); }
+.tela { overflow: auto; height: calc(100vh - 150px); background: var(--superficie); }
+.tela svg { display: block; }
+aside { border-left: 1px solid var(--borda); padding: 16px 20px; overflow: auto; height: calc(100vh - 150px);
+  background: var(--pagina); }
+aside h2 { font-size: 17px; margin: 0 0 2px; }
+aside .tipo { color: var(--muda); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; }
+aside table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 8px 0; }
+aside th, aside td { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+aside td.n, aside th.n { text-align: right; font-variant-numeric: tabular-nums; }
+aside code { font-size: 12px; }
+aside ul { padding-left: 18px; }
+.vazio { color: var(--muda); }
+.no, .grupo { cursor: pointer; }
+.no > rect { stroke-width: 1.5; }
+.grupo > rect { fill-opacity: .25; stroke-dasharray: 6 4; stroke-width: 1.2; }
+.no:hover > rect, .no:focus > rect, .no.ativo > rect { stroke-width: 3; }
+.grupo.ativo > rect { stroke-width: 2.5; }
+.titulo { font-weight: 600; font-size: 13.5px; fill: var(--tinta); }
+.grupo .titulo { font-size: 14px; }
+.linha { font-size: 12px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.cab-col { font-size: 13px; font-weight: 600; fill: var(--muda); text-transform: uppercase; letter-spacing: .05em; }
+.aresta { fill: none; stroke: var(--aresta); stroke-width: 1.3; }
+.aresta.dado { stroke-dasharray: 5 4; }
+.aresta.dep { stroke: var(--dep); stroke-width: 2; }
+.aresta.ativa { stroke: var(--destaque); stroke-width: 2.6; }
+.rotulo-aresta { font-size: 11px; fill: var(--muda); paint-order: stroke; stroke: var(--superficie); stroke-width: 4px; }
+.apagado { opacity: .25; }
+footer { padding: 10px 24px 18px; color: var(--muda); font-size: 12px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .tela, aside { height: auto; max-height: 70vh; }
+  aside { border-left: 0; border-top: 1px solid var(--borda); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fase 2 — features point-in-time</h1>
+  <p>Contrato em DES → pipeline declarativo com 15 materialized views → base de modelagem com 1217 features → validação e perfil. Job serverless de 60,7 min.</p>
+</header>
+<div class="barra">
+  <span class="leg"><i class="t-config"></i>Configuração / código</span><span class="leg"><i class="t-task"></i>Task do Job (notebook)</span><span class="leg"><i class="t-pipeline"></i>Pipeline declarativo</span><span class="leg"><i class="t-bronze"></i>Tabela bronze</span><span class="leg"><i class="t-silver"></i>Tabela silver</span><span class="leg"><i class="t-gold"></i>Tabela gold</span><span class="leg"><i class="t-relatorio"></i>Tabela de relatório</span><span class="leg"><i class="t-resultado"></i>Resultado verificado</span><span class="leg"><i class="t-alerta"></i>Achado / ponto de atenção</span>
+  <span class="leg"><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--dep)" stroke-width="2"/></svg>dependência entre tasks</span>
+  <span class="leg"><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--aresta)" stroke-width="1.3" stroke-dasharray="5 4"/></svg>leitura / escrita de dados</span>
+  <button id="ajustar" type="button">Ajustar à tela</button>
+  <button id="tema" type="button">Alternar tema</button>
+</div>
+<div class="layout">
+  <div class="tela" id="tela">
+    <svg id="svg" width="1940" height="1147" viewBox="0 0 1940 1147" role="img" aria-label="Fase 2 — features point-in-time">
+      <defs>
+        <marker id="seta-dado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--aresta)"/></marker>
+        <marker id="seta-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--dep)"/></marker>
+      </defs>
+      <text class="cab-col" x="40" y="88">Entradas</text><text class="cab-col" x="430" y="88">Job tcc_v2_fase2</text><text class="cab-col" x="820" y="88">Pipeline: silver</text><text class="cab-col" x="1210" y="88">Gold, ML e relatórios</text><text class="cab-col" x="1600" y="88">Resultados</text>
+      <g id="arestas"><path class="aresta dep" data-o="contrato_t" data-d="pipe_t" d="M580.0,165 L580.0,181" marker-end="url(#seta-dep)"/><path class="aresta dep" data-o="pipe_t" data-d="valid_t" d="M580.0,236 L580.0,252" marker-end="url(#seta-dep)"/><path class="aresta dep" data-o="valid_t" data-d="perfil_t" d="M580.0,307 L580.0,323" marker-end="url(#seta-dep)"/><path class="aresta dado" data-o="bronze" data-d="contrato_t" d="M340,137.5 C385.0,137.5 385.0,137.5 430,137.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="spine" data-d="contrato_t" d="M340,208.5 C385.0,208.5 385.0,137.5 430,137.5" marker-end="url(#seta-dado)"/><text class="rotulo-aresta" x="385.0" y="167.0" text-anchor="middle">DES</text><path class="aresta dado" data-o="contrato_t" data-d="contrato" d="M730,137.5 C970.0,137.5 970.0,296.5 1210,296.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="contrato" data-d="pipe_t" d="M1210,296.5 C970.0,296.5 970.0,208.5 730,208.5" marker-end="url(#seta-dado)"/><text class="rotulo-aresta" x="970.0" y="246.5" text-anchor="middle">regras</text><path class="aresta dado" data-o="config" data-d="pipe_t" d="M340,288.0 C385.0,288.0 385.0,208.5 430,208.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="lib" data-d="pipe_t" d="M340,376.0 C385.0,376.0 385.0,208.5 430,208.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="bronze" data-d="pipe_t" d="M340,137.5 C385.0,137.5 385.0,208.5 430,208.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="spine" data-d="pipe_t" d="M340,208.5 C385.0,208.5 385.0,208.5 430,208.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="pipe_t" data-d="silver" d="M730,208.5 C775.0,208.5 775.0,150 820,150" marker-end="url(#seta-dado)"/><text class="rotulo-aresta" x="775.0" y="173.25" text-anchor="middle">materializa</text><path class="aresta dado" data-o="silver" data-d="gold" d="M1120,150 C1165.0,150 1165.0,146.0 1210,146.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="pipe_t" data-d="dic" d="M730,208.5 C970.0,208.5 970.0,225.5 1210,225.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="gold" data-d="valid_t" d="M1210,146.0 C970.0,146.0 970.0,279.5 730,279.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="valid_t" data-d="valid" d="M730,279.5 C970.0,279.5 970.0,367.5 1210,367.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="gold" data-d="perfil_t" d="M1210,146.0 C970.0,146.0 970.0,350.5 730,350.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="perfil_t" data-d="perf" d="M730,350.5 C970.0,350.5 970.0,438.5 1210,438.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="valid" data-d="r1" d="M1510,367.5 C1555.0,367.5 1555.0,146.0 1600,146.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="valid" data-d="r2" d="M1510,367.5 C1555.0,367.5 1555.0,234.0 1600,234.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="perf" data-d="a1" d="M1510,438.5 C1555.0,438.5 1555.0,313.5 1600,313.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="perf" data-d="a2" d="M1510,438.5 C1555.0,438.5 1555.0,384.5 1600,384.5" marker-end="url(#seta-dado)"/></g>
+      <g id="nos"><g class="no t-bronze" data-id="bronze" tabindex="0" role="button" aria-label="workspace.tcc_bronze"><rect x="40" y="110" width="300" height="55" rx="8"/><text class="titulo" x="52" y="130">workspace.tcc_bronze</text><text class="linha" x="52" y="149">17 tabelas (Fase 1)</text></g><g class="no t-silver" data-id="spine" tabindex="0" role="button" aria-label="tcc_silver.spine"><rect x="40" y="181" width="300" height="55" rx="8"/><text class="titulo" x="52" y="201">tcc_silver.spine</text><text class="linha" x="52" y="220">1.526.659 casos · partição</text></g><g class="no t-config" data-id="config" tabindex="0" role="button" aria-label="tcc_config.py"><rect x="40" y="252" width="300" height="72" rx="8"/><text class="titulo" x="52" y="272">tcc_config.py</text><text class="linha" x="52" y="291">CONJUNTOS_FEATURES</text><text class="linha" x="52" y="308">metadados, datas planejadas</text></g><g class="no t-config" data-id="lib" tabindex="0" role="button" aria-label="features_lib.py"><rect x="40" y="340" width="300" height="72" rx="8"/><text class="titulo" x="52" y="360">features_lib.py</text><text class="linha" x="52" y="379">motor point-in-time</text><text class="linha" x="52" y="396">limpar → cortar → agregar</text></g><g class="no t-task" data-id="contrato_t" tabindex="0" role="button" aria-label="05_contrato_features"><rect x="430" y="110" width="300" height="55" rx="8"/><text class="titulo" x="442" y="130">05_contrato_features</text><text class="linha" x="442" y="149">só DES · 2,3 min</text></g><g class="no t-pipeline" data-id="pipe_t" tabindex="0" role="button" aria-label="pipeline tcc_v2_fase2_features"><rect x="430" y="181" width="300" height="55" rx="8"/><text class="titulo" x="442" y="201">pipeline tcc_v2_fase2_features</text><text class="linha" x="442" y="220">15 views + gold · 55,3 min</text></g><g class="no t-task" data-id="valid_t" tabindex="0" role="button" aria-label="06_validar_features"><rect x="430" y="252" width="300" height="55" rx="8"/><text class="titulo" x="442" y="272">06_validar_features</text><text class="linha" x="442" y="291">grão, corte, janelas · 1,4 min</text></g><g class="no t-task" data-id="perfil_t" tabindex="0" role="button" aria-label="07_perfil_features"><rect x="430" y="323" width="300" height="55" rx="8"/><text class="titulo" x="442" y="343">07_perfil_features</text><text class="linha" x="442" y="362">1.232 colunas · 1,7 min</text></g><g class="grupo t-silver" data-id="silver" tabindex="0" role="button" aria-label="tcc_silver · 15 materialized views"><rect x="820" y="110" width="300" height="981" rx="8"/><text class="titulo" x="832" y="131">tcc_silver · 15 materialized views</text></g><g class="no t-silver" data-id="c_static" tabindex="0" role="button" aria-label="features_static"><rect x="834" y="140" width="272" height="55" rx="8"/><text class="titulo" x="846" y="160">features_static</text><text class="linha" x="846" y="179">155 features · cob. 100%</text></g><g class="no t-silver" data-id="c_static_cb" tabindex="0" role="button" aria-label="features_static_cb"><rect x="834" y="203" width="272" height="55" rx="8"/><text class="titulo" x="846" y="223">features_static_cb</text><text class="linha" x="846" y="242">39 features · cob. 98%</text></g><g class="no t-silver" data-id="c_pessoa" tabindex="0" role="button" aria-label="features_pessoa"><rect x="834" y="266" width="272" height="55" rx="8"/><text class="titulo" x="846" y="286">features_pessoa</text><text class="linha" x="846" y="305">27 features · cob. 100%</text></g><g class="no t-silver" data-id="c_pessoa_detalhe" tabindex="0" role="button" aria-label="features_pessoa_detalhe"><rect x="834" y="329" width="272" height="55" rx="8"/><text class="titulo" x="846" y="349">features_pessoa_detalhe</text><text class="linha" x="846" y="368">31 features · cob. 94%</text></g><g class="no t-silver" data-id="c_pedidos" tabindex="0" role="button" aria-label="features_pedidos"><rect x="834" y="392" width="272" height="55" rx="8"/><text class="titulo" x="846" y="412">features_pedidos</text><text class="linha" x="846" y="431">193 features · cob. 79%</text></g><g class="no t-silver" data-id="c_pedidos_detalhe" tabindex="0" role="button" aria-label="features_pedidos_detalhe"><rect x="834" y="455" width="272" height="55" rx="8"/><text class="titulo" x="846" y="475">features_pedidos_detalhe</text><text class="linha" x="846" y="494">28 features · cob. 79%</text></g><g class="no t-silver" data-id="c_bureau_a" tabindex="0" role="button" aria-label="features_bureau_a"><rect x="834" y="518" width="272" height="55" rx="8"/><text class="titulo" x="846" y="538">features_bureau_a</text><text class="linha" x="846" y="557">345 features · cob. 91%</text></g><g class="no t-silver" data-id="c_bureau_a_pagamentos" tabindex="0" role="button" aria-label="features_bureau_a_pagamentos"><rect x="834" y="581" width="272" height="55" rx="8"/><text class="titulo" x="846" y="601">features_bureau_a_pagamentos</text><text class="linha" x="846" y="620">79 features · cob. 91%</text></g><g class="no t-silver" data-id="c_bureau_b" tabindex="0" role="button" aria-label="features_bureau_b"><rect x="834" y="644" width="272" height="55" rx="8"/><text class="titulo" x="846" y="664">features_bureau_b</text><text class="linha" x="846" y="683">238 features · cob. 2%</text></g><g class="no t-silver" data-id="c_bureau_b_pagamentos" tabindex="0" role="button" aria-label="features_bureau_b_pagamentos"><rect x="834" y="707" width="272" height="55" rx="8"/><text class="titulo" x="846" y="727">features_bureau_b_pagamentos</text><text class="linha" x="846" y="746">20 features · cob. 2%</text></g><g class="no t-silver" data-id="c_fiscal_ac" tabindex="0" role="button" aria-label="features_fiscal_ac"><rect x="834" y="770" width="272" height="55" rx="8"/><text class="titulo" x="846" y="790">features_fiscal_ac</text><text class="linha" x="846" y="809">8 features · cob. 56%</text></g><g class="no t-silver" data-id="c_fiscal_b" tabindex="0" role="button" aria-label="features_fiscal_b"><rect x="834" y="833" width="272" height="55" rx="8"/><text class="titulo" x="846" y="853">features_fiscal_b</text><text class="linha" x="846" y="872">8 features · cob. 10%</text></g><g class="no t-silver" data-id="c_deposito" tabindex="0" role="button" aria-label="features_deposito"><rect x="834" y="896" width="272" height="55" rx="8"/><text class="titulo" x="846" y="916">features_deposito</text><text class="linha" x="846" y="935">16 features · cob. 7%</text></g><g class="no t-silver" data-id="c_cartao_debito" tabindex="0" role="button" aria-label="features_cartao_debito"><rect x="834" y="959" width="272" height="55" rx="8"/><text class="titulo" x="846" y="979">features_cartao_debito</text><text class="linha" x="846" y="998">28 features · cob. 7%</text></g><g class="no t-silver" data-id="c_outros" tabindex="0" role="button" aria-label="features_outros"><rect x="834" y="1022" width="272" height="55" rx="8"/><text class="titulo" x="846" y="1042">features_outros</text><text class="linha" x="846" y="1061">2 features · cob. 3%</text></g><g class="no t-gold" data-id="gold" tabindex="0" role="button" aria-label="tcc_gold.base_features"><rect x="1210" y="110" width="300" height="72" rx="8"/><text class="titulo" x="1222" y="130">tcc_gold.base_features</text><text class="linha" x="1222" y="149">1.526.659 linhas</text><text class="linha" x="1222" y="166">1217 features + 15 flags</text></g><g class="no t-relatorio" data-id="dic" tabindex="0" role="button" aria-label="tcc_ml.dicionario_features"><rect x="1210" y="198" width="300" height="55" rx="8"/><text class="titulo" x="1222" y="218">tcc_ml.dicionario_features</text><text class="linha" x="1222" y="237">1232 linhas</text></g><g class="no t-relatorio" data-id="contrato" tabindex="0" role="button" aria-label="tcc_ml.contrato_colunas"><rect x="1210" y="269" width="300" height="55" rx="8"/><text class="titulo" x="1222" y="289">tcc_ml.contrato_colunas</text><text class="linha" x="1222" y="308">464 colunas</text></g><g class="no t-relatorio" data-id="valid" tabindex="0" role="button" aria-label="validacao_features"><rect x="1210" y="340" width="300" height="55" rx="8"/><text class="titulo" x="1222" y="360">validacao_features</text><text class="linha" x="1222" y="379">26 checagens</text></g><g class="no t-relatorio" data-id="perf" tabindex="0" role="button" aria-label="perfil_features + resumo"><rect x="1210" y="411" width="300" height="55" rx="8"/><text class="titulo" x="1222" y="431">perfil_features + resumo</text><text class="linha" x="1222" y="450">nulos por período</text></g><g class="no t-resultado" data-id="r1" tabindex="0" role="button" aria-label="Corte temporal aplicado"><rect x="1600" y="110" width="300" height="72" rx="8"/><text class="titulo" x="1612" y="130">Corte temporal aplicado</text><text class="linha" x="1612" y="149">23,79 mi registros descartados</text><text class="linha" x="1612" y="166">9,83% do histórico</text></g><g class="no t-resultado" data-id="r2" tabindex="0" role="button" aria-label="Grão garantido"><rect x="1600" y="198" width="300" height="72" rx="8"/><text class="titulo" x="1612" y="218">Grão garantido</text><text class="linha" x="1612" y="237">1 linha por case_id</text><text class="linha" x="1612" y="254">47.994 maus</text></g><g class="no t-alerta" data-id="a1" tabindex="0" role="button" aria-label="Cobertura muda com a safra"><rect x="1600" y="286" width="300" height="55" rx="8"/><text class="titulo" x="1612" y="306">Cobertura muda com a safra</text><text class="linha" x="1612" y="325">fiscal, bureau A, pessoa_detalhe</text></g><g class="no t-alerta" data-id="a2" tabindex="0" role="button" aria-label="Fontes só em 2020"><rect x="1600" y="357" width="300" height="55" rx="8"/><text class="titulo" x="1612" y="377">Fontes só em 2020</text><text class="linha" x="1612" y="396">fiscal_b, outros</text></g></g>
+    </svg>
+  </div>
+  <aside id="painel" aria-live="polite">
+    <h2>Clique num elemento</h2>
+    <div class="tipo">detalhes</div>
+    <p class="vazio">Cada caixa do grafo tem uma explicação: o que lê, o que grava, a lógica e os números
+    medidos no workspace. As arestas do elemento selecionado ficam destacadas.</p>
+  </aside>
+</div>
+<footer>Números da execução 102727416205051 (2026-10-16). Relatório: fase2_relatorio.html.</footer>
+<script>
+const DETALHES = {"bronze": {"titulo": "workspace.tcc_bronze", "tipo": "Tabela bronze", "html": "<p>Fontes do Kaggle com datas em DATE.<\/p>"}, "spine": {"titulo": "tcc_silver.spine", "tipo": "Tabela silver", "html": "<p>Fornece <code>date_decision<\/code> e a partição.<\/p>"}, "config": {"titulo": "tcc_config.py", "tipo": "Configuração / código", "html": "<p>Define os 15 conjuntos (tipo, fonte, âncora, prefixo), as datas de consulta descartadas, as datas planejadas, as janelas e os limites.<\/p>"}, "lib": {"titulo": "features_lib.py", "tipo": "Configuração / código", "html": "<p>Lê a fonte, aplica as sentinelas, junta a <code>date_decision<\/code>, define a âncora, descarta registros ≥ decisão, anula datas ≥ decisão e monta as agregações (histórico, janelas, categorias, datas).<\/p>"}, "contrato_t": {"titulo": "05_contrato_features", "tipo": "Task do Job (notebook)", "html": "<p>Distintos, nulos e top 5 categorias de cada coluna em DES; decide manter/descartar.<\/p>"}, "pipe_t": {"titulo": "pipeline tcc_v2_fase2_features", "tipo": "Pipeline declarativo", "html": "<p>Lakeflow Declarative Pipeline, serverless. Expectations <code>case_id IS NOT NULL<\/code> e partição válida.<\/p>"}, "valid_t": {"titulo": "06_validar_features", "tipo": "Task do Job (notebook)", "html": "<p>Falha o Job se alguma checagem não passar, depois de gravar o resultado.<\/p>"}, "perfil_t": {"titulo": "07_perfil_features", "tipo": "Task do Job (notebook)", "html": "<p>Estatísticas, nulos por período e resumo por conjunto.<\/p>"}, "c_static": {"titulo": "features_static", "tipo": "Tabela silver", "html": "<p>Dados do pedido atual e do relacionamento (static_0): valores tratados, datas viram dias desde.<\/p><p>Âncora: sem âncora (cadastro). Registros: 1.526.659; descartados pelo corte: 0.<\/p>"}, "c_static_cb": {"titulo": "features_static_cb", "tipo": "Tabela silver", "html": "<p>Bureau do pedido atual (static_cb_0), sem as 4 datas de consulta.<\/p><p>Âncora: sem âncora (cadastro). Registros: 1.500.476; descartados pelo corte: 0.<\/p>"}, "c_pessoa": {"titulo": "features_pessoa", "tipo": "Tabela silver", "html": "<p>Requerente (person_1, num_group1 = 0) + número de pessoas ligadas ao pedido.<\/p><p>Âncora: sem âncora (cadastro). Registros: 2.973.991; descartados pelo corte: 0.<\/p>"}, "c_pessoa_detalhe": {"titulo": "features_pessoa_detalhe", "tipo": "Tabela silver", "html": "<p>Endereços, empregadores e contatos das pessoas (person_2), agregados por caso.<\/p><p>Âncora: sem âncora (cadastro). Registros: 1.643.410; descartados pelo corte: 0.<\/p>"}, "c_pedidos": {"titulo": "features_pedidos", "tipo": "Tabela silver", "html": "<p>Pedidos anteriores na instituição (applprev_1), âncora na data de criação do pedido.<\/p><p>Âncora: <code>creationdate_885D<\/code>. Registros: 6.525.979; descartados pelo corte: 144.679.<\/p>"}, "c_pedidos_detalhe": {"titulo": "features_pedidos_detalhe", "tipo": "Tabela silver", "html": "<p>Detalhes dos pedidos anteriores (applprev_2), herdando a data do pedido de origem.<\/p><p>Âncora: herdada de <code>applprev_1.creationdate_885D<\/code>. Registros: 14.075.487; descartados pelo corte: 220.191.<\/p>"}, "c_bureau_a": {"titulo": "features_bureau_a", "tipo": "Tabela silver", "html": "<p>Contratos do bureau A (credit_bureau_a_1), âncora = início do contrato ativo, senão do encerrado.<\/p><p>Âncora: <code>coalesce(dateofcredstart_739D, dateofcredstart_181D)<\/code>. Registros: 15.940.537; descartados pelo corte: 28.508.<\/p>"}, "c_bureau_a_pagamentos": {"titulo": "features_bureau_a_pagamentos", "tipo": "Tabela silver", "html": "<p>Histórico mensal de pagamentos do bureau A (credit_bureau_a_2), só meses encerrados antes da decisão.<\/p><p>Âncora: <code>coalesce(make_date(int(pmts_year_1139T), int(pmts_month_158T), 1), make_date(int(pmts_year_507T), int(pmts_month_706T), 1))<\/code> (mês encerrado antes da decisão). Registros: 188.298.452; descartados pelo corte: 22.552.198.<\/p>"}, "c_bureau_b": {"titulo": "features_bureau_b", "tipo": "Tabela silver", "html": "<p>Contratos do bureau B (credit_bureau_b_1), âncora na data do contrato.<\/p><p>Âncora: <code>contractdate_551D<\/code>. Registros: 85.791; descartados pelo corte: 856.<\/p>"}, "c_bureau_b_pagamentos": {"titulo": "features_bureau_b_pagamentos", "tipo": "Tabela silver", "html": "<p>Pagamentos do bureau B (credit_bureau_b_2), âncora na data do pagamento.<\/p><p>Âncora: <code>pmts_date_1107D<\/code>. Registros: 1.286.755; descartados pelo corte: 10.438.<\/p>"}, "c_fiscal_ac": {"titulo": "features_fiscal_ac", "tipo": "Tabela silver", "html": "<p>Registros fiscais dos provedores A e C unificados (mesma escala de valores, períodos complementares).<\/p><p>Âncora: data do registro (C: processamento; B: dedução; A: sem data). Registros: 6.619.570; descartados pelo corte: 740.744.<\/p>"}, "c_fiscal_b": {"titulo": "features_fiscal_b", "tipo": "Tabela silver", "html": "<p>Registros fiscais do provedor B (valores ~10x maiores; só existe em 2020).<\/p><p>Âncora: data do registro (C: processamento; B: dedução; A: sem data). Registros: 1.107.933; descartados pelo corte: 88.134.<\/p>"}, "c_deposito": {"titulo": "features_deposito", "tipo": "Tabela silver", "html": "<p>Contas de depósito (deposit_1), âncora na abertura.<\/p><p>Âncora: <code>openingdate_313D<\/code>. Registros: 145.086; descartados pelo corte: 0.<\/p>"}, "c_cartao_debito": {"titulo": "features_cartao_debito", "tipo": "Tabela silver", "html": "<p>Cartões de débito (debitcard_1), âncora na abertura.<\/p><p>Âncora: <code>openingdate_857D<\/code>. Registros: 157.302; descartados pelo corte: 0.<\/p>"}, "c_outros": {"titulo": "features_outros", "tipo": "Tabela silver", "html": "<p>Saldos e movimentações (other_1); só existe em 2020, sem colunas aproveitáveis em DES.<\/p><p>Âncora: sem âncora (cadastro). Registros: 51.109; descartados pelo corte: 0.<\/p>"}, "silver": {"titulo": "tcc_silver · 15 materialized views", "tipo": "Tabela silver", "html": "<p>Uma linha por <code>case_id<\/code> em cada view; prefixo do conjunto em todas as colunas.<\/p>"}, "gold": {"titulo": "tcc_gold.base_features", "tipo": "Tabela gold", "html": "<p>Spine com LEFT JOIN de todos os conjuntos e as flags <code>tem__&lt;conjunto&gt;<\/code>.<\/p>"}, "dic": {"titulo": "tcc_ml.dicionario_features", "tipo": "Tabela de relatório", "html": "<p>Origem, estatística e janela de cada feature.<\/p>"}, "contrato": {"titulo": "tcc_ml.contrato_colunas", "tipo": "Tabela de relatório", "html": "<p>Decisão por coluna da bronze.<\/p>"}, "valid": {"titulo": "validacao_features", "tipo": "Tabela de relatório", "html": "<p>Resultado das checagens.<\/p>"}, "perf": {"titulo": "perfil_features + resumo", "tipo": "Tabela de relatório", "html": "<p>Base deste relatório.<\/p>"}, "r1": {"titulo": "Corte temporal aplicado", "tipo": "Resultado verificado", "html": "<p>Nenhuma feature <em>dias desde<\/em> abaixo de 1 dia.<\/p>"}, "r2": {"titulo": "Grão garantido", "tipo": "Resultado verificado", "html": "<p>Validado em cada view e na base.<\/p>"}, "a1": {"titulo": "Cobertura muda com a safra", "tipo": "Achado / ponto de atenção", "html": "<p>Ver a seção 6 do relatório: filtrada na Fase 3 por estabilidade dentro de 2019.<\/p>"}, "a2": {"titulo": "Fontes só em 2020", "tipo": "Achado / ponto de atenção", "html": "<p>Sem casos em DES: não entram no modelo.<\/p>"}};
+const painel = document.getElementById('painel');
+function selecionar(id) {
+  document.querySelectorAll('.ativo').forEach(n => n.classList.remove('ativo'));
+  document.querySelectorAll('.aresta').forEach(a => {
+    const liga = a.dataset.o === id || a.dataset.d === id;
+    a.classList.toggle('ativa', liga);
+    a.classList.toggle('apagado', !liga);
+  });
+  const g = document.querySelector('[data-id="' + id + '"]');
+  if (g) g.classList.add('ativo');
+  const d = DETALHES[id];
+  painel.innerHTML = '<h2></h2><div class="tipo"></div><div class="corpo"></div>';
+  painel.querySelector('h2').textContent = d.titulo;
+  painel.querySelector('.tipo').textContent = d.tipo;
+  painel.querySelector('.corpo').innerHTML = d.html || '<p class="vazio">Sem detalhes adicionais.</p>';
+}
+document.querySelectorAll('.no, .grupo').forEach(g => {
+  g.addEventListener('click', ev => { ev.stopPropagation(); selecionar(g.dataset.id); });
+  g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selecionar(g.dataset.id); } });
+});
+const svg = document.getElementById('svg');
+let ajustado = false;
+document.getElementById('ajustar').addEventListener('click', () => {
+  ajustado = !ajustado;
+  svg.setAttribute('width', ajustado ? '100%' : '1940');
+  svg.setAttribute('height', ajustado ? 'auto' : '1147');
+  document.getElementById('ajustar').textContent = ajustado ? 'Tamanho real' : 'Ajustar à tela';
+});
+document.getElementById('tema').addEventListener('click', () => {
+  const r = document.documentElement;
+  const escuroAgora = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = escuroAgora ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

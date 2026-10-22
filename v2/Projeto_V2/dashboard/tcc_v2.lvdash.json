@@ -1,0 +1,1175 @@
+{
+ "datasets": [
+  {
+   "name": "ds_kpi",
+   "displayName": "KPIs do holdout",
+   "queryLines": [
+    "SELECT\n",
+    "  MAX(CASE WHEN modelo = 'scorecard' AND recorte = 'OOT' THEN gini END) AS gini_scorecard_oot,\n",
+    "  MAX(CASE WHEN modelo = 'xgboost_mono' AND recorte = 'OOT' THEN gini END) AS gini_xgboost_oot,\n",
+    "  MAX(CASE WHEN modelo = 'scorecard' AND recorte = 'OOT' THEN ks END) AS ks_scorecard_oot,\n",
+    "  MAX(CASE WHEN modelo = 'scorecard' AND recorte = 'OOT' THEN n END) AS casos_oot\n",
+    "FROM metricas_particao\n"
+   ]
+  },
+  {
+   "name": "ds_particao",
+   "displayName": "Métricas por partição",
+   "queryLines": [
+    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, recorte,\n",
+    "       n AS casos, bad_rate AS taxa_maus, auc, gini, gini_inf, gini_sup, ks\n",
+    "FROM metricas_particao ORDER BY modelo, recorte\n"
+   ]
+  },
+  {
+   "name": "ds_semana",
+   "displayName": "Gini por semana",
+   "queryLines": [
+    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, WEEK_NUM AS semana, gini, n AS casos\n",
+    "FROM metricas_semana WHERE recorte = 'OOT' ORDER BY semana\n"
+   ]
+  },
+  {
+   "name": "ds_safra",
+   "displayName": "Métricas por safra",
+   "queryLines": [
+    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo,\n",
+    "       to_date(concat(CAST(MONTH AS STRING), '01'), 'yyyyMMdd') AS safra, recorte, gini, ks, bad_rate AS taxa_maus\n",
+    "FROM metricas_safra WHERE recorte IN ('OOS', 'OOT_A', 'OOT_B') ORDER BY safra\n"
+   ]
+  },
+  {
+   "name": "ds_faixas",
+   "displayName": "Faixas de score",
+   "queryLines": [
+    "SELECT faixa, recorte, casos, taxa_maus FROM faixas_score WHERE recorte IN ('DES', 'OOT_A', 'OOT_B') ORDER BY faixa, recorte\n"
+   ]
+  },
+  {
+   "name": "ds_estabilidade",
+   "displayName": "Estabilidade",
+   "queryLines": [
+    "SELECT CASE modelo WHEN 'scorecard' THEN 'Scorecard (WoE)' WHEN 'xgboost_mono' THEN 'XGBoost monotônico' WHEN 'xgboost' THEN 'XGBoost sem restrição' WHEN 'lightgbm_mono' THEN 'LightGBM monotônico' WHEN 'catboost' THEN 'CatBoost' WHEN 'ebm' THEN 'EBM' ELSE modelo END AS modelo, recorte,\n",
+    "       media_gini, inclinacao, dp_residuos, metrica, semanas\n",
+    "FROM estabilidade_competicao ORDER BY recorte, modelo\n"
+   ]
+  },
+  {
+   "name": "ds_csi",
+   "displayName": "CSI",
+   "queryLines": [
+    "SELECT concat(feature, ' · ', recorte) AS variavel, csi FROM csi_variaveis ORDER BY csi DESC LIMIT 15\n"
+   ]
+  },
+  {
+   "name": "ds_calibracao",
+   "displayName": "Calibração",
+   "queryLines": [
+    "SELECT decil, expected AS pd_media, actual AS taxa_observada\n",
+    "FROM calibracao_decis WHERE recorte = 'OOT' AND modelo = 'scorecard' ORDER BY decil\n"
+   ]
+  },
+  {
+   "name": "ds_volumetria",
+   "displayName": "Volumetria",
+   "queryLines": [
+    "SELECT to_date(concat(CAST(MONTH AS STRING), '01'), 'yyyyMMdd') AS safra, particao, casos, maus, taxa_maus\n",
+    "FROM volumetria_particao ORDER BY safra, particao\n"
+   ]
+  },
+  {
+   "name": "ds_checagens",
+   "displayName": "Checagens",
+   "queryLines": [
+    "SELECT modelo, checagem, valor, CASE WHEN ok THEN 'ok' ELSE 'falha' END AS resultado FROM checagens_modelo ORDER BY modelo, checagem\n"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "name": "desempenho",
+   "displayName": "Desempenho",
+   "pageType": "PAGE_TYPE_CANVAS",
+   "layoutVersion": "GRID_V1",
+   "layout": [
+    {
+     "widget": {
+      "name": "titulo",
+      "multilineTextboxSpec": {
+       "lines": [
+        "# TCC V2 — risco de crédito (Home Credit)\n"
+       ]
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 1
+     }
+    },
+    {
+     "widget": {
+      "name": "subtitulo",
+      "multilineTextboxSpec": {
+       "lines": [
+        "Scorecard WoE (**champion**), XGBoost monotônico (**challenger**) e XGBoost sem restrição (referência) avaliados no holdout de 2020 (OOT_A = jan–mar, OOT_B = abr–out). **PD maior = mais risco**; faixa A = menor risco.\n"
+       ]
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 1,
+      "width": 12,
+      "height": 1
+     }
+    },
+    {
+     "widget": {
+      "name": "kpi-gini-sc",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_kpi",
+         "fields": [
+          {
+           "name": "gini_scorecard_oot",
+           "expression": "`gini_scorecard_oot`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "gini_scorecard_oot",
+         "displayName": "Gini OOT · scorecard",
+         "format": {
+          "type": "number-plain",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 3
+          }
+         }
+        }
+       },
+       "frame": {
+        "title": "Gini OOT · scorecard",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 2,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "kpi-gini-xgb",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_kpi",
+         "fields": [
+          {
+           "name": "gini_xgboost_oot",
+           "expression": "`gini_xgboost_oot`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "gini_xgboost_oot",
+         "displayName": "Gini OOT · XGBoost monotônico",
+         "format": {
+          "type": "number-plain",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 3
+          }
+         }
+        }
+       },
+       "frame": {
+        "title": "Gini OOT · XGBoost monotônico",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 3,
+      "y": 2,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "kpi-ks-sc",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_kpi",
+         "fields": [
+          {
+           "name": "ks_scorecard_oot",
+           "expression": "`ks_scorecard_oot`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "ks_scorecard_oot",
+         "displayName": "KS OOT · scorecard",
+         "format": {
+          "type": "number-plain",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 3
+          }
+         }
+        }
+       },
+       "frame": {
+        "title": "KS OOT · scorecard",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 2,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "kpi-casos",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_kpi",
+         "fields": [
+          {
+           "name": "casos_oot",
+           "expression": "`casos_oot`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "casos_oot",
+         "displayName": "Casos no holdout",
+         "format": {
+          "type": "number-plain",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 0
+          }
+         }
+        }
+       },
+       "frame": {
+        "title": "Casos no holdout",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 9,
+      "y": 2,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "gini-semana",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_semana",
+         "fields": [
+          {
+           "name": "semana",
+           "expression": "`semana`"
+          },
+          {
+           "name": "gini",
+           "expression": "`gini`"
+          },
+          {
+           "name": "modelo",
+           "expression": "`modelo`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "line",
+       "encodings": {
+        "x": {
+         "fieldName": "semana",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Semana (WEEK_NUM)"
+        },
+        "y": {
+         "fieldName": "gini",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Gini",
+         "format": {
+          "type": "number-plain",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 3
+          }
+         }
+        },
+        "color": {
+         "fieldName": "modelo",
+         "scale": {
+          "type": "categorical"
+         },
+         "displayName": "Modelo"
+        }
+       },
+       "frame": {
+        "title": "Gini por semana no holdout",
+        "showTitle": true,
+        "description": "Série usada na métrica de estabilidade da competição",
+        "showDescription": true
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 5,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "gini-safra",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_safra",
+         "fields": [
+          {
+           "name": "safra",
+           "expression": "`safra`"
+          },
+          {
+           "name": "gini",
+           "expression": "`gini`"
+          },
+          {
+           "name": "modelo",
+           "expression": "`modelo`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "line",
+       "encodings": {
+        "x": {
+         "fieldName": "safra",
+         "scale": {
+          "type": "temporal"
+         },
+         "displayName": "Safra"
+        },
+        "y": {
+         "fieldName": "gini",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Gini",
+         "format": {
+          "type": "number-plain",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 3
+          }
+         }
+        },
+        "color": {
+         "fieldName": "modelo",
+         "scale": {
+          "type": "categorical"
+         },
+         "displayName": "Modelo"
+        }
+       },
+       "frame": {
+        "title": "Gini por safra (OOS em 2019, holdout em 2020)",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 5,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "faixas",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_faixas",
+         "fields": [
+          {
+           "name": "faixa",
+           "expression": "`faixa`"
+          },
+          {
+           "name": "taxa_maus",
+           "expression": "`taxa_maus`"
+          },
+          {
+           "name": "recorte",
+           "expression": "`recorte`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "faixa",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "custom-order",
+           "orderedValues": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+           ]
+          }
+         },
+         "displayName": "Faixa (A = menor risco)"
+        },
+        "y": {
+         "fieldName": "taxa_maus",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Taxa de maus",
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 2
+          }
+         }
+        },
+        "color": {
+         "fieldName": "recorte",
+         "scale": {
+          "type": "categorical"
+         },
+         "displayName": "Recorte"
+        }
+       },
+       "frame": {
+        "title": "Taxa de maus por faixa do scorecard",
+        "showTitle": true
+       },
+       "mark": {
+        "layout": "group"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 11,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "calibracao",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_calibracao",
+         "fields": [
+          {
+           "name": "decil",
+           "expression": "`decil`"
+          },
+          {
+           "name": "pd_media",
+           "expression": "`pd_media`"
+          },
+          {
+           "name": "taxa_observada",
+           "expression": "`taxa_observada`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "line",
+       "encodings": {
+        "x": {
+         "fieldName": "decil",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Decil de PD (10 = mais risco)"
+        },
+        "y": {
+         "scale": {
+          "type": "quantitative"
+         },
+         "fields": [
+          {
+           "fieldName": "pd_media",
+           "displayName": "PD média (esperada)"
+          },
+          {
+           "fieldName": "taxa_observada",
+           "displayName": "Taxa observada"
+          }
+         ],
+         "format": {
+          "type": "number-percent",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 2
+          }
+         }
+        }
+       },
+       "frame": {
+        "title": "Calibração do scorecard no holdout (decis de PD)",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 11,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "metricas",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_particao",
+         "fields": [
+          {
+           "name": "modelo",
+           "expression": "`modelo`"
+          },
+          {
+           "name": "recorte",
+           "expression": "`recorte`"
+          },
+          {
+           "name": "casos",
+           "expression": "`casos`"
+          },
+          {
+           "name": "taxa_maus",
+           "expression": "`taxa_maus`"
+          },
+          {
+           "name": "auc",
+           "expression": "`auc`"
+          },
+          {
+           "name": "gini",
+           "expression": "`gini`"
+          },
+          {
+           "name": "gini_inf",
+           "expression": "`gini_inf`"
+          },
+          {
+           "name": "gini_sup",
+           "expression": "`gini_sup`"
+          },
+          {
+           "name": "ks",
+           "expression": "`ks`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "table",
+       "encodings": {
+        "columns": [
+         {
+          "fieldName": "modelo",
+          "displayName": "Modelo"
+         },
+         {
+          "fieldName": "recorte",
+          "displayName": "Recorte"
+         },
+         {
+          "fieldName": "casos",
+          "displayName": "Casos",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 0
+           }
+          }
+         },
+         {
+          "fieldName": "taxa_maus",
+          "displayName": "Taxa de maus",
+          "format": {
+           "type": "number-percent",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 2
+           }
+          }
+         },
+         {
+          "fieldName": "auc",
+          "displayName": "AUC",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         },
+         {
+          "fieldName": "gini",
+          "displayName": "Gini",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         },
+         {
+          "fieldName": "gini_inf",
+          "displayName": "Gini IC inf.",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         },
+         {
+          "fieldName": "gini_sup",
+          "displayName": "Gini IC sup.",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         },
+         {
+          "fieldName": "ks",
+          "displayName": "KS",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         }
+        ]
+       },
+       "frame": {
+        "title": "Métricas por partição (IC 95% por bootstrap)",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 17,
+      "width": 12,
+      "height": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "estabilidade",
+   "displayName": "Estabilidade e dados",
+   "pageType": "PAGE_TYPE_CANVAS",
+   "layoutVersion": "GRID_V1",
+   "layout": [
+    {
+     "widget": {
+      "name": "titulo2",
+      "multilineTextboxSpec": {
+       "lines": [
+        "# Estabilidade, população e checagens\n"
+       ]
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 1
+     }
+    },
+    {
+     "widget": {
+      "name": "estabilidade",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_estabilidade",
+         "fields": [
+          {
+           "name": "modelo",
+           "expression": "`modelo`"
+          },
+          {
+           "name": "recorte",
+           "expression": "`recorte`"
+          },
+          {
+           "name": "media_gini",
+           "expression": "`media_gini`"
+          },
+          {
+           "name": "inclinacao",
+           "expression": "`inclinacao`"
+          },
+          {
+           "name": "dp_residuos",
+           "expression": "`dp_residuos`"
+          },
+          {
+           "name": "metrica",
+           "expression": "`metrica`"
+          },
+          {
+           "name": "semanas",
+           "expression": "`semanas`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "table",
+       "encodings": {
+        "columns": [
+         {
+          "fieldName": "modelo",
+          "displayName": "Modelo"
+         },
+         {
+          "fieldName": "recorte",
+          "displayName": "Semanas de"
+         },
+         {
+          "fieldName": "media_gini",
+          "displayName": "Gini médio",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         },
+         {
+          "fieldName": "inclinacao",
+          "displayName": "Inclinação",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 5
+           }
+          }
+         },
+         {
+          "fieldName": "dp_residuos",
+          "displayName": "dp resíduos",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         },
+         {
+          "fieldName": "metrica",
+          "displayName": "Métrica",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         },
+         {
+          "fieldName": "semanas",
+          "displayName": "Semanas",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 0
+           }
+          }
+         }
+        ]
+       },
+       "frame": {
+        "title": "Métrica de estabilidade da competição",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 1,
+      "width": 12,
+      "height": 4
+     }
+    },
+    {
+     "widget": {
+      "name": "csi",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_csi",
+         "fields": [
+          {
+           "name": "csi",
+           "expression": "`csi`"
+          },
+          {
+           "name": "variavel",
+           "expression": "`variavel`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "csi",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "CSI",
+         "format": {
+          "type": "number-plain",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 3
+          }
+         }
+        },
+        "y": {
+         "fieldName": "variavel",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "value"
+          }
+         },
+         "displayName": "Variável · recorte"
+        }
+       },
+       "frame": {
+        "title": "Maiores CSI das variáveis do scorecard (DES × holdout)",
+        "showTitle": true,
+        "description": "< 0,10 estável; 0,10–0,25 atenção; > 0,25 mudança",
+        "showDescription": true
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 5,
+      "width": 6,
+      "height": 7
+     }
+    },
+    {
+     "widget": {
+      "name": "volumetria",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_volumetria",
+         "fields": [
+          {
+           "name": "safra",
+           "expression": "`safra`"
+          },
+          {
+           "name": "casos",
+           "expression": "`casos`"
+          },
+          {
+           "name": "particao",
+           "expression": "`particao`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "safra",
+         "scale": {
+          "type": "temporal"
+         },
+         "displayName": "Safra"
+        },
+        "y": {
+         "fieldName": "casos",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Casos",
+         "format": {
+          "type": "number-plain",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 0
+          }
+         }
+        },
+        "color": {
+         "fieldName": "particao",
+         "scale": {
+          "type": "categorical"
+         },
+         "displayName": "Partição"
+        }
+       },
+       "frame": {
+        "title": "Casos por safra e partição",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 5,
+      "width": 6,
+      "height": 7
+     }
+    },
+    {
+     "widget": {
+      "name": "checagens",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_checagens",
+         "fields": [
+          {
+           "name": "modelo",
+           "expression": "`modelo`"
+          },
+          {
+           "name": "checagem",
+           "expression": "`checagem`"
+          },
+          {
+           "name": "valor",
+           "expression": "`valor`"
+          },
+          {
+           "name": "resultado",
+           "expression": "`resultado`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "table",
+       "encodings": {
+        "columns": [
+         {
+          "fieldName": "modelo",
+          "displayName": "Modelo"
+         },
+         {
+          "fieldName": "checagem",
+          "displayName": "Checagem"
+         },
+         {
+          "fieldName": "valor",
+          "displayName": "Valor",
+          "format": {
+           "type": "number-plain",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 3
+           }
+          }
+         },
+         {
+          "fieldName": "resultado",
+          "displayName": "Resultado"
+         }
+        ]
+       },
+       "frame": {
+        "title": "Checagens (skill data-science)",
+        "showTitle": true
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 12,
+      "width": 12,
+      "height": 5
+     }
+    }
+   ]
+  }
+ ],
+ "uiSettings": {
+  "theme": {
+   "canvasBackgroundColor": {
+    "light": "#FCFCFB",
+    "dark": "#1A1A19"
+   },
+   "widgetBackgroundColor": {
+    "light": "#FFFFFF",
+    "dark": "#11171C"
+   },
+   "widgetBorderColor": {
+    "light": "#FFFFFF",
+    "dark": "#11171C"
+   },
+   "fontColor": {
+    "light": "#11171C",
+    "dark": "#E8ECF0"
+   },
+   "selectionColor": {
+    "light": "#2272B4",
+    "dark": "#8ACAFF"
+   },
+   "visualizationColors": [
+    "#0072B2",
+    "#E69F00",
+    "#009E73",
+    "#CC79A7",
+    "#D55E00",
+    "#56B4E9"
+   ],
+   "widgetHeaderAlignment": "LEFT"
+  }
+ }
+}
