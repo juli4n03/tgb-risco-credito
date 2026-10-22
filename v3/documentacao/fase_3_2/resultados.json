@@ -1,0 +1,6742 @@
+{
+ "ensaio": false,
+ "versoes": {
+  "claude_agents": "9e12ba9",
+  "data_profiler": "1.0.0",
+  "yggdrasil": "0.0.22",
+  "credit_analytics": "instalado"
+ },
+ "amostras": {
+  "DES": 749528,
+  "HOLDOUT": 455897,
+  "OOT": 321234
+ },
+ "n_candidatas": 99,
+ "tempos": {
+  "extracao_min": 0.1,
+  "scorecard_min": 8.8,
+  "arvore_min": 0.9
+ },
+ "minutos_total": 17.7,
+ "selecao": {
+  "funil_base": [
+   {
+    "etapa": "candidatas",
+    "n_entrada": 99,
+    "n_excluidas": 0,
+    "n_revisar": 0,
+    "n_saida": 99
+   },
+   {
+    "etapa": "missing",
+    "n_entrada": 99,
+    "n_excluidas": 15,
+    "n_revisar": 0,
+    "n_saida": 84
+   },
+   {
+    "etapa": "constante",
+    "n_entrada": 84,
+    "n_excluidas": 0,
+    "n_revisar": 0,
+    "n_saida": 84
+   },
+   {
+    "etapa": "categoricas",
+    "n_entrada": 84,
+    "n_excluidas": 0,
+    "n_revisar": 0,
+    "n_saida": 84
+   },
+   {
+    "etapa": "iv",
+    "n_entrada": 84,
+    "n_excluidas": 6,
+    "n_revisar": 0,
+    "n_saida": 78
+   },
+   {
+    "etapa": "psi",
+    "n_entrada": 78,
+    "n_excluidas": 0,
+    "n_revisar": 0,
+    "n_saida": 78
+   },
+   {
+    "etapa": "monotonia",
+    "n_entrada": 78,
+    "n_excluidas": 0,
+    "n_revisar": 4,
+    "n_saida": 78
+   },
+   {
+    "etapa": "correlacao",
+    "n_entrada": 78,
+    "n_excluidas": 0,
+    "n_revisar": 0,
+    "n_saida": 78
+   }
+  ],
+  "tabela_base": [
+   {
+    "variavel": "st__avgdpdtolclosure24_3658938P",
+    "rotulo": "st__avgdpdtolclosure24_3658938P",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.3089 (força forte)",
+    "iv": 0.3089,
+    "forca": "forte",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 32.71,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__pctinstlsallpaidlate1d_3546856L",
+    "rotulo": "st__pctinstlsallpaidlate1d_3546856L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.2772 (força médio)",
+    "iv": 0.2772,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 32.17,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__maxdpdtolerance_577P__media",
+    "rotulo": "ap__maxdpdtolerance_577P__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.2800 (força médio)",
+    "iv": 0.28,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 31.72,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dpdmax_139P__max",
+    "rotulo": "ba__dpdmax_139P__max",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.2710 (força médio)",
+    "iv": 0.271,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 18.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__pctinstlsallpaidearl3d_427L",
+    "rotulo": "st__pctinstlsallpaidearl3d_427L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.2133 (força médio)",
+    "iv": 0.2133,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 32.17,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__numinstlswithdpd10_728L",
+    "rotulo": "st__numinstlswithdpd10_728L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.2151 (força médio)",
+    "iv": 0.2151,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 32.06,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dpdmaxdateyear_596T__min",
+    "rotulo": "ba__dpdmaxdateyear_596T__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1938 (força médio)",
+    "iv": 0.1938,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 18.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__overdueamountmax_155A__min",
+    "rotulo": "ba__overdueamountmax_155A__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1788 (força médio)",
+    "iv": 0.1788,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 18.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__cancelreason_3545846M__n_p94_109_143",
+    "rotulo": "ap__cancelreason_3545846M__n_p94_109_143",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1568 (força médio)",
+    "iv": 0.1568,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__lastst_736L",
+    "rotulo": "st__lastst_736L",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "11 categorias; 6 categoria(s) rara(s) (< 1%) agrupada(s) em OUTROS; faltantes (21.9%) formam a faixa própria '(faltante)'; IV 0.1491 (força médio)",
+    "iv": 0.1491,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "não-monotônica",
+    "n_inversoes": 1,
+    "missing_pct": 21.91,
+    "n_categorias": 11
+   },
+   {
+    "variavel": "st__lastrejectreason_759M",
+    "rotulo": "st__lastrejectreason_759M",
+    "tipo": "cat",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 64.9% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 64.86,
+    "n_categorias": 17
+   },
+   {
+    "variavel": "ba__overdueamountmax2date_1142D__dias_desde_recente",
+    "rotulo": "ba__overdueamountmax2date_1142D__dias_desde_recente",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 67.9% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 67.85,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__datelastinstal40dpd_247D__dias_desde",
+    "rotulo": "st__datelastinstal40dpd_247D__dias_desde",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 92.8% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 92.8,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__lastrejectreasonclient_4145040M",
+    "rotulo": "st__lastrejectreasonclient_4145040M",
+    "tipo": "cat",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 68% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 67.95,
+    "n_categorias": 10
+   },
+   {
+    "variavel": "st__numrejects9m_859L",
+    "rotulo": "st__numrejects9m_859L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1270 (força médio)",
+    "iv": 0.127,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__numinstpaidearly3d_3546850L",
+    "rotulo": "st__numinstpaidearly3d_3546850L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1310 (força médio)",
+    "iv": 0.131,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 31.43,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__lastrejectcredamount_222A",
+    "rotulo": "st__lastrejectcredamount_222A",
+    "tipo": "num",
+    "decisao": "revisar",
+    "etapa_saida": "",
+    "motivo": "tendência não-monotônica com 2 inversão(ões) na ordem de risco das faixas — avalie reagrupar",
+    "iv": 0.1179,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "não-monotônica",
+    "n_inversoes": 2,
+    "missing_pct": 52.85,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__overdueamountmax_155A__soma__12m",
+    "rotulo": "ba__overdueamountmax_155A__soma__12m",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1062 (força médio)",
+    "iv": 0.1062,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 43.57,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dpdmaxdateyear_596T__max",
+    "rotulo": "ba__dpdmaxdateyear_596T__max",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1028 (força médio)",
+    "iv": 0.1028,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 18.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__maxdpdtolerance_577P__max__12m",
+    "rotulo": "ap__maxdpdtolerance_577P__max__12m",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 61.8% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 61.75,
+    "n_categorias": null
+   },
+   {
+    "variavel": "cb__days120_123L",
+    "rotulo": "cb__days120_123L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1040 (força médio)",
+    "iv": 0.104,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 11.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__birth_259D__dias_desde",
+    "rotulo": "pe__birth_259D__dias_desde",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0950 (força fraco)",
+    "iv": 0.095,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__mobilephncnt_593L",
+    "rotulo": "st__mobilephncnt_593L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0947 (força fraco)",
+    "iv": 0.0947,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__numinstpaidearly5d_1087L",
+    "rotulo": "st__numinstpaidearly5d_1087L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0912 (força fraco)",
+    "iv": 0.0912,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 31.79,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__firstclxcampaign_1125D__dias_desde",
+    "rotulo": "st__firstclxcampaign_1125D__dias_desde",
+    "tipo": "num",
+    "decisao": "revisar",
+    "etapa_saida": "",
+    "motivo": "tendência não-monotônica com 1 inversão(ões) na ordem de risco das faixas — avalie reagrupar",
+    "iv": 0.0841,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "não-monotônica",
+    "n_inversoes": 1,
+    "missing_pct": 59.83,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__employedfrom_700D__dias_desde_recente",
+    "rotulo": "ap__employedfrom_700D__dias_desde_recente",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0843 (força fraco)",
+    "iv": 0.0843,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 37.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "cb__days30_165L",
+    "rotulo": "cb__days30_165L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0818 (força fraco)",
+    "iv": 0.0818,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 11.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__pmtnum_8L__media",
+    "rotulo": "ap__pmtnum_8L__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0777 (força fraco)",
+    "iv": 0.0777,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 23.99,
+    "n_categorias": null
+   },
+   {
+    "variavel": "fac__valor_fiscal_A__soma",
+    "rotulo": "fac__valor_fiscal_A__soma",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0851 (força fraco)",
+    "iv": 0.0851,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 35.01,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__incometype_1044T",
+    "rotulo": "pe__incometype_1044T",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "9 categorias; 4 categoria(s) rara(s) (< 1%) agrupada(s) em OUTROS; IV 0.0667 (força fraco)",
+    "iv": 0.0667,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "não-monotônica",
+    "n_inversoes": 4,
+    "missing_pct": 0.0,
+    "n_categorias": 9
+   },
+   {
+    "variavel": "st__maxdpdinstlnum_3546846P",
+    "rotulo": "st__maxdpdinstlnum_3546846P",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0663 (força fraco)",
+    "iv": 0.0663,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 56.64,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__eir_270L",
+    "rotulo": "st__eir_270L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0266 (força fraco)",
+    "iv": 0.0266,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 12.81,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__education_1138M__n_p33_146_175",
+    "rotulo": "ap__education_1138M__n_p33_146_175",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0637 (força fraco)",
+    "iv": 0.0637,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__instlamount_768A__min",
+    "rotulo": "ba__instlamount_768A__min",
+    "tipo": "num",
+    "decisao": "revisar",
+    "etapa_saida": "",
+    "motivo": "tendência não-monotônica com 1 inversão(ões) na ordem de risco das faixas — avalie reagrupar",
+    "iv": 0.0596,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "não-monotônica",
+    "n_inversoes": 1,
+    "missing_pct": 40.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credtype_587L__n_cal",
+    "rotulo": "ap__credtype_587L__n_cal",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0577 (força fraco)",
+    "iv": 0.0577,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credamount_590A__soma__6m",
+    "rotulo": "ap__credamount_590A__soma__6m",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 69.5% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 69.47,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__maxdebt4_972A",
+    "rotulo": "st__maxdebt4_972A",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0538 (força fraco)",
+    "iv": 0.0538,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.05,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__numcontrs3months_479L",
+    "rotulo": "st__numcontrs3months_479L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0531 (força fraco)",
+    "iv": 0.0531,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__n_home_phone",
+    "rotulo": "ap2__conts_type_509L__n_home_phone",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0514 (força fraco)",
+    "iv": 0.0514,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__pmtnum_8L__min",
+    "rotulo": "ap__pmtnum_8L__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0508 (força fraco)",
+    "iv": 0.0508,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 23.99,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__pmtnum_254L",
+    "rotulo": "st__pmtnum_254L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0343 (força fraco)",
+    "iv": 0.0343,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 2.8,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__education_1138M__n_p97_36_170",
+    "rotulo": "ap__education_1138M__n_p97_36_170",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0483 (força fraco)",
+    "iv": 0.0483,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__recente",
+    "rotulo": "ap2__conts_type_509L__recente",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "8 categorias; 4 categoria(s) rara(s) (< 1%) agrupada(s) em OUTROS; faltantes (43.6%) formam a faixa própria '(faltante)'; IV 0.0469 (força fraco)",
+    "iv": 0.0469,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "não-monotônica",
+    "n_inversoes": 1,
+    "missing_pct": 43.56,
+    "n_categorias": 8
+   },
+   {
+    "variavel": "fac__n_registros",
+    "rotulo": "fac__n_registros",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0478 (força fraco)",
+    "iv": 0.0478,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 35.01,
+    "n_categorias": null
+   },
+   {
+    "variavel": "cb__pmtaverage_3A",
+    "rotulo": "cb__pmtaverage_3A",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 86.6% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 86.58,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__downpmt_134A__soma__6m",
+    "rotulo": "ap__downpmt_134A__soma__6m",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 69.5% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 69.47,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credacc_credlmt_575A__soma__6m",
+    "rotulo": "ap__credacc_credlmt_575A__soma__6m",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 69.4% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 69.45,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__familystate_726L__n_married",
+    "rotulo": "ap__familystate_726L__n_married",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0442 (força fraco)",
+    "iv": 0.0442,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__credacc_cards_status_52L__n_cancelled",
+    "rotulo": "ap2__credacc_cards_status_52L__n_cancelled",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0441 (força fraco)",
+    "iv": 0.0441,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dias_desde_primeiro",
+    "rotulo": "ba__dias_desde_primeiro",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0485 (força fraco)",
+    "iv": 0.0485,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 11.6,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__district_544M__n_distintos",
+    "rotulo": "ap__district_544M__n_distintos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0426 (força fraco)",
+    "iv": 0.0426,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__education_927M",
+    "rotulo": "pe__education_927M",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "5 categorias; 3 categoria(s) rara(s) (< 1%) agrupada(s) em OUTROS; faltantes (51.6%) formam a faixa própria '(faltante)'; IV 0.0391 (força fraco)",
+    "iv": 0.0391,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "não-monotônica",
+    "n_inversoes": 1,
+    "missing_pct": 51.57,
+    "n_categorias": 5
+   },
+   {
+    "variavel": "ba__numberofcontrsvalue_358L__media",
+    "rotulo": "ba__numberofcontrsvalue_358L__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0400 (força fraco)",
+    "iv": 0.04,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 23.21,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__financialinstitution_591M__n_p150_136_157",
+    "rotulo": "ba__financialinstitution_591M__n_p150_136_157",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0389 (força fraco)",
+    "iv": 0.0389,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 11.43,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__sex_738L",
+    "rotulo": "pe__sex_738L",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0378 (força fraco)",
+    "iv": 0.0378,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 0.0,
+    "n_categorias": 2
+   },
+   {
+    "variavel": "ap__status_219L__n_distintos",
+    "rotulo": "ap__status_219L__n_distintos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0321 (força fraco)",
+    "iv": 0.0321,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credtype_587L__recente",
+    "rotulo": "ap__credtype_587L__recente",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "3 categorias; faltantes (24.5%) formam a faixa própria '(faltante)'; IV 0.0349 (força fraco)",
+    "iv": 0.0349,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 24.5,
+    "n_categorias": 3
+   },
+   {
+    "variavel": "ap__education_1138M__n_distintos",
+    "rotulo": "ap__education_1138M__n_distintos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0228 (força fraco)",
+    "iv": 0.0228,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dateofcredstart_739D__dias_desde_antigo",
+    "rotulo": "ba__dateofcredstart_739D__dias_desde_antigo",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0403 (força fraco)",
+    "iv": 0.0403,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 18.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__n_phone",
+    "rotulo": "ap2__conts_type_509L__n_phone",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0339 (força fraco)",
+    "iv": 0.0339,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__totalamount_996A__media",
+    "rotulo": "ba__totalamount_996A__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0524 (força fraco)",
+    "iv": 0.0524,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 43.91,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__lastrejectcommoditycat_161M",
+    "rotulo": "st__lastrejectcommoditycat_161M",
+    "tipo": "cat",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 78.7% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 78.69,
+    "n_categorias": 41
+   },
+   {
+    "variavel": "ba__overdueamountmax2date_1002D__dias_desde_recente",
+    "rotulo": "ba__overdueamountmax2date_1002D__dias_desde_recente",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 60.6% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 60.56,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__overdueamountmax2date_1002D__dias_desde_antigo",
+    "rotulo": "ba__overdueamountmax2date_1002D__dias_desde_antigo",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 60.6% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 60.56,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__downpmt_134A__media",
+    "rotulo": "ap__downpmt_134A__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0319 (força fraco)",
+    "iv": 0.0319,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.98,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__familystate_726L__n_single",
+    "rotulo": "ap__familystate_726L__n_single",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0315 (força fraco)",
+    "iv": 0.0315,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__applications30d_658L",
+    "rotulo": "st__applications30d_658L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0310 (força fraco)",
+    "iv": 0.031,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__annuity_853A__min",
+    "rotulo": "ap__annuity_853A__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0331 (força fraco)",
+    "iv": 0.0331,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 23.09,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__familystate_726L__n_distintos",
+    "rotulo": "ap__familystate_726L__n_distintos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0225 (força fraco)",
+    "iv": 0.0225,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credamount_590A__min",
+    "rotulo": "ap__credamount_590A__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0241 (força fraco)",
+    "iv": 0.0241,
+    "forca": "fraco",
+    "pior_psi": 0.0001,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.98,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__n_distintos",
+    "rotulo": "ap2__conts_type_509L__n_distintos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0282 (força fraco)",
+    "iv": 0.0282,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__status_219L__n_t",
+    "rotulo": "ap__status_219L__n_t",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0280 (força fraco)",
+    "iv": 0.028,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credacc_actualbalance_314A__max",
+    "rotulo": "ap__credacc_actualbalance_314A__max",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 86.2% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 86.18,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credamount_590A__media",
+    "rotulo": "ap__credamount_590A__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0263 (força fraco)",
+    "iv": 0.0263,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.98,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__education_1138M__recente",
+    "rotulo": "ap__education_1138M__recente",
+    "tipo": "cat",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 70.1% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 70.07,
+    "n_categorias": 5
+   },
+   {
+    "variavel": "st__maxdpdlast3m_392P",
+    "rotulo": "st__maxdpdlast3m_392P",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1236 (força médio)",
+    "iv": 0.1236,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.05,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__empl_employedtotal_800L",
+    "rotulo": "pe__empl_employedtotal_800L",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "3 categorias; faltantes (59.3%) formam a faixa própria '(faltante)'; IV 0.0250 (força fraco)",
+    "iv": 0.025,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 59.31,
+    "n_categorias": 3
+   },
+   {
+    "variavel": "ap__familystate_726L__n_widowed",
+    "rotulo": "ap__familystate_726L__n_widowed",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0249 (força fraco)",
+    "iv": 0.0249,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__contractst_545M__n_distintos",
+    "rotulo": "ba__contractst_545M__n_distintos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "iv",
+    "motivo": "IV 0.0020 abaixo do mínimo 0.02 — sem poder discriminante",
+    "iv": 0.002,
+    "forca": "inútil",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 11.43,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__dateactivated_425D__dias_desde_recente",
+    "rotulo": "ap__dateactivated_425D__dias_desde_recente",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "iv",
+    "motivo": "IV 0.0151 abaixo do mínimo 0.02 — sem poder discriminante",
+    "iv": 0.0151,
+    "forca": "inútil",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 32.03,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__inittransactioncode_279L__n_pos",
+    "rotulo": "ap__inittransactioncode_279L__n_pos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0236 (força fraco)",
+    "iv": 0.0236,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__status_219L__n_a",
+    "rotulo": "ap__status_219L__n_a",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0239 (força fraco)",
+    "iv": 0.0239,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__isbidproduct_390L__pct_true",
+    "rotulo": "ap__isbidproduct_390L__pct_true",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0240 (força fraco)",
+    "iv": 0.024,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "decrescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__mainoccupationinc_437A__max",
+    "rotulo": "ap__mainoccupationinc_437A__max",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0241 (força fraco)",
+    "iv": 0.0241,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.95,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__postype_4733339M__n_distintos",
+    "rotulo": "ap__postype_4733339M__n_distintos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0232 (força fraco)",
+    "iv": 0.0232,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__disbursedcredamount_1113A",
+    "rotulo": "st__disbursedcredamount_1113A",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "iv",
+    "motivo": "IV 0.0169 abaixo do mínimo 0.02 — sem poder discriminante",
+    "iv": 0.0169,
+    "forca": "inútil",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__profession_152M__n_distintos",
+    "rotulo": "ap__profession_152M__n_distintos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "iv",
+    "motivo": "IV não calculado (binning sem faixas válidas) — sem poder discriminante mensurável",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__credacc_cards_status_52L__n_active",
+    "rotulo": "ap2__credacc_cards_status_52L__n_active",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "iv",
+    "motivo": "IV não calculado (binning sem faixas válidas) — sem poder discriminante mensurável",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__inittransactioncode_279L__n_ndf",
+    "rotulo": "ap__inittransactioncode_279L__n_ndf",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0226 (força fraco)",
+    "iv": 0.0226,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__familystate_726L__n_divorced",
+    "rotulo": "ap__familystate_726L__n_divorced",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "iv",
+    "motivo": "IV não calculado (binning sem faixas válidas) — sem poder discriminante mensurável",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__rejectreason_755M__n_p99_56_166",
+    "rotulo": "ap__rejectreason_755M__n_p99_56_166",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0750 (força fraco)",
+    "iv": 0.075,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__rejectreason_755M__n_p45_84_106",
+    "rotulo": "ap__rejectreason_755M__n_p45_84_106",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.1229 (força médio)",
+    "iv": 0.1229,
+    "forca": "médio",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__rejectreason_755M__n_p198_131_9",
+    "rotulo": "ap__rejectreason_755M__n_p198_131_9",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0244 (força fraco)",
+    "iv": 0.0244,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__n_primary_email",
+    "rotulo": "ap2__conts_type_509L__n_primary_email",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0225 (força fraco)",
+    "iv": 0.0225,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "tem__pedidos",
+    "rotulo": "tem__pedidos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0225 (força fraco)",
+    "iv": 0.0225,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "cb__education_1103M",
+    "rotulo": "cb__education_1103M",
+    "tipo": "cat",
+    "decisao": "excluida",
+    "etapa_saida": "missing",
+    "motivo": "faltantes em 60.1% da amostra de referência (máximo 60%)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 60.09,
+    "n_categorias": 4
+   },
+   {
+    "variavel": "cb__firstquarter_103L",
+    "rotulo": "cb__firstquarter_103L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "IV 0.0238 (força fraco)",
+    "iv": 0.0238,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 11.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "fac__valor_fiscal_A__min",
+    "rotulo": "fac__valor_fiscal_A__min",
+    "tipo": "num",
+    "decisao": "revisar",
+    "etapa_saida": "",
+    "motivo": "tendência não-monotônica com 2 inversão(ões) na ordem de risco das faixas — avalie reagrupar",
+    "iv": 0.021,
+    "forca": "fraco",
+    "pior_psi": 0.0001,
+    "estabilidade": "estável",
+    "tendencia": "não-monotônica",
+    "n_inversoes": 2,
+    "missing_pct": 35.01,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__familystate_447L",
+    "rotulo": "pe__familystate_447L",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "5 categorias; faltantes (51.6%) formam a faixa própria '(faltante)'; IV 0.0237 (força fraco)",
+    "iv": 0.0237,
+    "forca": "fraco",
+    "pior_psi": 0.0,
+    "estabilidade": "estável",
+    "tendencia": "crescente",
+    "n_inversoes": 0,
+    "missing_pct": 51.57,
+    "n_categorias": 5
+   }
+  ],
+  "funil_redundancia": [
+   {
+    "etapa": "candidatas",
+    "n_entrada": 78,
+    "n_excluidas": 0,
+    "n_revisar": 0,
+    "n_saida": 78
+   },
+   {
+    "etapa": "vif",
+    "n_entrada": 78,
+    "n_excluidas": 23,
+    "n_revisar": 0,
+    "n_saida": 55
+   },
+   {
+    "etapa": "backward",
+    "n_entrada": 55,
+    "n_excluidas": 5,
+    "n_revisar": 0,
+    "n_saida": 50
+   }
+  ],
+  "tabela_redundancia": [
+   {
+    "variavel": "st__avgdpdtolclosure24_3658938P",
+    "rotulo": "st__avgdpdtolclosure24_3658938P",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 32.71,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__pctinstlsallpaidlate1d_3546856L",
+    "rotulo": "st__pctinstlsallpaidlate1d_3546856L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 32.17,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__maxdpdtolerance_577P__media",
+    "rotulo": "ap__maxdpdtolerance_577P__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 31.72,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dpdmax_139P__max",
+    "rotulo": "ba__dpdmax_139P__max",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 18.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__pctinstlsallpaidearl3d_427L",
+    "rotulo": "st__pctinstlsallpaidearl3d_427L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 32.17,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__numinstlswithdpd10_728L",
+    "rotulo": "st__numinstlswithdpd10_728L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 32.06,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dpdmaxdateyear_596T__min",
+    "rotulo": "ba__dpdmaxdateyear_596T__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 18.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__overdueamountmax_155A__min",
+    "rotulo": "ba__overdueamountmax_155A__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 18.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__cancelreason_3545846M__n_p94_109_143",
+    "rotulo": "ap__cancelreason_3545846M__n_p94_109_143",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__lastst_736L",
+    "rotulo": "st__lastst_736L",
+    "tipo": "cat",
+    "decisao": "excluida",
+    "etapa_saida": "backward",
+    "motivo": "removida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 21.91,
+    "n_categorias": 11
+   },
+   {
+    "variavel": "st__numrejects9m_859L",
+    "rotulo": "st__numrejects9m_859L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__numinstpaidearly3d_3546850L",
+    "rotulo": "st__numinstpaidearly3d_3546850L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 31.43,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__lastrejectcredamount_222A",
+    "rotulo": "st__lastrejectcredamount_222A",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 52.85,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__overdueamountmax_155A__soma__12m",
+    "rotulo": "ba__overdueamountmax_155A__soma__12m",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 43.57,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dpdmaxdateyear_596T__max",
+    "rotulo": "ba__dpdmaxdateyear_596T__max",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 18.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "cb__days120_123L",
+    "rotulo": "cb__days120_123L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 11.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__birth_259D__dias_desde",
+    "rotulo": "pe__birth_259D__dias_desde",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__mobilephncnt_593L",
+    "rotulo": "st__mobilephncnt_593L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__numinstpaidearly5d_1087L",
+    "rotulo": "st__numinstpaidearly5d_1087L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 31.79,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__firstclxcampaign_1125D__dias_desde",
+    "rotulo": "st__firstclxcampaign_1125D__dias_desde",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 59.83,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__employedfrom_700D__dias_desde_recente",
+    "rotulo": "ap__employedfrom_700D__dias_desde_recente",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 37.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "cb__days30_165L",
+    "rotulo": "cb__days30_165L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 11.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__pmtnum_8L__media",
+    "rotulo": "ap__pmtnum_8L__media",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "backward",
+    "motivo": "removida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 23.99,
+    "n_categorias": null
+   },
+   {
+    "variavel": "fac__valor_fiscal_A__soma",
+    "rotulo": "fac__valor_fiscal_A__soma",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 35.01,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__incometype_1044T",
+    "rotulo": "pe__incometype_1044T",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 0.0,
+    "n_categorias": 9
+   },
+   {
+    "variavel": "st__maxdpdinstlnum_3546846P",
+    "rotulo": "st__maxdpdinstlnum_3546846P",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 56.64,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__eir_270L",
+    "rotulo": "st__eir_270L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 12.81,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__education_1138M__n_p33_146_175",
+    "rotulo": "ap__education_1138M__n_p33_146_175",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 8.14 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__instlamount_768A__min",
+    "rotulo": "ba__instlamount_768A__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 40.52,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credtype_587L__n_cal",
+    "rotulo": "ap__credtype_587L__n_cal",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "backward",
+    "motivo": "removida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__maxdebt4_972A",
+    "rotulo": "st__maxdebt4_972A",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.05,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__numcontrs3months_479L",
+    "rotulo": "st__numcontrs3months_479L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__n_home_phone",
+    "rotulo": "ap2__conts_type_509L__n_home_phone",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 5.14 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__pmtnum_8L__min",
+    "rotulo": "ap__pmtnum_8L__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 23.99,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__pmtnum_254L",
+    "rotulo": "st__pmtnum_254L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 2.8,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__education_1138M__n_p97_36_170",
+    "rotulo": "ap__education_1138M__n_p97_36_170",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 9.37 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__recente",
+    "rotulo": "ap2__conts_type_509L__recente",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 43.56,
+    "n_categorias": 8
+   },
+   {
+    "variavel": "fac__n_registros",
+    "rotulo": "fac__n_registros",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 35.01,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__familystate_726L__n_married",
+    "rotulo": "ap__familystate_726L__n_married",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 6.61 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__credacc_cards_status_52L__n_cancelled",
+    "rotulo": "ap2__credacc_cards_status_52L__n_cancelled",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dias_desde_primeiro",
+    "rotulo": "ba__dias_desde_primeiro",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 11.6,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__district_544M__n_distintos",
+    "rotulo": "ap__district_544M__n_distintos",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__education_927M",
+    "rotulo": "pe__education_927M",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 51.57,
+    "n_categorias": 5
+   },
+   {
+    "variavel": "ba__numberofcontrsvalue_358L__media",
+    "rotulo": "ba__numberofcontrsvalue_358L__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 23.21,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__financialinstitution_591M__n_p150_136_157",
+    "rotulo": "ba__financialinstitution_591M__n_p150_136_157",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 11.43,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__sex_738L",
+    "rotulo": "pe__sex_738L",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 0.0,
+    "n_categorias": 2
+   },
+   {
+    "variavel": "ap__status_219L__n_distintos",
+    "rotulo": "ap__status_219L__n_distintos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 8.84 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credtype_587L__recente",
+    "rotulo": "ap__credtype_587L__recente",
+    "tipo": "cat",
+    "decisao": "excluida",
+    "etapa_saida": "backward",
+    "motivo": "removida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 24.5,
+    "n_categorias": 3
+   },
+   {
+    "variavel": "ap__education_1138M__n_distintos",
+    "rotulo": "ap__education_1138M__n_distintos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 200.89 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__dateofcredstart_739D__dias_desde_antigo",
+    "rotulo": "ba__dateofcredstart_739D__dias_desde_antigo",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 18.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__n_phone",
+    "rotulo": "ap2__conts_type_509L__n_phone",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 5.61 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ba__totalamount_996A__media",
+    "rotulo": "ba__totalamount_996A__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 43.91,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__downpmt_134A__media",
+    "rotulo": "ap__downpmt_134A__media",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.98,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__familystate_726L__n_single",
+    "rotulo": "ap__familystate_726L__n_single",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 12.32 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__applications30d_658L",
+    "rotulo": "st__applications30d_658L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__annuity_853A__min",
+    "rotulo": "ap__annuity_853A__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 23.09,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__familystate_726L__n_distintos",
+    "rotulo": "ap__familystate_726L__n_distintos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 3935.39 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credamount_590A__min",
+    "rotulo": "ap__credamount_590A__min",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 25.48 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.98,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__n_distintos",
+    "rotulo": "ap2__conts_type_509L__n_distintos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 18.39 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__status_219L__n_t",
+    "rotulo": "ap__status_219L__n_t",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 6.80 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__credamount_590A__media",
+    "rotulo": "ap__credamount_590A__media",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 16.98 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.98,
+    "n_categorias": null
+   },
+   {
+    "variavel": "st__maxdpdlast3m_392P",
+    "rotulo": "st__maxdpdlast3m_392P",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "backward",
+    "motivo": "removida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.05,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__empl_employedtotal_800L",
+    "rotulo": "pe__empl_employedtotal_800L",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 59.31,
+    "n_categorias": 3
+   },
+   {
+    "variavel": "ap__familystate_726L__n_widowed",
+    "rotulo": "ap__familystate_726L__n_widowed",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 21.02 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__inittransactioncode_279L__n_pos",
+    "rotulo": "ap__inittransactioncode_279L__n_pos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 39.61 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__status_219L__n_a",
+    "rotulo": "ap__status_219L__n_a",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 35.79 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__isbidproduct_390L__pct_true",
+    "rotulo": "ap__isbidproduct_390L__pct_true",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 27.53 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__mainoccupationinc_437A__max",
+    "rotulo": "ap__mainoccupationinc_437A__max",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 21.78 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.95,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__postype_4733339M__n_distintos",
+    "rotulo": "ap__postype_4733339M__n_distintos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 45.49 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__inittransactioncode_279L__n_ndf",
+    "rotulo": "ap__inittransactioncode_279L__n_ndf",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 1065.33 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__rejectreason_755M__n_p99_56_166",
+    "rotulo": "ap__rejectreason_755M__n_p99_56_166",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__rejectreason_755M__n_p45_84_106",
+    "rotulo": "ap__rejectreason_755M__n_p45_84_106",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap__rejectreason_755M__n_p198_131_9",
+    "rotulo": "ap__rejectreason_755M__n_p198_131_9",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 20.63 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "ap2__conts_type_509L__n_primary_email",
+    "rotulo": "ap2__conts_type_509L__n_primary_email",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 368161351.03 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 22.89,
+    "n_categorias": null
+   },
+   {
+    "variavel": "tem__pedidos",
+    "rotulo": "tem__pedidos",
+    "tipo": "num",
+    "decisao": "excluida",
+    "etapa_saida": "vif",
+    "motivo": "VIF 368197139.30 acima do máximo 5 — multicolinearidade alta (pior termo da variável no desenho)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 0.0,
+    "n_categorias": null
+   },
+   {
+    "variavel": "cb__firstquarter_103L",
+    "rotulo": "cb__firstquarter_103L",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 11.48,
+    "n_categorias": null
+   },
+   {
+    "variavel": "fac__valor_fiscal_A__min",
+    "rotulo": "fac__valor_fiscal_A__min",
+    "tipo": "num",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 35.01,
+    "n_categorias": null
+   },
+   {
+    "variavel": "pe__familystate_447L",
+    "rotulo": "pe__familystate_447L",
+    "tipo": "cat",
+    "decisao": "selecionada",
+    "etapa_saida": "",
+    "motivo": "mantida no backward elimination (passo com 50 variável(is); ks 0.4553)",
+    "iv": null,
+    "forca": "—",
+    "pior_psi": null,
+    "estabilidade": "—",
+    "tendencia": "—",
+    "n_inversoes": null,
+    "missing_pct": 51.57,
+    "n_categorias": 5
+   }
+  ],
+  "removidas_sinal_p": [
+   {
+    "variavel": "ap2__conts_type_509L__recente",
+    "motivo": "coeficiente positivo",
+    "coef": 0.155723,
+    "p_valor": 0.0001
+   },
+   {
+    "variavel": "ap__downpmt_134A__media",
+    "motivo": "coeficiente positivo",
+    "coef": 0.093981,
+    "p_valor": 0.1576
+   },
+   {
+    "variavel": "ap__annuity_853A__min",
+    "motivo": "coeficiente positivo",
+    "coef": 0.062414,
+    "p_valor": 0.3456
+   },
+   {
+    "variavel": "st__maxdebt4_972A",
+    "motivo": "coeficiente positivo",
+    "coef": 0.059808,
+    "p_valor": 0.1623
+   },
+   {
+    "variavel": "ap__district_544M__n_distintos",
+    "motivo": "coeficiente positivo",
+    "coef": 0.051959,
+    "p_valor": 0.2498
+   },
+   {
+    "variavel": "st__pctinstlsallpaidearl3d_427L",
+    "motivo": "coeficiente positivo",
+    "coef": 0.00195,
+    "p_valor": 0.9388
+   },
+   {
+    "variavel": "ap__employedfrom_700D__dias_desde_recente",
+    "motivo": "p-valor > 0.05",
+    "coef": -0.004461,
+    "p_valor": 0.8749
+   },
+   {
+    "variavel": "cb__firstquarter_103L",
+    "motivo": "p-valor > 0.05",
+    "coef": -0.023971,
+    "p_valor": 0.6476
+   },
+   {
+    "variavel": "ap2__credacc_cards_status_52L__n_cancelled",
+    "motivo": "p-valor > 0.05",
+    "coef": -0.045171,
+    "p_valor": 0.3102
+   },
+   {
+    "variavel": "st__pctinstlsallpaidlate1d_3546856L",
+    "motivo": "p-valor > 0.05",
+    "coef": -0.028841,
+    "p_valor": 0.2153
+   },
+   {
+    "variavel": "fac__valor_fiscal_A__min",
+    "motivo": "p-valor > 0.05",
+    "coef": -0.100257,
+    "p_valor": 0.0893
+   }
+  ],
+  "finais": [
+   "st__avgdpdtolclosure24_3658938P",
+   "ap__maxdpdtolerance_577P__media",
+   "ba__dpdmax_139P__max",
+   "st__numinstlswithdpd10_728L",
+   "ba__dpdmaxdateyear_596T__min",
+   "ba__overdueamountmax_155A__min",
+   "ap__cancelreason_3545846M__n_p94_109_143",
+   "st__numrejects9m_859L",
+   "st__numinstpaidearly3d_3546850L",
+   "st__lastrejectcredamount_222A",
+   "ba__overdueamountmax_155A__soma__12m",
+   "ba__dpdmaxdateyear_596T__max",
+   "cb__days120_123L",
+   "pe__birth_259D__dias_desde",
+   "st__mobilephncnt_593L",
+   "st__numinstpaidearly5d_1087L",
+   "st__firstclxcampaign_1125D__dias_desde",
+   "cb__days30_165L",
+   "fac__valor_fiscal_A__soma",
+   "pe__incometype_1044T",
+   "st__maxdpdinstlnum_3546846P",
+   "st__eir_270L",
+   "ba__instlamount_768A__min",
+   "st__numcontrs3months_479L",
+   "ap__pmtnum_8L__min",
+   "st__pmtnum_254L",
+   "fac__n_registros",
+   "ba__dias_desde_primeiro",
+   "pe__education_927M",
+   "ba__numberofcontrsvalue_358L__media",
+   "ba__financialinstitution_591M__n_p150_136_157",
+   "pe__sex_738L",
+   "ba__dateofcredstart_739D__dias_desde_antigo",
+   "ba__totalamount_996A__media",
+   "st__applications30d_658L",
+   "pe__empl_employedtotal_800L",
+   "ap__rejectreason_755M__n_p99_56_166",
+   "ap__rejectreason_755M__n_p45_84_106",
+   "pe__familystate_447L"
+  ]
+ },
+ "coeficientes": [
+  {
+   "termo": "WoE(st__pmtnum_254L)",
+   "coef": -1.223415,
+   "variavel": "st__pmtnum_254L",
+   "variavel_label": "st__pmtnum_254L",
+   "termo_curto": "WoE(st__pmtnum_254L)",
+   "odds_ratio": 0.2942,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(pe__sex_738L)",
+   "coef": -1.111177,
+   "variavel": "pe__sex_738L",
+   "variavel_label": "pe__sex_738L",
+   "termo_curto": "WoE(pe__sex_738L)",
+   "odds_ratio": 0.3292,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__numberofcontrsvalue_358L__media)",
+   "coef": -0.678461,
+   "variavel": "ba__numberofcontrsvalue_358L__media",
+   "variavel_label": "ba__numberofcontrsvalue_358L__media",
+   "termo_curto": "WoE(ba__numberofcontrsvalue_358L__media)",
+   "odds_ratio": 0.5074,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(pe__education_927M)",
+   "coef": -0.639837,
+   "variavel": "pe__education_927M",
+   "variavel_label": "pe__education_927M",
+   "termo_curto": "WoE(pe__education_927M)",
+   "odds_ratio": 0.5274,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__dpdmax_139P__max)",
+   "coef": -0.632413,
+   "variavel": "ba__dpdmax_139P__max",
+   "variavel_label": "ba__dpdmax_139P__max",
+   "termo_curto": "WoE(ba__dpdmax_139P__max)",
+   "odds_ratio": 0.5313,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__mobilephncnt_593L)",
+   "coef": -0.62524,
+   "variavel": "st__mobilephncnt_593L",
+   "variavel_label": "st__mobilephncnt_593L",
+   "termo_curto": "WoE(st__mobilephncnt_593L)",
+   "odds_ratio": 0.5351,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(pe__incometype_1044T)",
+   "coef": -0.608657,
+   "variavel": "pe__incometype_1044T",
+   "variavel_label": "pe__incometype_1044T",
+   "termo_curto": "WoE(pe__incometype_1044T)",
+   "odds_ratio": 0.5441,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__financialinstitution_591M__n_p150_136_157)",
+   "coef": -0.544883,
+   "variavel": "ba__financialinstitution_591M__n_p150_136_157",
+   "variavel_label": "ba__financialinstitution_591M__n_p150_136_157",
+   "termo_curto": "WoE(ba__financialinstitution_591M__n_p150_136_157)",
+   "odds_ratio": 0.5799,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(pe__familystate_447L)",
+   "coef": -0.494549,
+   "variavel": "pe__familystate_447L",
+   "variavel_label": "pe__familystate_447L",
+   "termo_curto": "WoE(pe__familystate_447L)",
+   "odds_ratio": 0.6098,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ap__pmtnum_8L__min)",
+   "coef": -0.489674,
+   "variavel": "ap__pmtnum_8L__min",
+   "variavel_label": "ap__pmtnum_8L__min",
+   "termo_curto": "WoE(ap__pmtnum_8L__min)",
+   "odds_ratio": 0.6128,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(cb__days120_123L)",
+   "coef": -0.480334,
+   "variavel": "cb__days120_123L",
+   "variavel_label": "cb__days120_123L",
+   "termo_curto": "WoE(cb__days120_123L)",
+   "odds_ratio": 0.6186,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__dpdmaxdateyear_596T__min)",
+   "coef": -0.460761,
+   "variavel": "ba__dpdmaxdateyear_596T__min",
+   "variavel_label": "ba__dpdmaxdateyear_596T__min",
+   "termo_curto": "WoE(ba__dpdmaxdateyear_596T__min)",
+   "odds_ratio": 0.6308,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(fac__valor_fiscal_A__soma)",
+   "coef": -0.459091,
+   "variavel": "fac__valor_fiscal_A__soma",
+   "variavel_label": "fac__valor_fiscal_A__soma",
+   "termo_curto": "WoE(fac__valor_fiscal_A__soma)",
+   "odds_ratio": 0.6319,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(pe__birth_259D__dias_desde)",
+   "coef": -0.455065,
+   "variavel": "pe__birth_259D__dias_desde",
+   "variavel_label": "pe__birth_259D__dias_desde",
+   "termo_curto": "WoE(pe__birth_259D__dias_desde)",
+   "odds_ratio": 0.6344,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__eir_270L)",
+   "coef": -0.442972,
+   "variavel": "st__eir_270L",
+   "variavel_label": "st__eir_270L",
+   "termo_curto": "WoE(st__eir_270L)",
+   "odds_ratio": 0.6421,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__dateofcredstart_739D__dias_desde_antigo)",
+   "coef": -0.422242,
+   "variavel": "ba__dateofcredstart_739D__dias_desde_antigo",
+   "variavel_label": "ba__dateofcredstart_739D__dias_desde_antigo",
+   "termo_curto": "WoE(ba__dateofcredstart_739D__dias_desde_antigo)",
+   "odds_ratio": 0.6556,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__numinstpaidearly3d_3546850L)",
+   "coef": -0.412242,
+   "variavel": "st__numinstpaidearly3d_3546850L",
+   "variavel_label": "st__numinstpaidearly3d_3546850L",
+   "termo_curto": "WoE(st__numinstpaidearly3d_3546850L)",
+   "odds_ratio": 0.6622,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(fac__n_registros)",
+   "coef": -0.378844,
+   "variavel": "fac__n_registros",
+   "variavel_label": "fac__n_registros",
+   "termo_curto": "WoE(fac__n_registros)",
+   "odds_ratio": 0.6847,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__dias_desde_primeiro)",
+   "coef": -0.344855,
+   "variavel": "ba__dias_desde_primeiro",
+   "variavel_label": "ba__dias_desde_primeiro",
+   "termo_curto": "WoE(ba__dias_desde_primeiro)",
+   "odds_ratio": 0.7083,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(cb__days30_165L)",
+   "coef": -0.33793,
+   "variavel": "cb__days30_165L",
+   "variavel_label": "cb__days30_165L",
+   "termo_curto": "WoE(cb__days30_165L)",
+   "odds_ratio": 0.7132,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__avgdpdtolclosure24_3658938P)",
+   "coef": -0.325318,
+   "variavel": "st__avgdpdtolclosure24_3658938P",
+   "variavel_label": "st__avgdpdtolclosure24_3658938P",
+   "termo_curto": "WoE(st__avgdpdtolclosure24_3658938P)",
+   "odds_ratio": 0.7223,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__firstclxcampaign_1125D__dias_desde)",
+   "coef": -0.314195,
+   "variavel": "st__firstclxcampaign_1125D__dias_desde",
+   "variavel_label": "st__firstclxcampaign_1125D__dias_desde",
+   "termo_curto": "WoE(st__firstclxcampaign_1125D__dias_desde)",
+   "odds_ratio": 0.7304,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__totalamount_996A__media)",
+   "coef": -0.300252,
+   "variavel": "ba__totalamount_996A__media",
+   "variavel_label": "ba__totalamount_996A__media",
+   "termo_curto": "WoE(ba__totalamount_996A__media)",
+   "odds_ratio": 0.7406,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__numinstlswithdpd10_728L)",
+   "coef": -0.253774,
+   "variavel": "st__numinstlswithdpd10_728L",
+   "variavel_label": "st__numinstlswithdpd10_728L",
+   "termo_curto": "WoE(st__numinstlswithdpd10_728L)",
+   "odds_ratio": 0.7759,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__numinstpaidearly5d_1087L)",
+   "coef": -0.240555,
+   "variavel": "st__numinstpaidearly5d_1087L",
+   "variavel_label": "st__numinstpaidearly5d_1087L",
+   "termo_curto": "WoE(st__numinstpaidearly5d_1087L)",
+   "odds_ratio": 0.7862,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__instlamount_768A__min)",
+   "coef": -0.227265,
+   "variavel": "ba__instlamount_768A__min",
+   "variavel_label": "ba__instlamount_768A__min",
+   "termo_curto": "WoE(ba__instlamount_768A__min)",
+   "odds_ratio": 0.7967,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ap__maxdpdtolerance_577P__media)",
+   "coef": -0.201691,
+   "variavel": "ap__maxdpdtolerance_577P__media",
+   "variavel_label": "ap__maxdpdtolerance_577P__media",
+   "termo_curto": "WoE(ap__maxdpdtolerance_577P__media)",
+   "odds_ratio": 0.8173,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__overdueamountmax_155A__soma__12m)",
+   "coef": -0.19864,
+   "variavel": "ba__overdueamountmax_155A__soma__12m",
+   "variavel_label": "ba__overdueamountmax_155A__soma__12m",
+   "termo_curto": "WoE(ba__overdueamountmax_155A__soma__12m)",
+   "odds_ratio": 0.8198,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ap__cancelreason_3545846M__n_p94_109_143)",
+   "coef": -0.18184,
+   "variavel": "ap__cancelreason_3545846M__n_p94_109_143",
+   "variavel_label": "ap__cancelreason_3545846M__n_p94_109_143",
+   "termo_curto": "WoE(ap__cancelreason_3545846M__n_p94_109_143)",
+   "odds_ratio": 0.8337,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__dpdmaxdateyear_596T__max)",
+   "coef": -0.158766,
+   "variavel": "ba__dpdmaxdateyear_596T__max",
+   "variavel_label": "ba__dpdmaxdateyear_596T__max",
+   "termo_curto": "WoE(ba__dpdmaxdateyear_596T__max)",
+   "odds_ratio": 0.8532,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__numcontrs3months_479L)",
+   "coef": -0.158305,
+   "variavel": "st__numcontrs3months_479L",
+   "variavel_label": "st__numcontrs3months_479L",
+   "termo_curto": "WoE(st__numcontrs3months_479L)",
+   "odds_ratio": 0.8536,
+   "p_valor": 0.0001,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(ba__overdueamountmax_155A__min)",
+   "coef": -0.134462,
+   "variavel": "ba__overdueamountmax_155A__min",
+   "variavel_label": "ba__overdueamountmax_155A__min",
+   "termo_curto": "WoE(ba__overdueamountmax_155A__min)",
+   "odds_ratio": 0.8742,
+   "p_valor": 0.0,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__applications30d_658L)",
+   "coef": -0.126216,
+   "variavel": "st__applications30d_658L",
+   "variavel_label": "st__applications30d_658L",
+   "termo_curto": "WoE(st__applications30d_658L)",
+   "odds_ratio": 0.8814,
+   "p_valor": 0.0085,
+   "signif": "**"
+  },
+  {
+   "termo": "WoE(pe__empl_employedtotal_800L)",
+   "coef": -0.117604,
+   "variavel": "pe__empl_employedtotal_800L",
+   "variavel_label": "pe__empl_employedtotal_800L",
+   "termo_curto": "WoE(pe__empl_employedtotal_800L)",
+   "odds_ratio": 0.889,
+   "p_valor": 0.0211,
+   "signif": "*"
+  },
+  {
+   "termo": "WoE(ap__rejectreason_755M__n_p99_56_166)",
+   "coef": -0.11519,
+   "variavel": "ap__rejectreason_755M__n_p99_56_166",
+   "variavel_label": "ap__rejectreason_755M__n_p99_56_166",
+   "termo_curto": "WoE(ap__rejectreason_755M__n_p99_56_166)",
+   "odds_ratio": 0.8912,
+   "p_valor": 0.0026,
+   "signif": "**"
+  },
+  {
+   "termo": "WoE(st__numrejects9m_859L)",
+   "coef": -0.087219,
+   "variavel": "st__numrejects9m_859L",
+   "variavel_label": "st__numrejects9m_859L",
+   "termo_curto": "WoE(st__numrejects9m_859L)",
+   "odds_ratio": 0.9165,
+   "p_valor": 0.0009,
+   "signif": "***"
+  },
+  {
+   "termo": "WoE(st__lastrejectcredamount_222A)",
+   "coef": -0.0836,
+   "variavel": "st__lastrejectcredamount_222A",
+   "variavel_label": "st__lastrejectcredamount_222A",
+   "termo_curto": "WoE(st__lastrejectcredamount_222A)",
+   "odds_ratio": 0.9198,
+   "p_valor": 0.0091,
+   "signif": "**"
+  },
+  {
+   "termo": "WoE(st__maxdpdinstlnum_3546846P)",
+   "coef": -0.077463,
+   "variavel": "st__maxdpdinstlnum_3546846P",
+   "variavel_label": "st__maxdpdinstlnum_3546846P",
+   "termo_curto": "WoE(st__maxdpdinstlnum_3546846P)",
+   "odds_ratio": 0.9255,
+   "p_valor": 0.0479,
+   "signif": "*"
+  },
+  {
+   "termo": "WoE(ap__rejectreason_755M__n_p45_84_106)",
+   "coef": -0.076613,
+   "variavel": "ap__rejectreason_755M__n_p45_84_106",
+   "variavel_label": "ap__rejectreason_755M__n_p45_84_106",
+   "termo_curto": "WoE(ap__rejectreason_755M__n_p45_84_106)",
+   "odds_ratio": 0.9262,
+   "p_valor": 0.0004,
+   "signif": "***"
+  }
+ ],
+ "intercepto": -3.462157,
+ "vif": [
+  {
+   "termo": "WoE(ap__cancelreason_3545846M__n_p94_109_143)",
+   "vif": 3.091,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ap__rejectreason_755M__n_p99_56_166)",
+   "vif": 2.637,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__numinstlswithdpd10_728L)",
+   "vif": 2.416,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__lastrejectcredamount_222A)",
+   "vif": 2.39,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ap__maxdpdtolerance_577P__media)",
+   "vif": 2.367,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__dpdmaxdateyear_596T__min)",
+   "vif": 2.315,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__dateofcredstart_739D__dias_desde_antigo)",
+   "vif": 2.306,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__avgdpdtolclosure24_3658938P)",
+   "vif": 2.212,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(pe__birth_259D__dias_desde)",
+   "vif": 2.029,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__numrejects9m_859L)",
+   "vif": 1.941,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__numcontrs3months_479L)",
+   "vif": 1.94,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__numberofcontrsvalue_358L__media)",
+   "vif": 1.935,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(cb__days120_123L)",
+   "vif": 1.914,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__maxdpdinstlnum_3546846P)",
+   "vif": 1.822,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__dias_desde_primeiro)",
+   "vif": 1.819,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(pe__incometype_1044T)",
+   "vif": 1.793,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__numinstpaidearly3d_3546850L)",
+   "vif": 1.758,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__firstclxcampaign_1125D__dias_desde)",
+   "vif": 1.748,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__dpdmax_139P__max)",
+   "vif": 1.739,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(cb__days30_165L)",
+   "vif": 1.691,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__applications30d_658L)",
+   "vif": 1.663,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__dpdmaxdateyear_596T__max)",
+   "vif": 1.63,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__overdueamountmax_155A__min)",
+   "vif": 1.609,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(fac__valor_fiscal_A__soma)",
+   "vif": 1.555,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(pe__empl_employedtotal_800L)",
+   "vif": 1.508,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ap__rejectreason_755M__n_p45_84_106)",
+   "vif": 1.507,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__mobilephncnt_593L)",
+   "vif": 1.49,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ap__pmtnum_8L__min)",
+   "vif": 1.424,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__numinstpaidearly5d_1087L)",
+   "vif": 1.407,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(fac__n_registros)",
+   "vif": 1.309,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__totalamount_996A__media)",
+   "vif": 1.248,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__overdueamountmax_155A__soma__12m)",
+   "vif": 1.242,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__instlamount_768A__min)",
+   "vif": 1.202,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(ba__financialinstitution_591M__n_p150_136_157)",
+   "vif": 1.171,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(pe__familystate_447L)",
+   "vif": 1.141,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(pe__sex_738L)",
+   "vif": 1.103,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__eir_270L)",
+   "vif": 1.092,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(pe__education_927M)",
+   "vif": 1.077,
+   "avaliacao": "ok"
+  },
+  {
+   "termo": "WoE(st__pmtnum_254L)",
+   "vif": 1.056,
+   "avaliacao": "ok"
+  }
+ ],
+ "faixas": {
+  "st__avgdpdtolclosure24_3658938P": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 365021,
+    "repr_%": 48.7,
+    "event_rate": 0.0189,
+    "woe": 0.5003,
+    "logodds": -3.9472,
+    "iv_parcial": 0.0971
+   },
+   {
+    "faixa": "(0.5, 2.5]",
+    "n": 78933,
+    "repr_%": 10.5,
+    "event_rate": 0.0454,
+    "woe": -0.4001,
+    "logodds": -3.0468,
+    "iv_parcial": 0.0204
+   },
+   {
+    "faixa": "(2.5, inf]",
+    "n": 60383,
+    "repr_%": 8.1,
+    "event_rate": 0.0919,
+    "woe": -1.1559,
+    "logodds": -2.2911,
+    "iv_parcial": 0.1899
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 245191,
+    "repr_%": 32.7,
+    "event_rate": 0.0289,
+    "woe": 0.0672,
+    "logodds": -3.5141,
+    "iv_parcial": 0.0014
+   }
+  ],
+  "ap__maxdpdtolerance_577P__media": [
+   {
+    "faixa": "(-inf, 0.4833]",
+    "n": 322007,
+    "repr_%": 43.0,
+    "event_rate": 0.0193,
+    "woe": 0.4833,
+    "logodds": -3.9302,
+    "iv_parcial": 0.0805
+   },
+   {
+    "faixa": "(0.4833, 2.962]",
+    "n": 96633,
+    "repr_%": 12.9,
+    "event_rate": 0.0319,
+    "woe": -0.033,
+    "logodds": -3.4139,
+    "iv_parcial": 0.0001
+   },
+   {
+    "faixa": "(2.962, 7.414]",
+    "n": 37899,
+    "repr_%": 5.1,
+    "event_rate": 0.0488,
+    "woe": -0.4767,
+    "logodds": -2.9702,
+    "iv_parcial": 0.0144
+   },
+   {
+    "faixa": "(7.414, inf]",
+    "n": 55222,
+    "repr_%": 7.4,
+    "event_rate": 0.0939,
+    "woe": -1.1798,
+    "logodds": -2.2672,
+    "iv_parcial": 0.1831
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 237767,
+    "repr_%": 31.7,
+    "event_rate": 0.0287,
+    "woe": 0.076,
+    "logodds": -3.5229,
+    "iv_parcial": 0.0018
+   }
+  ],
+  "ba__dpdmax_139P__max": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 416010,
+    "repr_%": 55.5,
+    "event_rate": 0.0197,
+    "woe": 0.4577,
+    "logodds": -3.9046,
+    "iv_parcial": 0.0944
+   },
+   {
+    "faixa": "(0.5, 3.5]",
+    "n": 61049,
+    "repr_%": 8.1,
+    "event_rate": 0.0324,
+    "woe": -0.0487,
+    "logodds": -3.3982,
+    "iv_parcial": 0.0002
+   },
+   {
+    "faixa": "(3.5, 10.5]",
+    "n": 42772,
+    "repr_%": 5.7,
+    "event_rate": 0.0422,
+    "woe": -0.3248,
+    "logodds": -3.1222,
+    "iv_parcial": 0.007
+   },
+   {
+    "faixa": "(10.5, 28.5]",
+    "n": 52206,
+    "repr_%": 7.0,
+    "event_rate": 0.0517,
+    "woe": -0.5385,
+    "logodds": -2.9084,
+    "iv_parcial": 0.0262
+   },
+   {
+    "faixa": "(28.5, inf]",
+    "n": 38691,
+    "repr_%": 5.2,
+    "event_rate": 0.0979,
+    "woe": -1.2262,
+    "logodds": -2.2207,
+    "iv_parcial": 0.1419
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 138800,
+    "repr_%": 18.5,
+    "event_rate": 0.0335,
+    "woe": -0.0838,
+    "logodds": -3.3632,
+    "iv_parcial": 0.0014
+   }
+  ],
+  "st__numinstlswithdpd10_728L": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 372779,
+    "repr_%": 49.7,
+    "event_rate": 0.0216,
+    "woe": 0.3668,
+    "logodds": -3.8137,
+    "iv_parcial": 0.0565
+   },
+   {
+    "faixa": "(0.5, 3.5]",
+    "n": 49307,
+    "repr_%": 6.6,
+    "event_rate": 0.0389,
+    "woe": -0.2409,
+    "logodds": -3.206,
+    "iv_parcial": 0.0043
+   },
+   {
+    "faixa": "(3.5, 13.5]",
+    "n": 45997,
+    "repr_%": 6.1,
+    "event_rate": 0.0574,
+    "woe": -0.6491,
+    "logodds": -2.7979,
+    "iv_parcial": 0.0354
+   },
+   {
+    "faixa": "(13.5, inf]",
+    "n": 41133,
+    "repr_%": 5.5,
+    "event_rate": 0.0883,
+    "woe": -1.1118,
+    "logodds": -2.3352,
+    "iv_parcial": 0.1171
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 240312,
+    "repr_%": 32.1,
+    "event_rate": 0.0287,
+    "woe": 0.0758,
+    "logodds": -3.5227,
+    "iv_parcial": 0.0018
+   }
+  ],
+  "ba__dpdmaxdateyear_596T__min": [
+   {
+    "faixa": "(-inf, 2018]",
+    "n": 216288,
+    "repr_%": 28.9,
+    "event_rate": 0.0155,
+    "woe": 0.7054,
+    "logodds": -4.1523,
+    "iv_parcial": 0.1046
+   },
+   {
+    "faixa": "(2018, 2018]",
+    "n": 242693,
+    "repr_%": 32.4,
+    "event_rate": 0.029,
+    "woe": 0.0626,
+    "logodds": -3.5095,
+    "iv_parcial": 0.0012
+   },
+   {
+    "faixa": "(2018, inf]",
+    "n": 151747,
+    "repr_%": 20.2,
+    "event_rate": 0.0533,
+    "woe": -0.5699,
+    "logodds": -2.877,
+    "iv_parcial": 0.0866
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 138800,
+    "repr_%": 18.5,
+    "event_rate": 0.0335,
+    "woe": -0.0838,
+    "logodds": -3.3632,
+    "iv_parcial": 0.0014
+   }
+  ],
+  "ba__overdueamountmax_155A__min": [
+   {
+    "faixa": "(-inf, 399.9]",
+    "n": 548116,
+    "repr_%": 73.1,
+    "event_rate": 0.0245,
+    "woe": 0.2368,
+    "logodds": -3.6837,
+    "iv_parcial": 0.0367
+   },
+   {
+    "faixa": "(399.9, inf]",
+    "n": 62877,
+    "repr_%": 8.4,
+    "event_rate": 0.0805,
+    "woe": -1.011,
+    "logodds": -2.4359,
+    "iv_parcial": 0.1407
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 138535,
+    "repr_%": 18.5,
+    "event_rate": 0.0335,
+    "woe": -0.0833,
+    "logodds": -3.3637,
+    "iv_parcial": 0.0013
+   }
+  ],
+  "ap__cancelreason_3545846M__n_p94_109_143": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 328920,
+    "repr_%": 43.9,
+    "event_rate": 0.0226,
+    "woe": 0.318,
+    "logodds": -3.7649,
+    "iv_parcial": 0.0383
+   },
+   {
+    "faixa": "(0.5, 1.5]",
+    "n": 118928,
+    "repr_%": 15.9,
+    "event_rate": 0.0378,
+    "woe": -0.2111,
+    "logodds": -3.2358,
+    "iv_parcial": 0.0078
+   },
+   {
+    "faixa": "(1.5, 2.5]",
+    "n": 53687,
+    "repr_%": 7.2,
+    "event_rate": 0.0471,
+    "woe": -0.4399,
+    "logodds": -3.0071,
+    "iv_parcial": 0.0171
+   },
+   {
+    "faixa": "(2.5, inf]",
+    "n": 76427,
+    "repr_%": 10.2,
+    "event_rate": 0.0615,
+    "woe": -0.7221,
+    "logodds": -2.7248,
+    "iv_parcial": 0.0755
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 171566,
+    "repr_%": 22.9,
+    "event_rate": 0.023,
+    "woe": 0.3007,
+    "logodds": -3.7477,
+    "iv_parcial": 0.018
+   }
+  ],
+  "st__numrejects9m_859L": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 621130,
+    "repr_%": 82.9,
+    "event_rate": 0.0256,
+    "woe": 0.1917,
+    "logodds": -3.6386,
+    "iv_parcial": 0.0279
+   },
+   {
+    "faixa": "(0.5, 1.5]",
+    "n": 78353,
+    "repr_%": 10.5,
+    "event_rate": 0.0484,
+    "woe": -0.4674,
+    "logodds": -2.9795,
+    "iv_parcial": 0.0286
+   },
+   {
+    "faixa": "(1.5, inf]",
+    "n": 50045,
+    "repr_%": 6.7,
+    "event_rate": 0.0686,
+    "woe": -0.8379,
+    "logodds": -2.609,
+    "iv_parcial": 0.0705
+   }
+  ],
+  "st__numinstpaidearly3d_3546850L": [
+   {
+    "faixa": "(-inf, 1.5]",
+    "n": 63242,
+    "repr_%": 8.4,
+    "event_rate": 0.0614,
+    "woe": -0.7194,
+    "logodds": -2.7275,
+    "iv_parcial": 0.0619
+   },
+   {
+    "faixa": "(1.5, 4.5]",
+    "n": 75151,
+    "repr_%": 10.0,
+    "event_rate": 0.0438,
+    "woe": -0.3641,
+    "logodds": -3.0829,
+    "iv_parcial": 0.0158
+   },
+   {
+    "faixa": "(4.5, 8.5]",
+    "n": 82529,
+    "repr_%": 11.0,
+    "event_rate": 0.0343,
+    "woe": -0.1097,
+    "logodds": -3.3372,
+    "iv_parcial": 0.0014
+   },
+   {
+    "faixa": "(8.5, 21.5]",
+    "n": 148046,
+    "repr_%": 19.8,
+    "event_rate": 0.0252,
+    "woe": 0.2103,
+    "logodds": -3.6572,
+    "iv_parcial": 0.0079
+   },
+   {
+    "faixa": "(21.5, 54.5]",
+    "n": 106575,
+    "repr_%": 14.2,
+    "event_rate": 0.0204,
+    "woe": 0.4247,
+    "logodds": -3.8716,
+    "iv_parcial": 0.0211
+   },
+   {
+    "faixa": "(54.5, inf]",
+    "n": 38444,
+    "repr_%": 5.1,
+    "event_rate": 0.0137,
+    "woe": 0.8309,
+    "logodds": -4.2778,
+    "iv_parcial": 0.0245
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 235541,
+    "repr_%": 31.4,
+    "event_rate": 0.0284,
+    "woe": 0.084,
+    "logodds": -3.5309,
+    "iv_parcial": 0.0021
+   }
+  ],
+  "st__lastrejectcredamount_222A": [
+   {
+    "faixa": "(-inf, 7900]",
+    "n": 41189,
+    "repr_%": 5.5,
+    "event_rate": 0.0339,
+    "woe": -0.0969,
+    "logodds": -3.3501,
+    "iv_parcial": 0.0005
+   },
+   {
+    "faixa": "(7900, 1.586e+04]",
+    "n": 46541,
+    "repr_%": 6.2,
+    "event_rate": 0.0425,
+    "woe": -0.3327,
+    "logodds": -3.1143,
+    "iv_parcial": 0.0081
+   },
+   {
+    "faixa": "(1.586e+04, 9.99e+04]",
+    "n": 208164,
+    "repr_%": 27.8,
+    "event_rate": 0.0419,
+    "woe": -0.3182,
+    "logodds": -3.1287,
+    "iv_parcial": 0.0327
+   },
+   {
+    "faixa": "(9.99e+04, inf]",
+    "n": 57475,
+    "repr_%": 7.7,
+    "event_rate": 0.0445,
+    "woe": -0.3804,
+    "logodds": -3.0666,
+    "iv_parcial": 0.0133
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 396159,
+    "repr_%": 52.9,
+    "event_rate": 0.0214,
+    "woe": 0.3771,
+    "logodds": -3.824,
+    "iv_parcial": 0.0632
+   }
+  ],
+  "ba__overdueamountmax_155A__soma__12m": [
+   {
+    "faixa": "(-inf, 834.2]",
+    "n": 368998,
+    "repr_%": 49.2,
+    "event_rate": 0.0251,
+    "woe": 0.2137,
+    "logodds": -3.6606,
+    "iv_parcial": 0.0204
+   },
+   {
+    "faixa": "(834.2, inf]",
+    "n": 53925,
+    "repr_%": 7.2,
+    "event_rate": 0.0714,
+    "woe": -0.881,
+    "logodds": -2.566,
+    "iv_parcial": 0.0858
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 326605,
+    "repr_%": 43.6,
+    "event_rate": 0.0307,
+    "woe": 0.0049,
+    "logodds": -3.4518,
+    "iv_parcial": 0.0
+   }
+  ],
+  "ba__dpdmaxdateyear_596T__max": [
+   {
+    "faixa": "(-inf, 2018]",
+    "n": 73827,
+    "repr_%": 9.8,
+    "event_rate": 0.0146,
+    "woe": 0.7621,
+    "logodds": -4.209,
+    "iv_parcial": 0.0407
+   },
+   {
+    "faixa": "(2018, 2018]",
+    "n": 178224,
+    "repr_%": 23.8,
+    "event_rate": 0.0206,
+    "woe": 0.4162,
+    "logodds": -3.8631,
+    "iv_parcial": 0.034
+   },
+   {
+    "faixa": "(2018, inf]",
+    "n": 358677,
+    "repr_%": 47.9,
+    "event_rate": 0.0383,
+    "woe": -0.2238,
+    "logodds": -3.2232,
+    "iv_parcial": 0.0266
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 138800,
+    "repr_%": 18.5,
+    "event_rate": 0.0335,
+    "woe": -0.0838,
+    "logodds": -3.3632,
+    "iv_parcial": 0.0014
+   }
+  ],
+  "cb__days120_123L": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 239421,
+    "repr_%": 31.9,
+    "event_rate": 0.0231,
+    "woe": 0.2984,
+    "logodds": -3.7454,
+    "iv_parcial": 0.0248
+   },
+   {
+    "faixa": "(0.5, 1.5]",
+    "n": 161439,
+    "repr_%": 21.5,
+    "event_rate": 0.0255,
+    "woe": 0.1967,
+    "logodds": -3.6436,
+    "iv_parcial": 0.0076
+   },
+   {
+    "faixa": "(1.5, 2.5]",
+    "n": 101541,
+    "repr_%": 13.5,
+    "event_rate": 0.0298,
+    "woe": 0.0363,
+    "logodds": -3.4833,
+    "iv_parcial": 0.0002
+   },
+   {
+    "faixa": "(2.5, 3.5]",
+    "n": 60168,
+    "repr_%": 8.0,
+    "event_rate": 0.0357,
+    "woe": -0.1512,
+    "logodds": -3.2957,
+    "iv_parcial": 0.002
+   },
+   {
+    "faixa": "(3.5, 5.5]",
+    "n": 59614,
+    "repr_%": 8.0,
+    "event_rate": 0.0459,
+    "woe": -0.4137,
+    "logodds": -3.0332,
+    "iv_parcial": 0.0166
+   },
+   {
+    "faixa": "(5.5, inf]",
+    "n": 41285,
+    "repr_%": 5.5,
+    "event_rate": 0.0668,
+    "woe": -0.8097,
+    "logodds": -2.6372,
+    "iv_parcial": 0.0536
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 86060,
+    "repr_%": 11.5,
+    "event_rate": 0.0328,
+    "woe": -0.0616,
+    "logodds": -3.3853,
+    "iv_parcial": 0.0004
+   }
+  ],
+  "pe__birth_259D__dias_desde": [
+   {
+    "faixa": "(-inf, 8878]",
+    "n": 39793,
+    "repr_%": 5.3,
+    "event_rate": 0.0558,
+    "woe": -0.6182,
+    "logodds": -2.8288,
+    "iv_parcial": 0.0274
+   },
+   {
+    "faixa": "(8878, 9858]",
+    "n": 45220,
+    "repr_%": 6.0,
+    "event_rate": 0.0462,
+    "woe": -0.4184,
+    "logodds": -3.0285,
+    "iv_parcial": 0.0129
+   },
+   {
+    "faixa": "(9858, 1.125e+04]",
+    "n": 72486,
+    "repr_%": 9.7,
+    "event_rate": 0.0392,
+    "woe": -0.2466,
+    "logodds": -3.2003,
+    "iv_parcial": 0.0066
+   },
+   {
+    "faixa": "(1.125e+04, 1.866e+04]",
+    "n": 358167,
+    "repr_%": 47.8,
+    "event_rate": 0.0311,
+    "woe": -0.0073,
+    "logodds": -3.4397,
+    "iv_parcial": 0.0
+   },
+   {
+    "faixa": "(1.866e+04, 2.077e+04]",
+    "n": 70372,
+    "repr_%": 9.4,
+    "event_rate": 0.0258,
+    "woe": 0.1857,
+    "logodds": -3.6327,
+    "iv_parcial": 0.003
+   },
+   {
+    "faixa": "(2.077e+04, inf]",
+    "n": 163490,
+    "repr_%": 21.8,
+    "event_rate": 0.0186,
+    "woe": 0.5188,
+    "logodds": -3.9657,
+    "iv_parcial": 0.0464
+   }
+  ],
+  "st__mobilephncnt_593L": [
+   {
+    "faixa": "(-inf, 1.5]",
+    "n": 421934,
+    "repr_%": 56.3,
+    "event_rate": 0.0236,
+    "woe": 0.2776,
+    "logodds": -3.7245,
+    "iv_parcial": 0.0382
+   },
+   {
+    "faixa": "(1.5, 2.5]",
+    "n": 196893,
+    "repr_%": 26.3,
+    "event_rate": 0.0348,
+    "woe": -0.1253,
+    "logodds": -3.3216,
+    "iv_parcial": 0.0044
+   },
+   {
+    "faixa": "(2.5, 3.5]",
+    "n": 79136,
+    "repr_%": 10.6,
+    "event_rate": 0.0434,
+    "woe": -0.3533,
+    "logodds": -3.0937,
+    "iv_parcial": 0.0156
+   },
+   {
+    "faixa": "(3.5, inf]",
+    "n": 51565,
+    "repr_%": 6.9,
+    "event_rate": 0.0562,
+    "woe": -0.6267,
+    "logodds": -2.8202,
+    "iv_parcial": 0.0366
+   }
+  ],
+  "st__numinstpaidearly5d_1087L": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 154294,
+    "repr_%": 20.6,
+    "event_rate": 0.0455,
+    "woe": -0.4027,
+    "logodds": -3.0443,
+    "iv_parcial": 0.0405
+   },
+   {
+    "faixa": "(0.5, 1.5]",
+    "n": 67019,
+    "repr_%": 8.9,
+    "event_rate": 0.0377,
+    "woe": -0.2075,
+    "logodds": -3.2395,
+    "iv_parcial": 0.0042
+   },
+   {
+    "faixa": "(1.5, 2.5]",
+    "n": 48391,
+    "repr_%": 6.5,
+    "event_rate": 0.0319,
+    "woe": -0.0351,
+    "logodds": -3.4118,
+    "iv_parcial": 0.0001
+   },
+   {
+    "faixa": "(2.5, 5.5]",
+    "n": 99413,
+    "repr_%": 13.3,
+    "event_rate": 0.0264,
+    "woe": 0.1616,
+    "logodds": -3.6086,
+    "iv_parcial": 0.0032
+   },
+   {
+    "faixa": "(5.5, 9.5]",
+    "n": 66166,
+    "repr_%": 8.8,
+    "event_rate": 0.0194,
+    "woe": 0.478,
+    "logodds": -3.9249,
+    "iv_parcial": 0.0162
+   },
+   {
+    "faixa": "(9.5, inf]",
+    "n": 75996,
+    "repr_%": 10.1,
+    "event_rate": 0.0177,
+    "woe": 0.5672,
+    "logodds": -4.0141,
+    "iv_parcial": 0.0252
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 238249,
+    "repr_%": 31.8,
+    "event_rate": 0.0285,
+    "woe": 0.0817,
+    "logodds": -3.5286,
+    "iv_parcial": 0.002
+   }
+  ],
+  "st__firstclxcampaign_1125D__dias_desde": [
+   {
+    "faixa": "(-inf, 540.5]",
+    "n": 40235,
+    "repr_%": 5.4,
+    "event_rate": 0.0373,
+    "woe": -0.1964,
+    "logodds": -3.2506,
+    "iv_parcial": 0.0023
+   },
+   {
+    "faixa": "(540.5, 883.5]",
+    "n": 65701,
+    "repr_%": 8.8,
+    "event_rate": 0.0289,
+    "woe": 0.0691,
+    "logodds": -3.5161,
+    "iv_parcial": 0.0004
+   },
+   {
+    "faixa": "(883.5, 1128]",
+    "n": 58264,
+    "repr_%": 7.8,
+    "event_rate": 0.0214,
+    "woe": 0.3773,
+    "logodds": -3.8242,
+    "iv_parcial": 0.0093
+   },
+   {
+    "faixa": "(1128, 1218]",
+    "n": 38412,
+    "repr_%": 5.1,
+    "event_rate": 0.0163,
+    "woe": 0.655,
+    "logodds": -4.1019,
+    "iv_parcial": 0.0164
+   },
+   {
+    "faixa": "(1218, inf]",
+    "n": 98506,
+    "repr_%": 13.1,
+    "event_rate": 0.0168,
+    "woe": 0.6224,
+    "logodds": -4.0693,
+    "iv_parcial": 0.0385
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 448410,
+    "repr_%": 59.8,
+    "event_rate": 0.0361,
+    "woe": -0.1636,
+    "logodds": -3.2834,
+    "iv_parcial": 0.0173
+   }
+  ],
+  "cb__days30_165L": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 440298,
+    "repr_%": 58.7,
+    "event_rate": 0.0248,
+    "woe": 0.226,
+    "logodds": -3.6729,
+    "iv_parcial": 0.027
+   },
+   {
+    "faixa": "(0.5, 1.5]",
+    "n": 144220,
+    "repr_%": 19.2,
+    "event_rate": 0.0352,
+    "woe": -0.1364,
+    "logodds": -3.3106,
+    "iv_parcial": 0.0038
+   },
+   {
+    "faixa": "(1.5, inf]",
+    "n": 78950,
+    "repr_%": 10.5,
+    "event_rate": 0.0548,
+    "woe": -0.5991,
+    "logodds": -2.8478,
+    "iv_parcial": 0.0505
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 86060,
+    "repr_%": 11.5,
+    "event_rate": 0.0328,
+    "woe": -0.0616,
+    "logodds": -3.3853,
+    "iv_parcial": 0.0004
+   }
+  ],
+  "fac__valor_fiscal_A__soma": [
+   {
+    "faixa": "(-inf, 3290]",
+    "n": 56402,
+    "repr_%": 7.5,
+    "event_rate": 0.0517,
+    "woe": -0.537,
+    "logodds": -2.9099,
+    "iv_parcial": 0.0281
+   },
+   {
+    "faixa": "(3290, 1.004e+04]",
+    "n": 176893,
+    "repr_%": 23.6,
+    "event_rate": 0.0351,
+    "woe": -0.1327,
+    "logodds": -3.3143,
+    "iv_parcial": 0.0044
+   },
+   {
+    "faixa": "(1.004e+04, 1.745e+04]",
+    "n": 115183,
+    "repr_%": 15.4,
+    "event_rate": 0.0299,
+    "woe": 0.0314,
+    "logodds": -3.4783,
+    "iv_parcial": 0.0001
+   },
+   {
+    "faixa": "(1.745e+04, 2.339e+04]",
+    "n": 52948,
+    "repr_%": 7.1,
+    "event_rate": 0.0226,
+    "woe": 0.3179,
+    "logodds": -3.7649,
+    "iv_parcial": 0.0062
+   },
+   {
+    "faixa": "(2.339e+04, 3.329e+04]",
+    "n": 41889,
+    "repr_%": 5.6,
+    "event_rate": 0.0197,
+    "woe": 0.4581,
+    "logodds": -3.905,
+    "iv_parcial": 0.0095
+   },
+   {
+    "faixa": "(3.329e+04, inf]",
+    "n": 43813,
+    "repr_%": 5.8,
+    "event_rate": 0.0117,
+    "woe": 0.9926,
+    "logodds": -4.4395,
+    "iv_parcial": 0.0372
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 262400,
+    "repr_%": 35.0,
+    "event_rate": 0.0306,
+    "woe": 0.0093,
+    "logodds": -3.4562,
+    "iv_parcial": 0.0
+   }
+  ],
+  "pe__incometype_1044T": [
+   {
+    "faixa": "{PRIVATE_SECTOR_EMPLOYEE}",
+    "n": 262018,
+    "repr_%": 35.0,
+    "event_rate": 0.037,
+    "woe": -0.1865,
+    "logodds": -3.2605,
+    "iv_parcial": 0.0133
+   },
+   {
+    "faixa": "{SALARIED_GOVT}",
+    "n": 176174,
+    "repr_%": 23.5,
+    "event_rate": 0.0269,
+    "woe": 0.141,
+    "logodds": -3.5879,
+    "iv_parcial": 0.0044
+   },
+   {
+    "faixa": "{EMPLOYED}",
+    "n": 148112,
+    "repr_%": 19.8,
+    "event_rate": 0.0368,
+    "woe": -0.1834,
+    "logodds": -3.2635,
+    "iv_parcial": 0.0073
+   },
+   {
+    "faixa": "{RETIRED_PENSIONER}",
+    "n": 136762,
+    "repr_%": 18.2,
+    "event_rate": 0.0183,
+    "woe": 0.5361,
+    "logodds": -3.983,
+    "iv_parcial": 0.0411
+   },
+   {
+    "faixa": "{SELFEMPLOYED}",
+    "n": 14003,
+    "repr_%": 1.9,
+    "event_rate": 0.0312,
+    "woe": -0.0116,
+    "logodds": -3.4354,
+    "iv_parcial": 0.0
+   },
+   {
+    "faixa": "{OTHER, HANDICAPPED_2, HANDICAPPED_3, HANDICAPPED}",
+    "n": 12459,
+    "repr_%": 1.7,
+    "event_rate": 0.025,
+    "woe": 0.2149,
+    "logodds": -3.6618,
+    "iv_parcial": 0.0007
+   }
+  ],
+  "st__maxdpdinstlnum_3546846P": [
+   {
+    "faixa": "(-inf, 3.5]",
+    "n": 71321,
+    "repr_%": 9.5,
+    "event_rate": 0.0421,
+    "woe": -0.3224,
+    "logodds": -3.1245,
+    "iv_parcial": 0.0115
+   },
+   {
+    "faixa": "(3.5, 7.5]",
+    "n": 108997,
+    "repr_%": 14.5,
+    "event_rate": 0.0404,
+    "woe": -0.2782,
+    "logodds": -3.1687,
+    "iv_parcial": 0.0129
+   },
+   {
+    "faixa": "(7.5, inf]",
+    "n": 144649,
+    "repr_%": 19.3,
+    "event_rate": 0.0379,
+    "woe": -0.213,
+    "logodds": -3.234,
+    "iv_parcial": 0.0097
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 424561,
+    "repr_%": 56.6,
+    "event_rate": 0.0241,
+    "woe": 0.2529,
+    "logodds": -3.6998,
+    "iv_parcial": 0.0322
+   }
+  ],
+  "st__eir_270L": [
+   {
+    "faixa": "(-inf, 0.1804]",
+    "n": 224724,
+    "repr_%": 30.0,
+    "event_rate": 0.0254,
+    "woe": 0.1994,
+    "logodds": -3.6463,
+    "iv_parcial": 0.0109
+   },
+   {
+    "faixa": "(0.1804, 0.4491]",
+    "n": 276752,
+    "repr_%": 36.9,
+    "event_rate": 0.0315,
+    "woe": -0.0198,
+    "logodds": -3.4271,
+    "iv_parcial": 0.0001
+   },
+   {
+    "faixa": "(0.4491, inf]",
+    "n": 152073,
+    "repr_%": 20.3,
+    "event_rate": 0.0394,
+    "woe": -0.2529,
+    "logodds": -3.1941,
+    "iv_parcial": 0.0146
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 95979,
+    "repr_%": 12.8,
+    "event_rate": 0.0283,
+    "woe": 0.0874,
+    "logodds": -3.5343,
+    "iv_parcial": 0.0009
+   }
+  ],
+  "ba__instlamount_768A__min": [
+   {
+    "faixa": "(-inf, 67.01]",
+    "n": 221348,
+    "repr_%": 29.5,
+    "event_rate": 0.0205,
+    "woe": 0.4202,
+    "logodds": -3.8672,
+    "iv_parcial": 0.043
+   },
+   {
+    "faixa": "(67.01, 2493]",
+    "n": 78439,
+    "repr_%": 10.5,
+    "event_rate": 0.0363,
+    "woe": -0.1679,
+    "logodds": -3.2791,
+    "iv_parcial": 0.0032
+   },
+   {
+    "faixa": "(2493, 3938]",
+    "n": 38890,
+    "repr_%": 5.2,
+    "event_rate": 0.0382,
+    "woe": -0.2213,
+    "logodds": -3.2257,
+    "iv_parcial": 0.0028
+   },
+   {
+    "faixa": "(3938, inf]",
+    "n": 107129,
+    "repr_%": 14.3,
+    "event_rate": 0.038,
+    "woe": -0.2168,
+    "logodds": -3.2301,
+    "iv_parcial": 0.0074
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 303722,
+    "repr_%": 40.5,
+    "event_rate": 0.0335,
+    "woe": -0.086,
+    "logodds": -3.361,
+    "iv_parcial": 0.0031
+   }
+  ],
+  "st__numcontrs3months_479L": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 617494,
+    "repr_%": 82.4,
+    "event_rate": 0.0274,
+    "woe": 0.122,
+    "logodds": -3.5689,
+    "iv_parcial": 0.0116
+   },
+   {
+    "faixa": "(0.5, inf]",
+    "n": 132034,
+    "repr_%": 17.6,
+    "event_rate": 0.047,
+    "woe": -0.4371,
+    "logodds": -3.0099,
+    "iv_parcial": 0.0415
+   }
+  ],
+  "ap__pmtnum_8L__min": [
+   {
+    "faixa": "(-inf, 5.5]",
+    "n": 153612,
+    "repr_%": 20.5,
+    "event_rate": 0.0247,
+    "woe": 0.2298,
+    "logodds": -3.6768,
+    "iv_parcial": 0.0097
+   },
+   {
+    "faixa": "(5.5, 11.5]",
+    "n": 226562,
+    "repr_%": 30.2,
+    "event_rate": 0.035,
+    "woe": -0.1289,
+    "logodds": -3.318,
+    "iv_parcial": 0.0053
+   },
+   {
+    "faixa": "(11.5, 16.5]",
+    "n": 132141,
+    "repr_%": 17.6,
+    "event_rate": 0.0374,
+    "woe": -0.1977,
+    "logodds": -3.2492,
+    "iv_parcial": 0.0076
+   },
+   {
+    "faixa": "(16.5, inf]",
+    "n": 57431,
+    "repr_%": 7.7,
+    "event_rate": 0.0414,
+    "woe": -0.3049,
+    "logodds": -3.142,
+    "iv_parcial": 0.0082
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 179782,
+    "repr_%": 24.0,
+    "event_rate": 0.0228,
+    "woe": 0.3095,
+    "logodds": -3.7564,
+    "iv_parcial": 0.0199
+   }
+  ],
+  "st__pmtnum_254L": [
+   {
+    "faixa": "(-inf, 17]",
+    "n": 441776,
+    "repr_%": 58.9,
+    "event_rate": 0.0267,
+    "woe": 0.1502,
+    "logodds": -3.5972,
+    "iv_parcial": 0.0124
+   },
+   {
+    "faixa": "(17, 29]",
+    "n": 208909,
+    "repr_%": 27.9,
+    "event_rate": 0.0339,
+    "woe": -0.0981,
+    "logodds": -3.3488,
+    "iv_parcial": 0.0028
+   },
+   {
+    "faixa": "(29, inf]",
+    "n": 77820,
+    "repr_%": 10.4,
+    "event_rate": 0.0441,
+    "woe": -0.3714,
+    "logodds": -3.0755,
+    "iv_parcial": 0.0171
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 21023,
+    "repr_%": 2.8,
+    "event_rate": 0.0392,
+    "woe": -0.249,
+    "logodds": -3.1979,
+    "iv_parcial": 0.002
+   }
+  ],
+  "fac__n_registros": [
+   {
+    "faixa": "(-inf, 4.5]",
+    "n": 80217,
+    "repr_%": 10.7,
+    "event_rate": 0.0499,
+    "woe": -0.4999,
+    "logodds": -2.947,
+    "iv_parcial": 0.034
+   },
+   {
+    "faixa": "(4.5, 5.5]",
+    "n": 88412,
+    "repr_%": 11.8,
+    "event_rate": 0.0299,
+    "woe": 0.0339,
+    "logodds": -3.4809,
+    "iv_parcial": 0.0001
+   },
+   {
+    "faixa": "(5.5, 7.5]",
+    "n": 188938,
+    "repr_%": 25.2,
+    "event_rate": 0.0283,
+    "woe": 0.089,
+    "logodds": -3.5359,
+    "iv_parcial": 0.0019
+   },
+   {
+    "faixa": "(7.5, 10.5]",
+    "n": 59149,
+    "repr_%": 7.9,
+    "event_rate": 0.0267,
+    "woe": 0.1505,
+    "logodds": -3.5975,
+    "iv_parcial": 0.0017
+   },
+   {
+    "faixa": "(10.5, inf]",
+    "n": 70412,
+    "repr_%": 9.4,
+    "event_rate": 0.0219,
+    "woe": 0.3542,
+    "logodds": -3.8011,
+    "iv_parcial": 0.01
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 262400,
+    "repr_%": 35.0,
+    "event_rate": 0.0306,
+    "woe": 0.0093,
+    "logodds": -3.4562,
+    "iv_parcial": 0.0
+   }
+  ],
+  "ba__dias_desde_primeiro": [
+   {
+    "faixa": "(-inf, 271.5]",
+    "n": 76297,
+    "repr_%": 10.2,
+    "event_rate": 0.0428,
+    "woe": -0.3396,
+    "logodds": -3.1073,
+    "iv_parcial": 0.0138
+   },
+   {
+    "faixa": "(271.5, 1014]",
+    "n": 180021,
+    "repr_%": 24.0,
+    "event_rate": 0.0364,
+    "woe": -0.1714,
+    "logodds": -3.2756,
+    "iv_parcial": 0.0077
+   },
+   {
+    "faixa": "(1014, 1280]",
+    "n": 37700,
+    "repr_%": 5.0,
+    "event_rate": 0.0303,
+    "woe": 0.0201,
+    "logodds": -3.467,
+    "iv_parcial": 0.0
+   },
+   {
+    "faixa": "(1280, 2746]",
+    "n": 215598,
+    "repr_%": 28.8,
+    "event_rate": 0.0277,
+    "woe": 0.1096,
+    "logodds": -3.5565,
+    "iv_parcial": 0.0033
+   },
+   {
+    "faixa": "(2746, 4524]",
+    "n": 100269,
+    "repr_%": 13.4,
+    "event_rate": 0.0218,
+    "woe": 0.3549,
+    "logodds": -3.8018,
+    "iv_parcial": 0.0143
+   },
+   {
+    "faixa": "(4524, inf]",
+    "n": 52690,
+    "repr_%": 7.0,
+    "event_rate": 0.021,
+    "woe": 0.3927,
+    "logodds": -3.8396,
+    "iv_parcial": 0.0091
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 86953,
+    "repr_%": 11.6,
+    "event_rate": 0.0332,
+    "woe": -0.0752,
+    "logodds": -3.3717,
+    "iv_parcial": 0.0007
+   }
+  ],
+  "pe__education_927M": [
+   {
+    "faixa": "{P97_36_170}",
+    "n": 218511,
+    "repr_%": 29.2,
+    "event_rate": 0.0387,
+    "woe": -0.2345,
+    "logodds": -3.2125,
+    "iv_parcial": 0.0179
+   },
+   {
+    "faixa": "{P33_146_175}",
+    "n": 137996,
+    "repr_%": 18.4,
+    "event_rate": 0.0218,
+    "woe": 0.3559,
+    "logodds": -3.8028,
+    "iv_parcial": 0.0198
+   },
+   {
+    "faixa": "{P106_81_188, P17_36_170, P157_18_172}",
+    "n": 6515,
+    "repr_%": 0.9,
+    "event_rate": 0.0376,
+    "woe": -0.2047,
+    "logodds": -3.2422,
+    "iv_parcial": 0.0004
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 386506,
+    "repr_%": 51.6,
+    "event_rate": 0.0295,
+    "woe": 0.045,
+    "logodds": -3.4919,
+    "iv_parcial": 0.001
+   }
+  ],
+  "ba__numberofcontrsvalue_358L__media": [
+   {
+    "faixa": "(-inf, 1.167]",
+    "n": 87294,
+    "repr_%": 11.6,
+    "event_rate": 0.0384,
+    "woe": -0.2267,
+    "logodds": -3.2202,
+    "iv_parcial": 0.0067
+   },
+   {
+    "faixa": "(1.167, 2.417]",
+    "n": 77097,
+    "repr_%": 10.3,
+    "event_rate": 0.0359,
+    "woe": -0.1551,
+    "logodds": -3.2918,
+    "iv_parcial": 0.0027
+   },
+   {
+    "faixa": "(2.417, 4.167]",
+    "n": 125168,
+    "repr_%": 16.7,
+    "event_rate": 0.0323,
+    "woe": -0.0464,
+    "logodds": -3.4006,
+    "iv_parcial": 0.0004
+   },
+   {
+    "faixa": "(4.167, 7.583]",
+    "n": 125364,
+    "repr_%": 16.7,
+    "event_rate": 0.0261,
+    "woe": 0.173,
+    "logodds": -3.62,
+    "iv_parcial": 0.0046
+   },
+   {
+    "faixa": "(7.583, 9.167]",
+    "n": 51323,
+    "repr_%": 6.8,
+    "event_rate": 0.0232,
+    "woe": 0.2929,
+    "logodds": -3.7398,
+    "iv_parcial": 0.0051
+   },
+   {
+    "faixa": "(9.167, inf]",
+    "n": 109296,
+    "repr_%": 14.6,
+    "event_rate": 0.0216,
+    "woe": 0.3653,
+    "logodds": -3.8122,
+    "iv_parcial": 0.0165
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 173986,
+    "repr_%": 23.2,
+    "event_rate": 0.0353,
+    "woe": -0.1403,
+    "logodds": -3.3067,
+    "iv_parcial": 0.0049
+   }
+  ],
+  "ba__financialinstitution_591M__n_p150_136_157": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 570120,
+    "repr_%": 76.1,
+    "event_rate": 0.0329,
+    "woe": -0.0665,
+    "logodds": -3.3805,
+    "iv_parcial": 0.0035
+   },
+   {
+    "faixa": "(0.5, inf]",
+    "n": 93758,
+    "repr_%": 12.5,
+    "event_rate": 0.017,
+    "woe": 0.6084,
+    "logodds": -4.0554,
+    "iv_parcial": 0.0352
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 85650,
+    "repr_%": 11.4,
+    "event_rate": 0.0323,
+    "woe": -0.0484,
+    "logodds": -3.3985,
+    "iv_parcial": 0.0003
+   }
+  ],
+  "pe__sex_738L": [
+   {
+    "faixa": "{F}",
+    "n": 467317,
+    "repr_%": 62.3,
+    "event_rate": 0.0263,
+    "woe": 0.166,
+    "logodds": -3.613,
+    "iv_parcial": 0.0159
+   },
+   {
+    "faixa": "{M}",
+    "n": 282211,
+    "repr_%": 37.7,
+    "event_rate": 0.0385,
+    "woe": -0.2284,
+    "logodds": -3.2186,
+    "iv_parcial": 0.0219
+   }
+  ],
+  "ba__dateofcredstart_739D__dias_desde_antigo": [
+   {
+    "faixa": "(-inf, 105.5]",
+    "n": 43054,
+    "repr_%": 5.7,
+    "event_rate": 0.0437,
+    "woe": -0.3621,
+    "logodds": -3.0848,
+    "iv_parcial": 0.009
+   },
+   {
+    "faixa": "(105.5, 271.5]",
+    "n": 90751,
+    "repr_%": 12.1,
+    "event_rate": 0.0377,
+    "woe": -0.206,
+    "logodds": -3.241,
+    "iv_parcial": 0.0057
+   },
+   {
+    "faixa": "(271.5, 1030]",
+    "n": 235506,
+    "repr_%": 31.4,
+    "event_rate": 0.0317,
+    "woe": -0.0292,
+    "logodds": -3.4177,
+    "iv_parcial": 0.0003
+   },
+   {
+    "faixa": "(1030, 1344]",
+    "n": 43459,
+    "repr_%": 5.8,
+    "event_rate": 0.0257,
+    "woe": 0.1872,
+    "logodds": -3.6342,
+    "iv_parcial": 0.0019
+   },
+   {
+    "faixa": "(1344, 2604]",
+    "n": 160629,
+    "repr_%": 21.4,
+    "event_rate": 0.0243,
+    "woe": 0.2445,
+    "logodds": -3.6914,
+    "iv_parcial": 0.0114
+   },
+   {
+    "faixa": "(2604, inf]",
+    "n": 37594,
+    "repr_%": 5.0,
+    "event_rate": 0.0185,
+    "woe": 0.5265,
+    "logodds": -3.9734,
+    "iv_parcial": 0.0109
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 138535,
+    "repr_%": 18.5,
+    "event_rate": 0.0335,
+    "woe": -0.0833,
+    "logodds": -3.3637,
+    "iv_parcial": 0.0013
+   }
+  ],
+  "ba__totalamount_996A__media": [
+   {
+    "faixa": "(-inf, 1.795e+04]",
+    "n": 37712,
+    "repr_%": 5.0,
+    "event_rate": 0.0468,
+    "woe": -0.4331,
+    "logodds": -3.0139,
+    "iv_parcial": 0.0116
+   },
+   {
+    "faixa": "(1.795e+04, 2.995e+04]",
+    "n": 47267,
+    "repr_%": 6.3,
+    "event_rate": 0.0368,
+    "woe": -0.1819,
+    "logodds": -3.265,
+    "iv_parcial": 0.0023
+   },
+   {
+    "faixa": "(2.995e+04, 5.599e+04]",
+    "n": 80214,
+    "repr_%": 10.7,
+    "event_rate": 0.0338,
+    "woe": -0.0936,
+    "logodds": -3.3534,
+    "iv_parcial": 0.001
+   },
+   {
+    "faixa": "(5.599e+04, 1.4e+05]",
+    "n": 119910,
+    "repr_%": 16.0,
+    "event_rate": 0.0317,
+    "woe": -0.028,
+    "logodds": -3.419,
+    "iv_parcial": 0.0001
+   },
+   {
+    "faixa": "(1.4e+05, 2.986e+05]",
+    "n": 64430,
+    "repr_%": 8.6,
+    "event_rate": 0.026,
+    "woe": 0.1758,
+    "logodds": -3.6228,
+    "iv_parcial": 0.0024
+   },
+   {
+    "faixa": "(2.986e+05, inf]",
+    "n": 70886,
+    "repr_%": 9.5,
+    "event_rate": 0.0153,
+    "woe": 0.7152,
+    "logodds": -4.1621,
+    "iv_parcial": 0.0351
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 329109,
+    "repr_%": 43.9,
+    "event_rate": 0.0315,
+    "woe": -0.0196,
+    "logodds": -3.4273,
+    "iv_parcial": 0.0002
+   }
+  ],
+  "st__applications30d_658L": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 674486,
+    "repr_%": 90.0,
+    "event_rate": 0.0289,
+    "woe": 0.0668,
+    "logodds": -3.5137,
+    "iv_parcial": 0.0039
+   },
+   {
+    "faixa": "(0.5, inf]",
+    "n": 75042,
+    "repr_%": 10.0,
+    "event_rate": 0.0483,
+    "woe": -0.4654,
+    "logodds": -2.9815,
+    "iv_parcial": 0.0271
+   }
+  ],
+  "pe__empl_employedtotal_800L": [
+   {
+    "faixa": "{MORE_FIVE}",
+    "n": 214412,
+    "repr_%": 28.6,
+    "event_rate": 0.0316,
+    "woe": -0.0247,
+    "logodds": -3.4222,
+    "iv_parcial": 0.0002
+   },
+   {
+    "faixa": "{MORE_ONE}",
+    "n": 73228,
+    "repr_%": 9.8,
+    "event_rate": 0.0421,
+    "woe": -0.3223,
+    "logodds": -3.1246,
+    "iv_parcial": 0.0118
+   },
+   {
+    "faixa": "{LESS_ONE}",
+    "n": 17376,
+    "repr_%": 2.3,
+    "event_rate": 0.0494,
+    "woe": -0.4893,
+    "logodds": -2.9576,
+    "iv_parcial": 0.007
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 444512,
+    "repr_%": 59.3,
+    "event_rate": 0.0279,
+    "woe": 0.103,
+    "logodds": -3.55,
+    "iv_parcial": 0.006
+   }
+  ],
+  "ap__rejectreason_755M__n_p99_56_166": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 389136,
+    "repr_%": 51.9,
+    "event_rate": 0.0275,
+    "woe": 0.1173,
+    "logodds": -3.5642,
+    "iv_parcial": 0.0068
+   },
+   {
+    "faixa": "(0.5, 1.5]",
+    "n": 149379,
+    "repr_%": 19.9,
+    "event_rate": 0.042,
+    "woe": -0.3205,
+    "logodds": -3.1265,
+    "iv_parcial": 0.0238
+   },
+   {
+    "faixa": "(1.5, inf]",
+    "n": 39447,
+    "repr_%": 5.3,
+    "event_rate": 0.0554,
+    "woe": -0.6106,
+    "logodds": -2.8363,
+    "iv_parcial": 0.0264
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 171566,
+    "repr_%": 22.9,
+    "event_rate": 0.023,
+    "woe": 0.3007,
+    "logodds": -3.7477,
+    "iv_parcial": 0.018
+   }
+  ],
+  "ap__rejectreason_755M__n_p45_84_106": [
+   {
+    "faixa": "(-inf, 0.5]",
+    "n": 537864,
+    "repr_%": 71.8,
+    "event_rate": 0.0293,
+    "woe": 0.0521,
+    "logodds": -3.4991,
+    "iv_parcial": 0.0019
+   },
+   {
+    "faixa": "(0.5, inf]",
+    "n": 40098,
+    "repr_%": 5.3,
+    "event_rate": 0.0848,
+    "woe": -1.0677,
+    "logodds": -2.3793,
+    "iv_parcial": 0.103
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 171566,
+    "repr_%": 22.9,
+    "event_rate": 0.023,
+    "woe": 0.3007,
+    "logodds": -3.7477,
+    "iv_parcial": 0.018
+   }
+  ],
+  "pe__familystate_447L": [
+   {
+    "faixa": "{WIDOWED, MARRIED}",
+    "n": 278593,
+    "repr_%": 37.2,
+    "event_rate": 0.0285,
+    "woe": 0.0827,
+    "logodds": -3.5297,
+    "iv_parcial": 0.0024
+   },
+   {
+    "faixa": "{DIVORCED, SINGLE, LIVING_WITH_PARTNER}",
+    "n": 84429,
+    "repr_%": 11.3,
+    "event_rate": 0.0447,
+    "woe": -0.386,
+    "logodds": -3.0609,
+    "iv_parcial": 0.0202
+   },
+   {
+    "faixa": "(faltante)",
+    "n": 386506,
+    "repr_%": 51.6,
+    "event_rate": 0.0295,
+    "woe": 0.045,
+    "logodds": -3.4919,
+    "iv_parcial": 0.001
+   }
+  ]
+ },
+ "metricas_treino": [
+  {
+   "amostra": "DES",
+   "n": 749528,
+   "auc": 0.802237,
+   "gini": 0.604473,
+   "accuracy_ratio": 0.604473,
+   "ks": 0.46173,
+   "ks_cutoff": 970.44,
+   "accuracy": 0.709402,
+   "f1": 0.137993,
+   "precision": 0.075949,
+   "recall": 0.75374,
+   "brier": 0.028488,
+   "logloss": 0.118958
+  },
+  {
+   "amostra": "OOT",
+   "n": 321234,
+   "auc": 0.797612,
+   "gini": 0.595223,
+   "accuracy_ratio": 0.595223,
+   "ks": 0.449986,
+   "ks_cutoff": 967.95,
+   "accuracy": 0.731093,
+   "f1": 0.141622,
+   "precision": 0.078553,
+   "recall": 0.718492,
+   "brier": 0.028562,
+   "logloss": 0.119605
+  }
+ ],
+ "hosmer_lemeshow_validacao": {
+  "statistic": 456.1397,
+  "p_value": 1.787756399092582e-93,
+  "df": 8.0,
+  "n_groups": 10.0
+ },
+ "ratings": [
+  {
+   "rating": "A",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0016,
+   "event_rate_OOT": 0.0019,
+   "ic_low": 0.0014,
+   "ic_high": 0.002,
+   "status_teste": "alerta"
+  },
+  {
+   "rating": "B",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0033,
+   "event_rate_OOT": 0.0034,
+   "ic_low": 0.0029,
+   "ic_high": 0.0038,
+   "status_teste": "alerta"
+  },
+  {
+   "rating": "C",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0053,
+   "event_rate_OOT": 0.0055,
+   "ic_low": 0.0048,
+   "ic_high": 0.0059,
+   "status_teste": "alerta"
+  },
+  {
+   "rating": "D",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0078,
+   "event_rate_OOT": 0.0072,
+   "ic_low": 0.0072,
+   "ic_high": 0.0085,
+   "status_teste": "alerta"
+  },
+  {
+   "rating": "E",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0109,
+   "event_rate_OOT": 0.0124,
+   "ic_low": 0.0101,
+   "ic_high": 0.0117,
+   "status_teste": "alerta"
+  },
+  {
+   "rating": "F",
+   "n": 68138,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0157,
+   "event_rate_OOT": 0.0166,
+   "ic_low": 0.0148,
+   "ic_high": 0.0166,
+   "status_teste": "atencao"
+  },
+  {
+   "rating": "G",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0212,
+   "event_rate_OOT": 0.0224,
+   "ic_low": 0.0202,
+   "ic_high": 0.0223,
+   "status_teste": "ok"
+  },
+  {
+   "rating": "H",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0298,
+   "event_rate_OOT": 0.03,
+   "ic_low": 0.0286,
+   "ic_high": 0.0311,
+   "status_teste": "ok"
+  },
+  {
+   "rating": "I",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0452,
+   "event_rate_OOT": 0.0442,
+   "ic_low": 0.0436,
+   "ic_high": 0.0467,
+   "status_teste": "alerta"
+  },
+  {
+   "rating": "J",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.0685,
+   "event_rate_OOT": 0.0673,
+   "ic_low": 0.0666,
+   "ic_high": 0.0704,
+   "status_teste": "alerta"
+  },
+  {
+   "rating": "K",
+   "n": 68139,
+   "repr_%": 9.1,
+   "event_rate_DES": 0.1301,
+   "event_rate_OOT": 0.1276,
+   "ic_low": 0.1275,
+   "ic_high": 0.1326,
+   "status_teste": "alerta"
+  }
+ ],
+ "ratings_vizinhos": [
+  {
+   "par": "A × B",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "B × C",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "C × D",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "D × E",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "E × F",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68138,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "F × G",
+   "amostra": "DES",
+   "n_a": 68138,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "G × H",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "H × I",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "I × J",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "J × K",
+   "amostra": "DES",
+   "n_a": 68139,
+   "n_b": 68139,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "A × B",
+   "amostra": "OOT",
+   "n_a": 28954,
+   "n_b": 29160,
+   "teste": "proporções (z)",
+   "p_valor": 0.0004,
+   "veredito": "separa"
+  },
+  {
+   "par": "B × C",
+   "amostra": "OOT",
+   "n_a": 29160,
+   "n_b": 29220,
+   "teste": "proporções (z)",
+   "p_valor": 0.0001,
+   "veredito": "separa"
+  },
+  {
+   "par": "C × D",
+   "amostra": "OOT",
+   "n_a": 29220,
+   "n_b": 29325,
+   "teste": "proporções (z)",
+   "p_valor": 0.0138,
+   "veredito": "separa"
+  },
+  {
+   "par": "D × E",
+   "amostra": "OOT",
+   "n_a": 29325,
+   "n_b": 29067,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "E × F",
+   "amostra": "OOT",
+   "n_a": 29067,
+   "n_b": 29119,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "F × G",
+   "amostra": "OOT",
+   "n_a": 29119,
+   "n_b": 29392,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "G × H",
+   "amostra": "OOT",
+   "n_a": 29392,
+   "n_b": 29044,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "H × I",
+   "amostra": "OOT",
+   "n_a": 29044,
+   "n_b": 29327,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "I × J",
+   "amostra": "OOT",
+   "n_a": 29327,
+   "n_b": 29131,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  },
+  {
+   "par": "J × K",
+   "amostra": "OOT",
+   "n_a": 29131,
+   "n_b": 29495,
+   "teste": "proporções (z)",
+   "p_valor": 0.0,
+   "veredito": "separa"
+  }
+ ],
+ "backtest": [
+  {
+   "safra": "2019-01",
+   "n": 75529,
+   "previsto_medio": 0.0316,
+   "realizado_medio": 0.026,
+   "gap": -0.0056,
+   "ic_low": 0.0249,
+   "ic_high": 0.0271,
+   "p_valor": 0.0,
+   "status": "alerta"
+  },
+  {
+   "safra": "2019-02",
+   "n": 63064,
+   "previsto_medio": 0.0282,
+   "realizado_medio": 0.0274,
+   "gap": -0.0008,
+   "ic_low": 0.0261,
+   "ic_high": 0.0287,
+   "p_valor": 0.212,
+   "status": "ok"
+  },
+  {
+   "safra": "2019-03",
+   "n": 69147,
+   "previsto_medio": 0.0294,
+   "realizado_medio": 0.0268,
+   "gap": -0.0026,
+   "ic_low": 0.0256,
+   "ic_high": 0.028,
+   "p_valor": 0.0,
+   "status": "alerta"
+  },
+  {
+   "safra": "2019-04",
+   "n": 72012,
+   "previsto_medio": 0.0299,
+   "realizado_medio": 0.0295,
+   "gap": -0.0004,
+   "ic_low": 0.0282,
+   "ic_high": 0.0307,
+   "p_valor": 0.5116,
+   "status": "ok"
+  },
+  {
+   "safra": "2019-05",
+   "n": 64594,
+   "previsto_medio": 0.033,
+   "realizado_medio": 0.033,
+   "gap": 0.0,
+   "ic_low": 0.0316,
+   "ic_high": 0.0344,
+   "p_valor": 0.9538,
+   "status": "ok"
+  },
+  {
+   "safra": "2019-06",
+   "n": 94398,
+   "previsto_medio": 0.0295,
+   "realizado_medio": 0.0258,
+   "gap": -0.0037,
+   "ic_low": 0.0248,
+   "ic_high": 0.0268,
+   "p_valor": 0.0,
+   "status": "alerta"
+  },
+  {
+   "safra": "2019-07",
+   "n": 97566,
+   "previsto_medio": 0.0306,
+   "realizado_medio": 0.0275,
+   "gap": -0.0032,
+   "ic_low": 0.0264,
+   "ic_high": 0.0285,
+   "p_valor": 0.0,
+   "status": "alerta"
+  },
+  {
+   "safra": "2019-08",
+   "n": 98741,
+   "previsto_medio": 0.0299,
+   "realizado_medio": 0.0267,
+   "gap": -0.0032,
+   "ic_low": 0.0257,
+   "ic_high": 0.0277,
+   "p_valor": 0.0,
+   "status": "alerta"
+  },
+  {
+   "safra": "2019-09",
+   "n": 98706,
+   "previsto_medio": 0.0315,
+   "realizado_medio": 0.034,
+   "gap": 0.0025,
+   "ic_low": 0.0329,
+   "ic_high": 0.0352,
+   "p_valor": 0.0,
+   "status": "alerta"
+  },
+  {
+   "safra": "2019-10",
+   "n": 95149,
+   "previsto_medio": 0.0317,
+   "realizado_medio": 0.0385,
+   "gap": 0.0068,
+   "ic_low": 0.0373,
+   "ic_high": 0.0397,
+   "p_valor": 0.0,
+   "status": "alerta"
+  },
+  {
+   "safra": "2019-11",
+   "n": 115845,
+   "previsto_medio": 0.0311,
+   "realizado_medio": 0.0357,
+   "gap": 0.0045,
+   "ic_low": 0.0346,
+   "ic_high": 0.0367,
+   "p_valor": 0.0,
+   "status": "alerta"
+  },
+  {
+   "safra": "2019-12",
+   "n": 126011,
+   "previsto_medio": 0.0322,
+   "realizado_medio": 0.0345,
+   "gap": 0.0024,
+   "ic_low": 0.0335,
+   "ic_high": 0.0356,
+   "p_valor": 0.0,
+   "status": "alerta"
+  }
+ ],
+ "psi_rating_safra": [
+  {
+   "safra": "2019-01",
+   "n": 75529,
+   "psi": 0.0656,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-02",
+   "n": 63064,
+   "psi": 0.0035,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-03",
+   "n": 69147,
+   "psi": 0.0012,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-04",
+   "n": 72012,
+   "psi": 0.0009,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-05",
+   "n": 64594,
+   "psi": 0.0033,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-06",
+   "n": 94398,
+   "psi": 0.006,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-07",
+   "n": 97566,
+   "psi": 0.0044,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-08",
+   "n": 98741,
+   "psi": 0.0079,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-09",
+   "n": 98706,
+   "psi": 0.0009,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-10",
+   "n": 95149,
+   "psi": 0.0021,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-11",
+   "n": 115845,
+   "psi": 0.0036,
+   "classificacao": "estável"
+  },
+  {
+   "safra": "2019-12",
+   "n": 126011,
+   "psi": 0.0074,
+   "classificacao": "estável"
+  }
+ ],
+ "arvore": {
+  "metricas": [
+   {
+    "amostra": "DES",
+    "n": 749528,
+    "taxa_default": 0.0309,
+    "KS": 0.334756,
+    "AUC": 0.717508,
+    "Gini": 0.435017,
+    "Acuracia": 0.668249,
+    "F1": 0.110309
+   },
+   {
+    "amostra": "OOT",
+    "n": 321234,
+    "taxa_default": 0.0309,
+    "KS": 0.31587,
+    "AUC": 0.706925,
+    "Gini": 0.41385,
+    "Acuracia": 0.677649,
+    "F1": 0.108741
+   }
+  ],
+  "psi_safra": [
+   {
+    "safra": "2019-01",
+    "n": 75529,
+    "psi": 0.0848,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-02",
+    "n": 63064,
+    "psi": 0.0093,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-03",
+    "n": 69147,
+    "psi": 0.0283,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-04",
+    "n": 72012,
+    "psi": 0.0114,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-05",
+    "n": 64594,
+    "psi": 0.011,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-06",
+    "n": 94398,
+    "psi": 0.0033,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-07",
+    "n": 97566,
+    "psi": 0.0051,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-08",
+    "n": 98741,
+    "psi": 0.0036,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-09",
+    "n": 98706,
+    "psi": 0.0039,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-10",
+    "n": 95149,
+    "psi": 0.005,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-11",
+    "n": 115845,
+    "psi": 0.0166,
+    "classificacao": "estável"
+   },
+   {
+    "safra": "2019-12",
+    "n": 126011,
+    "psi": 0.0166,
+    "classificacao": "estável"
+   }
+  ]
+ },
+ "holdout": [
+  {
+   "modelo": "V3 · scorecard WoE (Yggdrasil)",
+   "n": 455897,
+   "maus": 14946,
+   "auc": 0.806295,
+   "gini": 0.612589,
+   "ks": 0.469364,
+   "auc_ic": [
+    0.803317,
+    0.809554
+   ],
+   "ks_ic": [
+    0.46343,
+    0.476655
+   ]
+  },
+  {
+   "modelo": "V2 · scorecard (@champion)",
+   "n": 455897,
+   "maus": 14946,
+   "auc": 0.801511,
+   "gini": 0.603023,
+   "ks": 0.457463,
+   "auc_ic": [
+    0.797903,
+    0.805147
+   ],
+   "ks_ic": [
+    0.450894,
+    0.465252
+   ]
+  },
+  {
+   "modelo": "V2 · XGBoost monotônico (@challenger)",
+   "n": 455897,
+   "maus": 14946,
+   "auc": 0.808349,
+   "gini": 0.616698,
+   "ks": 0.46851,
+   "auc_ic": [
+    0.805112,
+    0.811929
+   ],
+   "ks_ic": [
+    0.462581,
+    0.475235
+   ]
+  },
+  {
+   "modelo": "V2 · XGBoost sem restrição",
+   "n": 455897,
+   "maus": 14946,
+   "auc": 0.813257,
+   "gini": 0.626514,
+   "ks": 0.476698,
+   "auc_ic": [
+    0.810027,
+    0.817016
+   ],
+   "ks_ic": [
+    0.471158,
+    0.48449
+   ]
+  },
+  {
+   "modelo": "V2 · LightGBM monotônico",
+   "n": 455897,
+   "maus": 14946,
+   "auc": 0.80867,
+   "gini": 0.61734,
+   "ks": 0.467955,
+   "auc_ic": [
+    0.805481,
+    0.812065
+   ],
+   "ks_ic": [
+    0.462528,
+    0.475877
+   ]
+  },
+  {
+   "modelo": "V2 · CatBoost",
+   "n": 455897,
+   "maus": 14946,
+   "auc": 0.799194,
+   "gini": 0.598387,
+   "ks": 0.453251,
+   "auc_ic": [
+    0.795789,
+    0.802822
+   ],
+   "ks_ic": [
+    0.445833,
+    0.460675
+   ]
+  },
+  {
+   "modelo": "V2 · EBM",
+   "n": 455897,
+   "maus": 14946,
+   "auc": 0.79441,
+   "gini": 0.58882,
+   "ks": 0.449312,
+   "auc_ic": [
+    0.791397,
+    0.798153
+   ],
+   "ks_ic": [
+    0.442733,
+    0.457001
+   ]
+  }
+ ],
+ "holdout_periodo": [
+  {
+   "modelo": "V3 · scorecard WoE (Yggdrasil)",
+   "periodo": "OOT_A",
+   "auc": 0.792908,
+   "gini": 0.585816,
+   "accuracy_ratio": 0.585816,
+   "ks": 0.443749,
+   "ks_cutoff": -965.884006,
+   "accuracy": 0.713833,
+   "f1": 0.183946,
+   "precision": 0.105217,
+   "recall": 0.730695,
+   "brier": NaN,
+   "logloss": 1.52452
+  },
+  {
+   "modelo": "V2 · scorecard (@champion)",
+   "periodo": "OOT_A",
+   "auc": 0.786386,
+   "gini": 0.572772,
+   "accuracy_ratio": 0.572772,
+   "ks": 0.427616,
+   "ks_cutoff": 0.027327,
+   "accuracy": 0.66205,
+   "f1": 0.167561,
+   "precision": 0.094001,
+   "recall": 0.770577,
+   "brier": 0.03995,
+   "logloss": 0.158976
+  },
+  {
+   "modelo": "V2 · XGBoost monotônico (@challenger)",
+   "periodo": "OOT_A",
+   "auc": 0.800066,
+   "gini": 0.600131,
+   "accuracy_ratio": 0.600131,
+   "ks": 0.45171,
+   "ks_cutoff": 0.030772,
+   "accuracy": 0.708642,
+   "f1": 0.184105,
+   "precision": 0.105035,
+   "recall": 0.744735,
+   "brier": 0.039582,
+   "logloss": 0.156173
+  },
+  {
+   "modelo": "V2 · XGBoost sem restrição",
+   "periodo": "OOT_A",
+   "auc": 0.805975,
+   "gini": 0.61195,
+   "accuracy_ratio": 0.61195,
+   "ks": 0.460435,
+   "ks_cutoff": 0.030352,
+   "accuracy": 0.698986,
+   "f1": 0.183139,
+   "precision": 0.10403,
+   "recall": 0.764472,
+   "brier": 0.039224,
+   "logloss": 0.154207
+  },
+  {
+   "modelo": "V2 · LightGBM monotônico",
+   "periodo": "OOT_A",
+   "auc": 0.800167,
+   "gini": 0.600334,
+   "accuracy_ratio": 0.600334,
+   "ks": 0.451259,
+   "ks_cutoff": 0.02681,
+   "accuracy": 0.672963,
+   "f1": 0.174554,
+   "precision": 0.098219,
+   "recall": 0.783396,
+   "brier": 0.039474,
+   "logloss": 0.155894
+  },
+  {
+   "modelo": "V2 · CatBoost",
+   "periodo": "OOT_A",
+   "auc": 0.794214,
+   "gini": 0.588428,
+   "accuracy_ratio": 0.588428,
+   "ks": 0.441037,
+   "ks_cutoff": 0.03511,
+   "accuracy": 0.717641,
+   "f1": 0.184509,
+   "precision": 0.105733,
+   "recall": 0.723675,
+   "brier": 0.039559,
+   "logloss": 0.156503
+  },
+  {
+   "modelo": "V2 · EBM",
+   "periodo": "OOT_A",
+   "auc": 0.78771,
+   "gini": 0.575421,
+   "accuracy_ratio": 0.575421,
+   "ks": 0.434121,
+   "ks_cutoff": 0.030616,
+   "accuracy": 0.70129,
+   "f1": 0.178326,
+   "precision": 0.101485,
+   "recall": 0.734358,
+   "brier": 0.039942,
+   "logloss": 0.158841
+  },
+  {
+   "modelo": "V3 · scorecard WoE (Yggdrasil)",
+   "periodo": "OOT_B",
+   "auc": 0.821915,
+   "gini": 0.643831,
+   "accuracy_ratio": 0.643831,
+   "ks": 0.502519,
+   "ks_cutoff": -965.310771,
+   "accuracy": 0.750922,
+   "f1": 0.116933,
+   "precision": 0.063398,
+   "recall": 0.751612,
+   "brier": NaN,
+   "logloss": 0.757816
+  },
+  {
+   "modelo": "V2 · scorecard (@champion)",
+   "periodo": "OOT_B",
+   "auc": 0.817589,
+   "gini": 0.635178,
+   "accuracy_ratio": 0.635178,
+   "ks": 0.491395,
+   "ks_cutoff": 0.028843,
+   "accuracy": 0.721357,
+   "f1": 0.108294,
+   "precision": 0.058236,
+   "recall": 0.771155,
+   "brier": 0.02064,
+   "logloss": 0.091284
+  },
+  {
+   "modelo": "V2 · XGBoost monotônico (@challenger)",
+   "periodo": "OOT_B",
+   "auc": 0.825044,
+   "gini": 0.650089,
+   "accuracy_ratio": 0.650089,
+   "ks": 0.499018,
+   "ks_cutoff": 0.030746,
+   "accuracy": 0.71237,
+   "f1": 0.107361,
+   "precision": 0.057603,
+   "recall": 0.788353,
+   "brier": 0.020891,
+   "logloss": 0.091616
+  },
+  {
+   "modelo": "V2 · XGBoost sem restrição",
+   "periodo": "OOT_B",
+   "auc": 0.826854,
+   "gini": 0.653708,
+   "accuracy_ratio": 0.653708,
+   "ks": 0.509431,
+   "ks_cutoff": 0.036361,
+   "accuracy": 0.747406,
+   "f1": 0.116952,
+   "precision": 0.063334,
+   "recall": 0.762361,
+   "brier": 0.020626,
+   "logloss": 0.090928
+  },
+  {
+   "modelo": "V2 · LightGBM monotônico",
+   "periodo": "OOT_B",
+   "auc": 0.825641,
+   "gini": 0.651283,
+   "accuracy_ratio": 0.651283,
+   "ks": 0.501585,
+   "ks_cutoff": 0.032871,
+   "accuracy": 0.725718,
+   "f1": 0.110569,
+   "precision": 0.059519,
+   "recall": 0.777018,
+   "brier": 0.020778,
+   "logloss": 0.091289
+  },
+  {
+   "modelo": "V2 · CatBoost",
+   "periodo": "OOT_B",
+   "auc": 0.823059,
+   "gini": 0.646119,
+   "accuracy_ratio": 0.646119,
+   "ks": 0.500225,
+   "ks_cutoff": 0.04068,
+   "accuracy": 0.728685,
+   "f1": 0.111069,
+   "precision": 0.059836,
+   "recall": 0.772523,
+   "brier": 0.02082,
+   "logloss": 0.094045
+  },
+  {
+   "modelo": "V2 · EBM",
+   "periodo": "OOT_B",
+   "auc": 0.815921,
+   "gini": 0.631842,
+   "accuracy_ratio": 0.631842,
+   "ks": 0.49194,
+   "ks_cutoff": 0.032564,
+   "accuracy": 0.703953,
+   "f1": 0.104814,
+   "precision": 0.056131,
+   "recall": 0.789916,
+   "brier": 0.021064,
+   "logloss": 0.093998
+  }
+ ],
+ "calibracao_holdout": {
+  "V3 · scorecard WoE (Yggdrasil)": {
+   "pd_media": 0.03352850211122249,
+   "taxa_maus": 0.032783720884322555,
+   "slope": 1.0292976834511531,
+   "intercepto": 0.05697909537995399,
+   "hl_estatistica": 28.964909813743766,
+   "hl_p_valor": 0.00032162563555326873
+  },
+  "V2 · scorecard (@champion)": {
+   "pd_media": 0.03208587113736962,
+   "taxa_maus": 0.032783720884322555,
+   "slope": 0.987566245836534,
+   "intercepto": -0.0120049967017532,
+   "hl_estatistica": 210.21089545691297,
+   "hl_p_valor": 0.0
+  },
+  "V2 · XGBoost monotônico (@challenger)": {
+   "pd_media": 0.03524633154652465,
+   "taxa_maus": 0.032783720884322555,
+   "slope": 0.8891963138140032,
+   "intercepto": -0.37956439445559625,
+   "hl_estatistica": 262.28420304740195,
+   "hl_p_valor": 0.0
+  },
+  "V2 · XGBoost sem restrição": {
+   "pd_media": 0.034631722988191095,
+   "taxa_maus": 0.032783720884322555,
+   "slope": 0.9608478024135598,
+   "intercepto": -0.1669543785369446,
+   "hl_estatistica": 90.60776431428177,
+   "hl_p_valor": 3.3306690738754696e-16
+  },
+  "V2 · LightGBM monotônico": {
+   "pd_media": 0.03496058019290125,
+   "taxa_maus": 0.032783720884322555,
+   "slope": 0.9010486480492641,
+   "intercepto": -0.3374638371214116,
+   "hl_estatistica": 199.0391577776228,
+   "hl_p_valor": 0.0
+  },
+  "V2 · CatBoost": {
+   "pd_media": 0.03791027436933852,
+   "taxa_maus": 0.032783720884322555,
+   "slope": 1.0403981055420202,
+   "intercepto": -0.05168156352408871,
+   "hl_estatistica": 481.31177556611624,
+   "hl_p_valor": 0.0
+  },
+  "V2 · EBM": {
+   "pd_media": 0.035976987423030495,
+   "taxa_maus": 0.032783720884322555,
+   "slope": 0.948978323840143,
+   "intercepto": -0.24231968567192466,
+   "hl_estatistica": 394.63841764343624,
+   "hl_p_valor": 0.0
+  }
+ },
+ "comparacao_v2": [
+  {
+   "v3": "V3 · scorecard WoE (Yggdrasil)",
+   "contra": "V2 · scorecard (@champion)",
+   "dif_gini": 0.009566537204652947,
+   "dif_inf": 0.007092066198970348,
+   "dif_sup": 0.012428295824087844,
+   "significativa": true
+  },
+  {
+   "v3": "V3 · scorecard WoE (Yggdrasil)",
+   "contra": "V2 · XGBoost monotônico (@challenger)",
+   "dif_gini": -0.004108221748351681,
+   "dif_inf": -0.008331435923625573,
+   "dif_sup": 0.00034358496466904904,
+   "significativa": false
+  },
+  {
+   "v3": "V3 · scorecard WoE (Yggdrasil)",
+   "contra": "V2 · XGBoost sem restrição",
+   "dif_gini": -0.013924965249653365,
+   "dif_inf": -0.019283055126635425,
+   "dif_sup": -0.00888057462597298,
+   "significativa": true
+  },
+  {
+   "v3": "V3 · scorecard WoE (Yggdrasil)",
+   "contra": "V2 · LightGBM monotônico",
+   "dif_gini": -0.0047510424444006105,
+   "dif_inf": -0.009323178059986743,
+   "dif_sup": -4.340083285810318e-05,
+   "significativa": true
+  },
+  {
+   "v3": "V3 · scorecard WoE (Yggdrasil)",
+   "contra": "V2 · CatBoost",
+   "dif_gini": 0.01420231869118882,
+   "dif_inf": 0.009470257482597288,
+   "dif_sup": 0.018931875399329296,
+   "significativa": true
+  },
+  {
+   "v3": "V3 · scorecard WoE (Yggdrasil)",
+   "contra": "V2 · EBM",
+   "dif_gini": 0.02376979422275105,
+   "dif_inf": 0.01878804770720117,
+   "dif_sup": 0.02871749210540186,
+   "significativa": true
+  }
+ ],
+ "confiabilidade_holdout": [
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.00064,
+    "length": 0.00271,
+    "mid": 0.001995,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.00335
+   },
+   "n": 69710,
+   "p_medio": 0.0026057972,
+   "taxa_observada": 0.0027973031,
+   "ic_inf": 0.0024255558,
+   "ic_sup": 0.0032103265,
+   "calibrado": true
+  },
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.00335,
+    "length": 0.00199,
+    "mid": 0.004345,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.00534
+   },
+   "n": 41800,
+   "p_medio": 0.005342,
+   "taxa_observada": 0.0046172249,
+   "ic_inf": 0.0040010979,
+   "ic_sup": 0.0053019351,
+   "calibrado": false
+  },
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.00534,
+    "length": 0.00247,
+    "mid": 0.006575,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.00781
+   },
+   "n": 42766,
+   "p_medio": 0.007808,
+   "taxa_observada": 0.0069681523,
+   "ic_inf": 0.0062127286,
+   "ic_sup": 0.0077902977,
+   "calibrado": false
+  },
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.00781,
+    "length": 0.00309,
+    "mid": 0.009355,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.0109
+   },
+   "n": 42741,
+   "p_medio": 0.01086,
+   "taxa_observada": 0.0100372008,
+   "ic_inf": 0.0091250339,
+   "ic_sup": 0.0110157161,
+   "calibrado": true
+  },
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.0109,
+    "length": 0.0048,
+    "mid": 0.0133,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.0157
+   },
+   "n": 41991,
+   "p_medio": 0.015689,
+   "taxa_observada": 0.0140506299,
+   "ic_inf": 0.0129580984,
+   "ic_sup": 0.0152101436,
+   "calibrado": false
+  },
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.0157,
+    "length": 0.0055,
+    "mid": 0.01845,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.0212
+   },
+   "n": 41504,
+   "p_medio": 0.021221,
+   "taxa_observada": 0.0208172706,
+   "ic_inf": 0.0194769242,
+   "ic_sup": 0.0222244432,
+   "calibrado": true
+  },
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.0212,
+    "length": 0.0086,
+    "mid": 0.0255,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.0298
+   },
+   "n": 41068,
+   "p_medio": 0.029836,
+   "taxa_observada": 0.0292198305,
+   "ic_inf": 0.0276239491,
+   "ic_sup": 0.0308820643,
+   "calibrado": true
+  },
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.0298,
+    "length": 0.0387,
+    "mid": 0.04915,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.0685
+   },
+   "n": 84298,
+   "p_medio": 0.0570865795,
+   "taxa_observada": 0.0547343946,
+   "ic_inf": 0.0532141704,
+   "ic_sup": 0.0562851937,
+   "calibrado": false
+  },
+  {
+   "faixa": {
+    "closed": "right",
+    "closed_left": false,
+    "closed_right": true,
+    "is_empty": false,
+    "left": 0.0685,
+    "length": 0.0615,
+    "mid": 0.09925,
+    "open_left": true,
+    "open_right": false,
+    "right": 0.13
+   },
+   "n": 50019,
+   "p_medio": 0.130058,
+   "taxa_observada": 0.1312101401,
+   "ic_inf": 0.1282726636,
+   "ic_sup": 0.1341902945,
+   "calibrado": true
+  }
+ ],
+ "degradacao_validacao_holdout": {
+  "metric": "auc",
+  "valor_ref": 0.797612,
+  "ic_low_ref": 0.793068,
+  "ic_high_ref": 0.801502,
+  "valor_cmp": 0.806295,
+  "ic_low_cmp": 0.803317,
+  "ic_high_cmp": 0.809554,
+  "shift_abs": 0.008683,
+  "flag": "ok",
+  "significancia": "dentro_do_ruido"
+ },
+ "ratings_holdout": [
+  {
+   "rating_v3_scorecard": "A",
+   "n": 30317,
+   "maus": 51,
+   "pd_media": 0.001644
+  },
+  {
+   "rating_v3_scorecard": "B",
+   "n": 39393,
+   "maus": 144,
+   "pd_media": 0.003346
+  },
+  {
+   "rating_v3_scorecard": "C",
+   "n": 41800,
+   "maus": 193,
+   "pd_media": 0.005342
+  },
+  {
+   "rating_v3_scorecard": "D",
+   "n": 42766,
+   "maus": 298,
+   "pd_media": 0.007808
+  },
+  {
+   "rating_v3_scorecard": "E",
+   "n": 42741,
+   "maus": 429,
+   "pd_media": 0.01086
+  },
+  {
+   "rating_v3_scorecard": "F",
+   "n": 41991,
+   "maus": 590,
+   "pd_media": 0.015689
+  },
+  {
+   "rating_v3_scorecard": "G",
+   "n": 41504,
+   "maus": 864,
+   "pd_media": 0.021221
+  },
+  {
+   "rating_v3_scorecard": "H",
+   "n": 41068,
+   "maus": 1200,
+   "pd_media": 0.029836
+  },
+  {
+   "rating_v3_scorecard": "I",
+   "n": 41204,
+   "maus": 1756,
+   "pd_media": 0.045158
+  },
+  {
+   "rating_v3_scorecard": "J",
+   "n": 43094,
+   "maus": 2858,
+   "pd_media": 0.068492
+  },
+  {
+   "rating_v3_scorecard": "K",
+   "n": 50019,
+   "maus": 6563,
+   "pd_media": 0.130058
+  }
+ ],
+ "motivos_holdout": {
+  "pe__sex_738L (+)": 68407,
+  "st__pmtnum_254L (+)": 57898,
+  "ba__dpdmax_139P__max (+)": 55418,
+  "ba__dpdmax_139P__max (-)": 54605,
+  "pe__incometype_1044T (-)": 32755,
+  "ba__financialinstitution_591M__n_p150_136_157 (-)": 32146,
+  "st__avgdpdtolclosure24_3658938P (+)": 29110,
+  "st__mobilephncnt_593L (+)": 22497,
+  "st__numinstpaidearly3d_3546850L (+)": 18244,
+  "fac__valor_fiscal_A__soma (-)": 14401,
+  "pe__birth_259D__dias_desde (+)": 13513,
+  "cb__days120_123L (+)": 13386,
+  "st__numinstpaidearly3d_3546850L (-)": 13363,
+  "fac__valor_fiscal_A__soma (+)": 7315,
+  "pe__incometype_1044T (+)": 4486
+ },
+ "sql": {
+  "diferenca_max_score": 4.547473508864641e-13,
+  "rating_igual": 1.0,
+  "erro": null,
+  "linhas_testadas": 20000
+ },
+ "mlflow": {
+  "run_id": "d5103225ebd247f791710d383037b143",
+  "artefatos": [
+   "modelo",
+   "regua",
+   "relatorio",
+   "shap"
+  ],
+  "erro_log": null
+ }
+}
