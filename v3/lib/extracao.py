@@ -12,6 +12,7 @@ no PATH ou na cópia que vem com a extensão do VS Code.
 from __future__ import annotations
 
 import glob
+import http.client
 import io
 import json
 import os
@@ -103,6 +104,65 @@ def extrai(sql: str, cache: str | Path | None = None) -> pl.DataFrame:
         Path(cache).parent.mkdir(parents=True, exist_ok=True)
         df.write_parquet(cache)
     return df
+
+
+def _baixa_bloco(sid: str, link: dict, tentativas: int = 5) -> pa.Table:
+    """Baixa um bloco Arrow; em falha de rede (leitura incompleta, link expirado) pede um link novo e tenta de novo."""
+    for t in range(tentativas):
+        try:
+            with urllib.request.urlopen(link["external_link"], timeout=300) as resp:
+                return ipc.open_stream(io.BytesIO(resp.read())).read_all()
+        except (OSError, ValueError, http.client.HTTPException) as erro:   # IncompleteRead, timeout, 403 de link expirado
+            if t == tentativas - 1:
+                raise
+            time.sleep(5 * (t + 1))
+            novo = _api("get", f"/api/2.0/sql/statements/{sid}/result/chunks/{link['chunk_index']}").get("external_links") or []
+            link = {**link, **(novo[0] if novo else {})}
+            print(f"bloco {link['chunk_index']}: nova tentativa ({type(erro).__name__})", flush=True)
+
+
+def grava_statement(sql: str, pasta: Path, inicio: int = 0) -> int:
+    """Executa `sql` e grava cada bloco Arrow como `parte_<n>.parquet` a partir do número `inicio`; devolve o próximo número.
+
+    Cada arquivo só aparece depois de escrito por inteiro, então uma interrupção deixa blocos completos (para retomar)."""
+    sid, r = _executar(sql, "EXTERNAL_LINKS", "ARROW_STREAM")
+    links, k = list(r["result"].get("external_links") or []), inicio
+    while links:
+        link = links.pop(0)
+        tabela = _baixa_bloco(sid, link)
+        tmp = pasta / f"parte_{k:05d}.parquet.tmp"
+        pl.from_arrow(tabela).write_parquet(tmp)
+        tmp.replace(pasta / f"parte_{k:05d}.parquet")
+        k += 1
+        if link.get("next_chunk_index") is not None:
+            links += _api("get", f"/api/2.0/sql/statements/{sid}/result/chunks/{link['next_chunk_index']}").get("external_links") or []
+    return k
+
+
+def extrai_para_parquet(sql: str, pasta: str | Path) -> Path:
+    """Extração grande: grava cada bloco Arrow como um parquet em `pasta` (sem juntar a base na memória) e devolve a pasta.
+
+    Se a pasta já tem um `_SUCCESS`, não consulta de novo (o notebook continua reproduzível offline). Leia com
+    `pl.scan_parquet(pasta / "*.parquet")`.
+    """
+    pasta = Path(pasta)
+    if (pasta / "_SUCCESS").exists():
+        return pasta
+    pasta.mkdir(parents=True, exist_ok=True)
+    for antigo in pasta.glob("parte_*.parquet"):          # extração interrompida: recomeça do zero
+        antigo.unlink()
+    sid, r = _executar(sql, "EXTERNAL_LINKS", "ARROW_STREAM")
+    links, k = list(r["result"].get("external_links") or []), 0
+    while links:
+        link = links.pop(0)
+        tabela = _baixa_bloco(sid, link)
+        pl.from_arrow(tabela).write_parquet(pasta / f"parte_{k:05d}.parquet")
+        k += 1
+        if link.get("next_chunk_index") is not None:
+            links += _api("get", f"/api/2.0/sql/statements/{sid}/result/chunks/{link['next_chunk_index']}").get("external_links") or []
+    (pasta / "_SUCCESS").write_text(json.dumps({"statement_id": sid, "partes": k, "linhas": r["manifest"].get("total_row_count")}),
+                                    encoding="utf-8")
+    return pasta
 
 
 def consultar(sql: str) -> list[dict]:

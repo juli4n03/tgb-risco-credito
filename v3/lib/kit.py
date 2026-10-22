@@ -25,6 +25,10 @@ PIP_DATA_PROFILER = ("data-profiler @ git+https://github.com/juli4n03/claude-age
                      f"{KIT_COMMIT}#subdirectory=claude/skills/data-profiler/pacote")
 YGGDRASIL_VERSAO = "0.0.22"
 
+# Dados da V3 ficam fora do git, no Drive (regra do projeto: código local + GitHub, dados em G:\Meu Drive\Projetos\<Projeto>).
+_DRIVE = Path("G:/Meu Drive/Projetos/TCC_Risco_Credito/dados/v3")
+DIR_DADOS = Path(os.environ.get("TGB_V3_DADOS") or (_DRIVE if _DRIVE.parent.exists() else Path(__file__).resolve().parents[1] / "dados"))
+
 
 def confere() -> dict:
     """Confere clone, commit e versões; devolve o que encontrou (vai para os relatórios)."""
