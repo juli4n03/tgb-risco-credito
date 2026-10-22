@@ -41,6 +41,7 @@ sys.path.insert(0, str(RAIZ / "v2" / "Projeto_V2" / "pipeline"))
 from v3.lib import kit
 
 VERSOES = kit.confere()
+import data_profiler as dp
 import mlflow
 import tcc_metricas as tm                         # bootstrap pareado e Hosmer-Lemeshow da V2 (testados)
 import yggdrasil
@@ -61,6 +62,9 @@ AMOSTRA_SKILL = {"DES": "DES", "OOS": "OOT", "OOT": "HOLDOUT"}   # particao da V
 PDS_V2 = {"pd_scorecard": "V2 · scorecard (@champion)", "pd_xgboost_mono": "V2 · XGBoost monotônico (@challenger)",
           "pd_xgboost": "V2 · XGBoost sem restrição", "pd_lightgbm_mono": "V2 · LightGBM monotônico"}
 ETAPAS_BOOSTING = ["missing", "constante", "categoricas", "iv", "psi"]   # sem monotonia/correlação: são exigências do scorecard
+# Scorecard de comitê: o default da skill + VIF (exclui > VIF_MAX) + backward por parcimônia; depois, sinal e p-valor
+ETAPAS_REDUNDANCIA = ["vif", "backward"]   # exigem um modelo ajustado: rodam numa 2ª seleção, sobre as variáveis do 1º ajuste
+VIF_MAX, P_MAX = 5.0, 0.05
 
 N_TRIALS = 6 if ENSAIO else 40
 CV = 3 if ENSAIO else 4
@@ -118,24 +122,65 @@ SEM_COBERTURA = sorted(c for c in VARIAVEIS if cobertura_safra[c].min() == 0)
 VARIAVEIS = [c for c in VARIAVEIS if c not in SEM_COBERTURA]
 COLS_SEG = ["case_id", "date_decision", "safra", "target", "amostra"] + VARIAVEIS
 y_h = df_holdout["target"].to_numpy()
+
+# Categóricas nos boostings entram em WoE (skill data-profiler: cortes ajustados só em DES e reaplicados com aplicar_woe).
+# Com one-hot, uma categoria ausente nas safras da 1ª dobra temporal encolhe o desenho e desalinha o vetor posicional de
+# monotonicidade do Yggdrasil (mesmo "[Fatal] monotone_constraints.size()" do LightGBM; no XGBoost a dobra cai calada).
+CATEGORICAS = [c for c in VARIAVEIS if df_base[c].dtype == object or str(df_base[c].dtype) in ("string", "category")]
+pp_cat = dp.poder_preditivo(pl.from_pandas(df_treino.loc[df_treino["amostra"] == "DES", CATEGORICAS + ["target"]]), "target",
+                            colunas=CATEGORICAS, config=dp.PoderPreditivoConfig(seed=SEMENTE))
+df_woe_cat = pp_cat.aplicar_woe(pl.from_pandas(df_base[CATEGORICAS]), colunas=CATEGORICAS).to_pandas()
+for c in CATEGORICAS:
+    df_base[f"{c}_woe"] = df_woe_cat[f"{c}_woe"].to_numpy()
+df_treino = df_base.loc[df_treino.index]
+df_holdout = df_base.loc[df_holdout.index]
+VARIAVEIS_BOOST = [c for c in VARIAVEIS if c not in CATEGORICAS] + [f"{c}_woe" for c in CATEGORICAS]
+COLS_BOOST = ["case_id", "date_decision", "safra", "target", "amostra"] + VARIAVEIS_BOOST
 tempos["extracao_min"] = round((time.time() - inicio) / 60, 1)
 
 # 4.1 Scorecard WoE: seleção completa da skill (missing → constante → categóricas → iv → psi → monotonia → correlação)
 t0 = time.time()
 seg_sc = ModelSegmenter(df_treino[COLS_SEG], target="target", sample_col="amostra", ref_sample="DES", date_col="date_decision",
                         features=VARIAVEIS, random_state=SEMENTE, verbose=False)
-selecao_sc = seg_sc.select_features()
+selecao_base_sc = seg_sc.select_features()                       # default da skill
 seg_sc.fit(algorithm="logistica", transform="woe")
+selecao_sc = seg_sc.select_features(steps=ETAPAS_REDUNDANCIA, features=list(seg_sc.model_features),
+                                    vif_exclui=True, max_vif=VIF_MAX, backward_criterion="parsimony")
+seg_sc.fit(algorithm="logistica", transform="woe", features=list(selecao_sc.selecionadas) + list(selecao_sc.revisar))
+# WoE = ln(%bons/%maus): todo coeficiente precisa ser NEGATIVO; positivo = sinal invertido pela colinearidade.
+# Sai primeiro a de maior coeficiente positivo, depois a de maior p-valor acima de P_MAX; reajusta a cada passo.
+removidas_sinal_p = []
+while True:
+    coefs = seg_sc.model_coefficients(use_labels=False)
+    por_var = coefs.groupby("variavel").agg(coef=("coef", "max"), p_valor=("p_valor", "max"))
+    if (por_var["coef"] > 0).any():
+        pior, motivo = por_var["coef"].idxmax(), "coeficiente positivo"
+    elif (por_var["p_valor"] > P_MAX).any():
+        pior, motivo = por_var["p_valor"].idxmax(), f"p-valor > {P_MAX}"
+    else:
+        break
+    removidas_sinal_p.append({"variavel": pior, "motivo": motivo, "coef": float(por_var.loc[pior, "coef"]),
+                              "p_valor": float(por_var.loc[pior, "p_valor"])})
+    seg_sc.fit(algorithm="logistica", transform="woe", features=[f for f in seg_sc.model_features if f != pior])
 seg_sc.build_ratings(method="quantil", n_ratings="auto")
 tempos["scorecard_min"] = round((time.time() - t0) / 60, 1)
 
 # 4.2 Boostings monotônicos: seleção sem as etapas de scorecard, tuning em CV temporal com penalidade de estabilidade
-segs_boost, selecoes_boost = {}, {}
+segs_boost, selecoes_boost, alinhamento_dobras = {}, {}, {}
 for algoritmo in ("lightgbm", "xgboost"):
     t0 = time.time()
-    seg = ModelSegmenter(df_treino[COLS_SEG], target="target", sample_col="amostra", ref_sample="DES", date_col="date_decision",
-                         features=VARIAVEIS, random_state=SEMENTE, verbose=False)
+    seg = ModelSegmenter(df_treino[COLS_BOOST], target="target", sample_col="amostra", ref_sample="DES", date_col="date_decision",
+                         features=VARIAVEIS_BOOST, random_state=SEMENTE, verbose=False)
     selecoes_boost[algoritmo] = seg.select_features(steps=ETAPAS_BOOSTING)
+    # mesmas dobras temporais do tune_optuna: o desenho de cada dobra precisa ter o tamanho do vetor de monotonicidade
+    feats = list(selecoes_boost[algoritmo].selecionadas) + list(selecoes_boost[algoritmo].revisar)
+    base_fit = df_treino[COLS_BOOST]
+    largura = lambda X: len(seg._build_raw_preprocessor(feats).fit(X[feats]).get_feature_names_out())  # noqa: E731
+    safras = np.sort(base_fit["date_decision"].dropna().unique())
+    grupos = [g for g in np.array_split(safras, CV) if len(g)]
+    alinhamento_dobras[algoritmo] = {"total": largura(base_fit),
+                                     "dobras": [largura(base_fit[base_fit["date_decision"].isin(np.concatenate(grupos[:i]))])
+                                                for i in range(1, len(grupos))]}
     seg.tune_optuna(algorithm=algoritmo, n_trials=N_TRIALS, transform="raw", cv=CV, time_aware=True,
                     stability_penalty=PENALIDADE_ESTABILIDADE, monotone="auto", random_state=SEMENTE)
     seg.build_ratings(method="quantil", n_ratings="auto")
@@ -144,7 +189,7 @@ for algoritmo in ("lightgbm", "xgboost"):
 
 # 4.3 Árvore de segmentação: régua de política com as variáveis do scorecard
 t0 = time.time()
-vars_sc = list(selecao_sc.selecionadas)
+vars_sc = list(seg_sc.model_features)
 arvore = TreeSegmenter(df_treino[COLS_SEG], target="target", sample_col="amostra", ref_sample="DES", date_col="date_decision",
                        min_leaf_rows=max(500, int(0.01 * (df_treino["amostra"] == "DES").sum())), verbose=False)
 arvore.fit_auto(features=vars_sc, max_depth=3, min_iv=0.02, verbose=False)
@@ -152,9 +197,10 @@ tempos["arvore_min"] = round((time.time() - t0) / 60, 1)
 
 # 4.4 Holdout: pontuação com motivos, discriminação com IC, calibração, comparação pareada com a V2
 modelos = {"V3 · scorecard WoE": seg_sc, "V3 · LightGBM monotônico": segs_boost["lightgbm"], "V3 · XGBoost monotônico": segs_boost["xgboost"]}
+colunas_modelo = {"V3 · scorecard WoE": COLS_SEG, "V3 · LightGBM monotônico": COLS_BOOST, "V3 · XGBoost monotônico": COLS_BOOST}
 pred_holdout, resultados_holdout, calib_holdout, por_periodo = {}, [], {}, []
 for nome, seg in modelos.items():
-    pred = seg.predict(df_holdout[COLS_SEG], col_value="pd", col_reasons="motivo")
+    pred = seg.predict(df_holdout[colunas_modelo[nome]], col_value="pd", col_reasons="motivo")
     pred_holdout[nome] = pred
     risco = -pred["score"].to_numpy()                # score do Yggdrasil: maior = MENOS risco
     resultados_holdout.append(avalia(nome, y_h, risco))
@@ -182,7 +228,7 @@ for nome, pred in pred_holdout.items():
 degradacao = []
 for nome, seg in modelos.items():
     val = df_treino[df_treino["amostra"] == "OOT"]
-    risco_val = -seg.predict(val[COLS_SEG])["score"].to_numpy()
+    risco_val = -seg.predict(val[colunas_modelo[nome]])["score"].to_numpy()
     s = shift_significance(val["target"].to_numpy(), risco_val, y_h, -pred_holdout[nome]["score"].to_numpy(), metric="auc", seed=SEMENTE)
     degradacao.append({"modelo": nome, **s})
 
@@ -194,14 +240,15 @@ DIR_SAIDA.mkdir(parents=True, exist_ok=True)
 for nome, sql in (("scorecard_logit.sql", sql_scorecard), ("scorecard_regua.sql", sql_regua), ("arvore.sql", sql_arvore)):
     (DIR_SAIDA / nome).write_text(sql, encoding="utf-8")
 amostra_sql = df_holdout.sample(n=min(20_000, len(df_holdout)), random_state=SEMENTE)
-ctx = pl.SQLContext(base=pl.from_pandas(amostra_sql[COLS_SEG]))
-try:
-    res_sql = ctx.execute(sql_regua, eager=True).to_pandas()
+try:   # logit_sql dá logit/probabilidade/score a partir das colunas cruas; a régua (to_sql) transforma score em rating
+    df_sql = pl.SQLContext(base=pl.from_pandas(amostra_sql[COLS_SEG])).execute(sql_scorecard, eager=True)
+    df_sql = pl.SQLContext(base=df_sql).execute(sql_regua, eager=True).to_pandas()
     pred_amostra = seg_sc.predict(amostra_sql[COLS_SEG])
-    dif_sql = float(np.max(np.abs(res_sql["score"].to_numpy() - pred_amostra["score"].to_numpy())))
+    dif_sql = float(np.max(np.abs(df_sql["score"].to_numpy() - pred_amostra["score"].to_numpy())))
+    rating_igual_sql = float(np.mean(df_sql["rating"].astype(str).to_numpy() == pred_amostra["rating"].astype(str).to_numpy()))
     erro_sql = None
-except Exception as erro:                            # dialeto do SQL gerado (Athena) pode não rodar no Polars
-    dif_sql, erro_sql = None, f"{type(erro).__name__}: {str(erro)[:300]}"
+except Exception as erro:                            # dialeto do SQL gerado pode não rodar no Polars
+    dif_sql, rating_igual_sql, erro_sql = None, None, f"{type(erro).__name__}: {str(erro)[:300]}"
 
 # 4.6 Persistência e MLflow (a skill manda conferir que o artefato existe no run)
 seg_sc.save(str(DIR_SAIDA / "scorecard"))
@@ -224,7 +271,8 @@ pl.from_pandas(holdout_pontuado).write_parquet(DIR_SAIDA / "holdout_pontuado.par
 resultados = {
     "ensaio": ENSAIO, "versoes": VERSOES, "amostras": df_base["amostra"].value_counts().to_dict(), "n_variaveis": len(VARIAVEIS),
     "tempos": tempos, "minutos_total": round((time.time() - inicio) / 60, 1),
-    "selecao_scorecard": {"funil": registros(selecao_sc.funil), "tabela": registros(selecao_sc.tabela),
+    "selecao_scorecard": {"funil_base": registros(selecao_base_sc.funil), "tabela_base": registros(selecao_base_sc.tabela),
+                          "funil": registros(selecao_sc.funil), "tabela": registros(selecao_sc.tabela),
                           "selecionadas": list(selecao_sc.selecionadas), "revisar": list(selecao_sc.revisar)},
     "selecao_boosting": {a: {"funil": registros(s.funil), "n_selecionadas": len(s.selecionadas) + len(s.revisar)} for a, s in selecoes_boost.items()},
     "metricas_treino": {n: registros(s.metrics()) for n, s in modelos.items()},
@@ -233,7 +281,8 @@ resultados = {
     "ratings_vizinhos": {n: registros(s.adjacent_rating_tests()) for n, s in modelos.items()},
     "backtest": {n: registros(s.backtest(time_col="safra")) for n, s in modelos.items()},
     "psi_rating_safra": {n: registros(s.rating_psi_by_safra(time_col="safra")) for n, s in modelos.items()},
-    "variaveis_sem_cobertura_safra": SEM_COBERTURA,
+    "variaveis_sem_cobertura_safra": SEM_COBERTURA, "categoricas_em_woe_nos_boostings": CATEGORICAS,
+    "alinhamento_dobras": alinhamento_dobras,
     "scorecard_coeficientes": registros(seg_sc.model_coefficients()),
     "scorecard_vif": registros(seg_sc.vif_table()),
     "scorecard_faixas": {v: registros(seg_sc.variable_table(v, sample="DES")) for v in vars_sc},
@@ -242,7 +291,8 @@ resultados = {
     "confiabilidade_holdout": {n: registros(reliability_table(y_h, p["pd"].to_numpy())) for n, p in pred_holdout.items()},
     "comparacao_v2": comparacao_v2, "degradacao_validacao_holdout": degradacao,
     "motivos_holdout": pred_holdout["V3 · scorecard WoE"]["motivo_1"].value_counts().head(15).to_dict(),
-    "sql": {"diferenca_max_score": dif_sql, "erro": erro_sql, "linhas_testadas": len(amostra_sql)},
+    "sql": {"diferenca_max_score": dif_sql, "rating_igual": rating_igual_sql, "erro": erro_sql, "linhas_testadas": len(amostra_sql)},
+    "scorecard_removidas_sinal_p": removidas_sinal_p,
     "mlflow": {"run_id": run["run_id"], "artefatos": artefatos_mlflow, "erro_log": erro_log_mlflow},
 }
 DIR_DOC.mkdir(parents=True, exist_ok=True)
@@ -261,7 +311,11 @@ assert all(r["auc"] > 0.5 for r in resultados_holdout), "AUC < 0,5: direção do
 assert sc["ks"] > KS_MIN, "KS do scorecard no holdout abaixo do mínimo"
 assert gini_val_sc - sc["gini"] < 0.05, "Gini da validação otimista frente ao holdout"
 assert len(vars_sc) >= 5, "scorecard com poucas variáveis: conferir a seleção"
+coefs_finais = seg_sc.model_coefficients(use_labels=False)
+assert (coefs_finais["coef"] < 0).all(), "scorecard com coeficiente de WoE positivo (sinal invertido)"
+assert erro_sql is None and dif_sql < 1e-6 and rating_igual_sql == 1.0, f"SQL exportado diverge do predict: {erro_sql or (dif_sql, rating_igual_sql)}"
 assert "modelo" in artefatos_mlflow and erro_log_mlflow is None, f"MLflow sem o artefato do modelo: {erro_log_mlflow}"
+assert all(a["dobras"] == [a["total"]] * len(a["dobras"]) for a in alinhamento_dobras.values()), f"dobra temporal com desenho diferente do vetor de monotonicidade: {alinhamento_dobras}"
 assert holdout_pontuado["case_id"].is_unique and len(holdout_pontuado) == len(df_holdout), "holdout pontuado mudou o grão"
 # Hosmer-Lemeshow no holdout: registrado, não exigido (com 455 mil casos e mudança de nível entre OOT_A e OOT_B, falha por construção)
 print({n: round(c["hl_p_valor"], 4) for n, c in calib_holdout.items()})'''),
