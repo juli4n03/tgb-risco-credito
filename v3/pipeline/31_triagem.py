@@ -10,7 +10,8 @@
 # MAGIC | `poder_preditivo` | DES como referência, OOS como validação | IV/KS/Gini por binning ótimo, `gap_gini`, `cv_iv`, PSI das faixas, suspeita de vazamento |
 # MAGIC | exportação | todas as partições, só as candidatas | correlação/VIF locais (Polars) e modelagem com o Yggdrasil |
 # MAGIC
-# MAGIC O holdout de 2020 (OOT_A, OOT_B) **não entra em nenhuma decisão** daqui: só é exportado para a avaliação final.
+# MAGIC O holdout de 2020 (`particao = 'OOT'`; `periodo` OOT_A e OOT_B) **não entra em nenhuma decisão** daqui: só é exportado
+# MAGIC para a avaliação final.
 # MAGIC
 # MAGIC Ajustes de configuração, todos explícitos:
 # MAGIC - `pct_nulos_max_eleita=95`: na base de bureau, nulo é "sem registro na fonte" e carrega risco (`poder_do_nulo`);
@@ -151,7 +152,8 @@ Path(f"{DIR_FASE}/metadados.json").write_text(json.dumps(metadados, ensure_ascii
 
 # COMMAND ----------
 
-assert contagem["DES"][0] + contagem["OOS"][0] + contagem["OOT_A"][0] + contagem["OOT_B"][0] == n_export, "exportação mudou o número de casos"
+assert set(contagem) == {"DES", "OOS", "OOT"}, f"partições inesperadas: {sorted(contagem)}"
+assert sum(n for n, _ in contagem.values()) == n_export, "exportação mudou o número de casos"
 assert sdf_base.select("case_id").distinct().count() == n_export, "grão quebrado: case_id repetido na base"
 assert set(resumo["variavel"]) <= set(features), "resumo com variável que não é feature"
 assert resumo.height > 0.9 * len(features), f"poder preditivo avaliou só {resumo.height} de {len(features)} features"

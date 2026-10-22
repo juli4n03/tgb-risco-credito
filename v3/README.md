@@ -1,7 +1,7 @@
 # V3 — as skills de data science aplicadas ao TCC
 
-A V3 parte da base de modelagem da V2 (`workspace.tcc_gold.base_features`: 1.526.659 casos, 1.217 features point-in-time,
-partição DES/OOS/OOT_A/OOT_B por hash) e aplica, uma a uma, as skills do kit
+A V3 parte da base de modelagem da V2 (`workspace.tcc_gold.base_features`: 1.526.659 casos, 1.217 features point-in-time + 15 flags de presença,
+partição DES/OOS/OOT por hash, com o OOT de 2020 dividido em OOT_A e OOT_B pela coluna `periodo`) e aplica, uma a uma, as skills do kit
 [`claude-agents`](https://github.com/juli4n03/claude-agents). A pergunta é a mesma da V2 (qual modelo de PD e com que
 evidência), mais uma que a V2 não respondeu: **qual corte de política o modelo sustenta e quanto ele vale em dinheiro**.
 
@@ -23,7 +23,7 @@ evidência), mais uma que a V2 não respondeu: **qual corte de política o model
 |---|---|---|
 | `DES` | DES (70% de 2019) | treino e cortes de binning |
 | `OOT` (validação) | OOS (30% de 2019) | tuning, fusão de ratings |
-| `HOLDOUT` | OOT_A + OOT_B (2020) | teste final, fora do `ModelSegmenter` |
+| `HOLDOUT` | OOT (2020: OOT_A + OOT_B) | teste final, fora do `ModelSegmenter` |
 
 A validação da skill se chama "OOT", mas aqui ela é do mesmo período do treino: a V2 reservou 2020 inteiro como
 holdout, e usar parte dele para tuning quebraria a comparação. A consequência fica declarada nos relatórios.

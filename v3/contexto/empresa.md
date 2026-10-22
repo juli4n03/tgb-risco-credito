@@ -20,13 +20,14 @@ o "contexto da empresa" aqui é a base pública do Kaggle e o workspace do TCC. 
 ## Tabelas centrais (produzidas pela V2)
 | tabela | grão | partição | observação |
 |---|---|---|---|
-| `workspace.tcc_silver.spine` | 1 linha por `case_id` | `particao` (DES/OOS/OOT_A/OOT_B), `MONTH`, `WEEK_NUM` | população e target; partição por `xxhash64(case_id)` |
-| `workspace.tcc_gold.base_features` | 1 linha por `case_id` | idem | 1.217 features point-in-time de 15 conjuntos (prefixos `st__`, `pe__`, `ba__`, `ap__`, `fac__`…) |
+| `workspace.tcc_silver.spine` | 1 linha por `case_id` | `particao` (DES/OOS/OOT), `periodo` (DEV/OOT_A/OOT_B), `MONTH`, `WEEK_NUM` | população e target; partição por `xxhash64(case_id)` |
+| `workspace.tcc_gold.base_features` | 1 linha por `case_id` | idem | 1.232 colunas de feature: 1.217 point-in-time de 15 conjuntos (prefixos `st__`, `pe__`, `ba__`, `ap__`, `fac__`…) + 15 flags `tem__<conjunto>` |
 | `workspace.tcc_gold.dados_com_score` | 1 linha por `case_id` | idem | PD dos 6 modelos da V2 (`pd_*`), `score_scorecard`, `faixa_scorecard` |
 | `workspace.tcc_ml.funil_selecao` | 1 linha por feature | — | etapa e motivo de saída no funil da V2 |
 | `workspace.tcc_ml.binning_regras` | 1 linha por feature binada | — | bins, WoE, contagens, IV, PSI (250 variáveis) |
 
-Partição: DES = 70% de 2019, OOS = 30% de 2019, OOT_A = jan–mar/2020, OOT_B = abr–out/2020.
+Partição (`particao`): DES = 70% de 2019, OOS = 30% de 2019, OOT = 2020 inteiro. O OOT se divide em dois blocos pela
+coluna `periodo`: OOT_A = jan–mar/2020 e OOT_B = abr–out/2020 (em 2019 `periodo` = DEV).
 
 ## Sentinelas e armadilhas conhecidas
 - `a55475b1` = categoria "desconhecido"; datas 1900-01-01 e 2098 são sentinela.
