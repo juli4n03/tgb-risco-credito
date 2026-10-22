@@ -143,11 +143,11 @@ ensaio</strong>: a triagem que vale é a da fase 3.1, nas 1.217 features.</p>
 por isso. Com o padrão de 5%, a variável de maior IV da amostra seria descartada antes de ser medida. A triagem usa
 <code>pct_nulos_max_eleita=95</code> — uma configuração do próprio pacote, sem consertar nada por fora, como a skill pede.</p>
 <h3>As 15 primeiras do ranking (cobertura ≥ 5%)</h3>
-{tabela(["#", "Variável", "Recomendação", "IV", "KS", "Gini (WoE)", "Gini validação", "gap_gini", "cv_iv", "Poder do nulo"],
-        [(str(t['ranking']), f"<code>{e(t['variavel'])}</code>", e(t['recomendacao']), num(t['iv'], 3), num(t['ks'], 1), num(t['gini_woe'], 1),
-          num(t['gini_validacao'], 1), num(t['gap_gini'], 1), num(t['cv_iv'], 2), num(t['poder_do_nulo'], 2)) for t in top],
+{tabela(["#", "Variável", "Recomendação", "IV", "KS", "Gini (WoE)", "Gini validação", "gap_gini (p.p.)", "cv_iv", "Poder do nulo"],
+        [(str(t['ranking']), f"<code>{e(t['variavel'])}</code>", e(t['recomendacao']), num(t['iv'], 3), num(t['ks'], 3), num(t['gini_woe'], 3),
+          num(t['gini_validacao'], 3), num(t['gap_gini'], 2), num(t['cv_iv'], 2), num(t['poder_do_nulo'], 2)) for t in top],
         numericas=[3, 4, 5, 6, 7, 8, 9], classe="compacta")}
-<p class="sub">KS, Gini e gap em pontos percentuais (escala 0–100 do pacote). <code>cv_iv</code> &gt; 0,30 = IV instável entre safras.</p>
+<p class="sub">KS e Gini na escala 0–1; <code>gap_gini</code> = Gini de DES − Gini da validação, em pontos percentuais. <code>cv_iv</code> &gt; 0,30 = IV instável entre safras.</p>
 <h3>Suspeita de vazamento: {len(susp)} variáveis de atraso do bureau</h3>
 <p>A regra do pacote marca por nome (<code>atraso</code>, <code>default</code>, <code>overdue</code>, <code>dpd</code>…) ou por IV &gt; 0,5 /
 AUC &gt; 0,85. Todas as {len(susp)} marcadas aqui são por nome, com IV entre {num(min(s['iv'] for s in susp), 3)} e

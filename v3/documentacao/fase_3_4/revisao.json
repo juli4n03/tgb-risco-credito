@@ -1,0 +1,15 @@
+{
+ "resumo": "os três notebooks voltaram com 'corrigir' (10 apontamentos, 7 que mudavam número); todos corrigidos e a cascata rodada de novo",
+ "agente": "revisor (claude-agents @9e12ba9), contexto limpo, um por notebook",
+ "notebooks": [
+  {"notebook": "20261022_triagem_data_profiler.ipynb", "veredito": "corrigir",
+   "apontamentos": "(1) cortes do binning só de jan/2019 (150 variáveis sem dado no mês); (2) remoção de redundância em cadeia (13 saíram sem par mantido); (3) pares eta/ponto-bisserial fora da regra; (4) mínimo dos 'dias desde' incluía o holdout",
+   "acao": "poder preditivo na DES inteira; guloso por IV sem cadeias, com assert; eta incluído; mínimos só em 2019; candidatas restritas às avaliadas na redundância"},
+  {"notebook": "20261022_modelagem_yggdrasil.ipynb", "veredito": "corrigir",
+   "apontamentos": "(1) calibração da V3 com a PD do rating (escala mestre), não a do cliente — favorecia a V3; (2) métricas por período sobre -score (brier/logloss sem sentido); (3) Hosmer-Lemeshow 'da validação' calculado em DES+validação",
+   "acao": "PD individual = 1 − score/1000 em calibração, confiabilidade e por período; PD do rating gravada à parte; HL com sample='OOT'; asserts que distinguem as duas PDs"},
+  {"notebook": "20261022_economia_credito.ipynb", "veredito": "corrigir",
+   "apontamentos": "(1) desempate da política de apetite pela ordem do case_id (invertia o swap campeã → V3); (2) rotativo REL com pmtnum na conta de parcelas; (3) assert de faixa mínima que nunca falhava",
+   "acao": "desempate por hash do case_id (regra do empresa.md); REL fora da conta; assert de faixa descartada"}
+ ]
+}

@@ -148,13 +148,16 @@ tempos["arvore_min"] = round((time.time() - t0) / 60, 1)
 # 4.3 Holdout: V3 com motivos; V2 pelas PDs gravadas; mesmas linhas, IC por bootstrap, comparação pareada
 pred_h = seg_sc.predict(df_holdout[COLS_SEG], col_value="pd", col_reasons="motivo")
 risco_v3 = -pred_h["score"].to_numpy()             # score do Yggdrasil: maior = MENOS risco
+# PD individual do cliente: score = 1000·(1 − p). O col_value="pd" do predict é a PD do RATING (taxa da faixa em DES), uma por faixa:
+# serve como escala mestre, não para comparar calibração com a V2 (que usa a PD de cada cliente). (apontamento do agente revisor)
+pd_v3 = 1 - pred_h["score"].to_numpy() / 1000
 holdout = [avalia("V3 · scorecard WoE (Yggdrasil)", y_h, risco_v3)] + [avalia(PDS_V2[p], y_h, df_holdout[p].to_numpy()) for p in pds_presentes]
-calib = {"V3 · scorecard WoE (Yggdrasil)": calibracao(y_h, pred_h["pd"].to_numpy())}
+calib = {"V3 · scorecard WoE (Yggdrasil)": calibracao(y_h, pd_v3)}
 calib.update({PDS_V2[p]: calibracao(y_h, df_holdout[p].to_numpy()) for p in pds_presentes})
 por_periodo = []
 for per in ("OOT_A", "OOT_B"):
     m = (df_holdout["periodo"] == per).to_numpy()
-    por_periodo.append({"modelo": "V3 · scorecard WoE (Yggdrasil)", "periodo": per, **classification_metrics(y_h[m], risco_v3[m])})
+    por_periodo.append({"modelo": "V3 · scorecard WoE (Yggdrasil)", "periodo": per, **classification_metrics(y_h[m], pd_v3[m])})
     por_periodo += [{"modelo": PDS_V2[p], "periodo": per, **classification_metrics(y_h[m], df_holdout[p].to_numpy()[m])} for p in pds_presentes]
 comparacao = []                                    # dif_gini = Gini(V3) − Gini(modelo da V2), IC pareado
 for p in pds_presentes:
@@ -191,7 +194,8 @@ erro_log_mlflow = run.get("tags.model_log_error")
 
 # 4.6 Holdout pontuado para a fase 3.3: PD e rating da V3, PDs da V2 e as variáveis do contrato
 holdout_pontuado = df_holdout[["case_id", "safra", "periodo", "target", *economicas, *pds_presentes]].copy()
-holdout_pontuado["pd_v3_scorecard"] = pred_h["pd"].to_numpy()
+holdout_pontuado["pd_v3_scorecard"] = pd_v3                              # PD individual
+holdout_pontuado["pd_rating_v3_scorecard"] = pred_h["pd"].to_numpy()      # escala mestre (PD do rating em DES)
 holdout_pontuado["score_v3_scorecard"] = pred_h["score"].to_numpy()
 holdout_pontuado["rating_v3_scorecard"] = pred_h["rating"].astype(str).to_numpy()
 holdout_pontuado["motivo_1"] = pred_h["motivo_1"].astype(str).to_numpy()
@@ -208,15 +212,16 @@ resultados = {
     "vif": registros(seg_sc.vif_table()),
     "faixas": {v: registros(seg_sc.variable_table(v, sample="DES")) for v in vars_sc},
     "metricas_treino": registros(seg_sc.metrics()),
-    "hosmer_lemeshow_validacao": {k: float(v) for k, v in seg_sc.hosmer_lemeshow().items() if k != "table"},
+    "hosmer_lemeshow_validacao": {k: float(v) for k, v in seg_sc.hosmer_lemeshow(sample="OOT").items() if k != "table"},
     "ratings": registros(seg_sc.rating_table()), "ratings_vizinhos": registros(seg_sc.adjacent_rating_tests()),
     "backtest": registros(seg_sc.backtest(time_col="safra")), "psi_rating_safra": registros(seg_sc.rating_psi_by_safra(time_col="safra")),
     "arvore": {"metricas": registros(arvore.metrics()), "psi_safra": registros(arvore.psi_by_safra(time_col="safra"))},
     "holdout": holdout, "holdout_periodo": por_periodo, "calibracao_holdout": calib, "comparacao_v2": comparacao,
-    "confiabilidade_holdout": registros(reliability_table(y_h, pred_h["pd"].to_numpy())),
+    "confiabilidade_holdout": registros(reliability_table(y_h, pd_v3)),
     "degradacao_validacao_holdout": degradacao,
     "ratings_holdout": registros(holdout_pontuado.groupby("rating_v3_scorecard", as_index=False)
-                                 .agg(n=("target", "size"), maus=("target", "sum"), pd_media=("pd_v3_scorecard", "mean"))),
+                                 .agg(n=("target", "size"), maus=("target", "sum"), pd_media=("pd_v3_scorecard", "mean"),
+                                      pd_rating=("pd_rating_v3_scorecard", "first"))),
     "motivos_holdout": pred_h["motivo_1"].value_counts().head(15).to_dict(),
     "sql": {"diferenca_max_score": dif_sql, "rating_igual": rating_igual_sql, "erro": erro_sql, "linhas_testadas": len(amostra_sql)},
     "mlflow": {"run_id": run["run_id"], "artefatos": artefatos_mlflow, "erro_log": erro_log_mlflow},
@@ -239,6 +244,8 @@ assert (coefs_finais["coef"] < 0).all(), "scorecard com coeficiente de WoE posit
 assert (coefs_finais["p_valor"] <= P_MAX).all(), "scorecard com variável não significativa"
 assert erro_sql is None and dif_sql < 1e-6 and rating_igual_sql == 1.0, f"SQL exportado diverge do predict: {erro_sql or (dif_sql, rating_igual_sql)}"
 assert "modelo" in artefatos_mlflow and erro_log_mlflow is None, f"MLflow sem o artefato do modelo: {erro_log_mlflow}"
+assert np.allclose(holdout_pontuado.groupby("rating_v3_scorecard")["pd_rating_v3_scorecard"].nunique(), 1), "PD do rating deveria ser única por rating"
+assert holdout_pontuado["pd_v3_scorecard"].nunique() > 10 * holdout_pontuado["rating_v3_scorecard"].nunique(), "PD individual com poucos valores: é a do rating?"
 assert holdout_pontuado["case_id"].is_unique and len(holdout_pontuado) == len(df_holdout), "holdout pontuado mudou o grão"
 # Hosmer-Lemeshow no holdout: registrado, não exigido (com 455 mil casos e mudança de nível entre OOT_A e OOT_B, falha por construção)
 print({n: round(c["hl_p_valor"], 4) for n, c in calib.items()})'''),

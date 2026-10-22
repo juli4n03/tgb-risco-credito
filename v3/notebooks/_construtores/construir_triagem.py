@@ -20,7 +20,9 @@ O que sai daqui vai para a modelagem: a lista de candidatas (`candidatas.json`) 
 O holdout de 2020 é exportado mas **não entra em nenhuma decisão** desta fase.
 
 Configuração explícita: `pct_nulos_max_eleita=95` (nulo = sem registro no bureau; o padrão de 5% elegeria 9 de 194 no ensaio),
-`persistir=False`."""
+`persistir=False`. O poder preditivo é ajustado na **DES inteira** (sem `coluna_safra`): com safra de referência, o pacote tira os cortes
+só da primeira safra, e 150 variáveis não têm dado em jan/2019 (apontamento do agente revisor). A estabilidade por safra fica no `profile`
+e na etapa de PSI da seleção do Yggdrasil (fase 3.2)."""
 
 CELULAS = [
     ("## 1. Imports", r'''import json
@@ -85,8 +87,8 @@ for k, lote in enumerate(lotes(FEATURES, LOTE)):
     t0 = time.time()
     cols = lote + ["target", "safra"]
     prof = profile(lf_des.select(cols), coluna_safra="safra", safra_referencia=SAFRA_REFERENCIA, target="target", config=CFG_PROFILE)
-    pp = poder_preditivo(lf_des.select(cols), "target", coluna_safra="safra", safra_referencia=SAFRA_REFERENCIA,
-                         df_validacao=lf_oos.select(cols), profile_result=prof, config=CFG_PODER)
+    pp = poder_preditivo(lf_des.select(lote + ["target"]), "target", df_validacao=lf_oos.select(lote + ["target"]),
+                         profile_result=prof, config=CFG_PODER)       # cortes na DES inteira
     perfis.append(prof.resumo().with_columns(pl.lit(k).alias("lote")))
     resumos.append(pp.resumo)
     faixas.append(pp.faixas)
@@ -120,15 +122,23 @@ t0 = time.time()
 corr = correlate(lf_des.select(top), colunas=top, metodos=("pearson", "spearman", "cramer_v"), config=CorrelacaoConfig(seed=SEMENTE))
 tempos["correlacao_min"] = round((time.time() - t0) / 60, 1)
 iv = dict(zip(resumo["variavel"], resumo["iv"]))
-altos = corr.pares.filter(((pl.col("metodo").is_in(["pearson", "spearman"])) & (pl.col("valor").abs() > CORR_MAX))
+altos = corr.pares.filter(((pl.col("metodo").is_in(["pearson", "spearman", "eta", "ponto_bisserial"])) & (pl.col("valor").abs() > CORR_MAX))
                           | ((pl.col("metodo") == "cramer_v") & (pl.col("valor") > CRAMER_MAX)))
-redundantes, motivo_redundante = set(), {}
-for v1, v2, metodo, valor in altos.sort(pl.col("valor").abs(), descending=True).select("var_1", "var_2", "metodo", "valor").iter_rows():
-    if v1 in redundantes or v2 in redundantes:
-        continue
-    fica, sai = (v1, v2) if (iv.get(v1) or 0) >= (iv.get(v2) or 0) else (v2, v1)   # mantém a de maior IV
-    redundantes.add(sai)
-    motivo_redundante[sai] = f"{metodo} {valor:.3f} com {fica}"
+vizinhos = {}
+for v1, v2, metodo, valor in altos.select("var_1", "var_2", "metodo", "valor").iter_rows():
+    vizinhos.setdefault(v1, []).append((v2, metodo, valor))
+    vizinhos.setdefault(v2, []).append((v1, metodo, valor))
+# Guloso por IV: percorre do maior para o menor e só mantém a variável sem par alto com outra JÁ mantida — não forma cadeias
+# (a que "ficou" num par nunca é removida depois). (apontamento do agente revisor)
+mantidas, motivo_redundante = [], {}
+for v in sorted(top, key=lambda v: -(iv.get(v) or 0)):
+    conflito = [(o, m, x) for o, m, x in vizinhos.get(v, []) if o in mantidas]
+    if conflito:
+        o, m, x = max(conflito, key=lambda c: abs(c[2]))
+        motivo_redundante[v] = f"{m} {x:.3f} com {o}"
+    else:
+        mantidas.append(v)
+redundantes = set(top) - set(mantidas)
 
 # 4.4 Uma única leitura de dados para as evidências: mínimos das datas e cobertura das suspeitas por partição
 evid = (lf_base
@@ -137,7 +147,8 @@ evid = (lf_base
              + [pl.col(v).is_not_null().mean().alias(f"cob__{v}") for v in suspeitas["variavel"]]
              + [pl.len().alias("casos"), pl.col("target").sum().alias("maus")])
         .collect())
-min_dias = {c: evid[f"min__{c}"].min() for c in dias_desde}
+evid_2019 = evid.filter(pl.col("particao") != "OOT")          # o holdout não entra em nenhuma decisão
+min_dias = {c: evid_2019[f"min__{c}"].min() for c in dias_desde}
 violacoes = {c: m for c, m in min_dias.items() if m is not None and m < 1}
 investigacao = (suspeitas
                 .select("variavel", "iv", "auc_bruto", "auc_woe", "gini_woe", "gini_validacao", "gap_gini", "cv_iv", "psi_faixas_max", "obs")
@@ -149,7 +160,7 @@ investigacao = (suspeitas
 nao_liberadas = investigacao.filter(~pl.col("liberada"))["variavel"].to_list()
 
 # 4.5 Lista final e base reduzida para a modelagem (todas as partições; holdout só é usado na avaliação final)
-CANDIDATAS = [v for v in candidatas_0 if v not in redundantes and v not in nao_liberadas]
+CANDIDATAS = [v for v in top if v not in redundantes and v not in nao_liberadas]   # só as avaliadas na redundância (top por IV)
 DIR_SAIDA.mkdir(parents=True, exist_ok=True)
 colunas_modelagem = list(dict.fromkeys(METADADOS + CANDIDATAS + [c for c in ECONOMICAS if c in colunas] + pds_v2))
 lf_base.select(colunas_modelagem).sink_parquet(DIR_SAIDA / "base_candidatas.parquet")
@@ -189,7 +200,9 @@ assert resumo.height > 0.9 * len(FEATURES), f"poder preditivo avaliou só {resum
 assert not violacoes, f"variável 'dias desde' com evento na decisão ou depois: {violacoes}"
 assert len(CANDIDATAS) > 25, "menos candidatas que variáveis do scorecard da V2: conferir a eleição"
 assert not set(CANDIDATAS) & set(METADADOS + pds_v2), "metadado ou PD da V2 entrou como candidata"
-assert all(v in iv for v in CANDIDATAS), "candidata sem IV"'''),
+assert all(v in iv for v in CANDIDATAS), "candidata sem IV"
+assert not altos.filter(pl.col("var_1").is_in(CANDIDATAS) & pl.col("var_2").is_in(CANDIDATAS)).height, "par redundante entre as candidatas finais"
+assert all(any(o in mantidas for o, _, _ in vizinhos[v]) for v in redundantes), "variável removida sem par mantido"'''),
 ]
 
 

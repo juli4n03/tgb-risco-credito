@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3 · Fase 3.2 — scorecard de comitê com o Yggdrasil</title>
+<style>
+:root {
+  color-scheme: light;
+  --pagina: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --muda: #898781;
+  --borda: rgba(11,11,11,0.10); --aresta: #898781; --dep: #1c7ed6; --destaque: #e8590c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+    --borda: rgba(255,255,255,0.10); --aresta: #6f6e69; --dep: #4dabf7; --destaque: #ff922b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+  --borda: rgba(255,255,255,0.10); --aresta: #6f6e69; --dep: #4dabf7; --destaque: #ff922b;
+}
+.t-fonte > rect, i.t-fonte { fill: #e9ecef; stroke: #868e96; background: #e9ecef; border-color: #868e96; }
+.t-config > rect, i.t-config { fill: #fff4e6; stroke: #e8590c; background: #fff4e6; border-color: #e8590c; }
+.t-task > rect, i.t-task { fill: #d0ebff; stroke: #1c7ed6; background: #d0ebff; border-color: #1c7ed6; }
+.t-pipeline > rect, i.t-pipeline { fill: #e5dbff; stroke: #7048e8; background: #e5dbff; border-color: #7048e8; }
+.t-bronze > rect, i.t-bronze { fill: #ffd8a8; stroke: #d9480f; background: #ffd8a8; border-color: #d9480f; }
+.t-silver > rect, i.t-silver { fill: #dee2e6; stroke: #495057; background: #dee2e6; border-color: #495057; }
+.t-gold > rect, i.t-gold { fill: #fff3bf; stroke: #f08c00; background: #fff3bf; border-color: #f08c00; }
+.t-relatorio > rect, i.t-relatorio { fill: #e3fafc; stroke: #0c8599; background: #e3fafc; border-color: #0c8599; }
+.t-resultado > rect, i.t-resultado { fill: #d3f9d8; stroke: #2b8a3e; background: #d3f9d8; border-color: #2b8a3e; }
+.t-alerta > rect, i.t-alerta { fill: #ffe3e3; stroke: #c92a2a; background: #ffe3e3; border-color: #c92a2a; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .t-fonte > rect, :root:not([data-theme="light"]) i.t-fonte { fill: #2c2e33; stroke: #868e96; background: #2c2e33; border-color: #868e96; }
+:root:not([data-theme="light"]) .t-config > rect, :root:not([data-theme="light"]) i.t-config { fill: #3a2a1a; stroke: #f08c4b; background: #3a2a1a; border-color: #f08c4b; }
+:root:not([data-theme="light"]) .t-task > rect, :root:not([data-theme="light"]) i.t-task { fill: #1b2f45; stroke: #4dabf7; background: #1b2f45; border-color: #4dabf7; }
+:root:not([data-theme="light"]) .t-pipeline > rect, :root:not([data-theme="light"]) i.t-pipeline { fill: #2a2347; stroke: #9775fa; background: #2a2347; border-color: #9775fa; }
+:root:not([data-theme="light"]) .t-bronze > rect, :root:not([data-theme="light"]) i.t-bronze { fill: #3d2614; stroke: #ff922b; background: #3d2614; border-color: #ff922b; }
+:root:not([data-theme="light"]) .t-silver > rect, :root:not([data-theme="light"]) i.t-silver { fill: #30343a; stroke: #adb5bd; background: #30343a; border-color: #adb5bd; }
+:root:not([data-theme="light"]) .t-gold > rect, :root:not([data-theme="light"]) i.t-gold { fill: #3a3215; stroke: #fcc419; background: #3a3215; border-color: #fcc419; }
+:root:not([data-theme="light"]) .t-relatorio > rect, :root:not([data-theme="light"]) i.t-relatorio { fill: #163338; stroke: #3bc9db; background: #163338; border-color: #3bc9db; }
+:root:not([data-theme="light"]) .t-resultado > rect, :root:not([data-theme="light"]) i.t-resultado { fill: #17331d; stroke: #51cf66; background: #17331d; border-color: #51cf66; }
+:root:not([data-theme="light"]) .t-alerta > rect, :root:not([data-theme="light"]) i.t-alerta { fill: #3d1d1d; stroke: #ff6b6b; background: #3d1d1d; border-color: #ff6b6b; }
+}
+:root[data-theme="dark"] .t-fonte > rect, :root[data-theme="dark"] i.t-fonte { fill: #2c2e33; stroke: #868e96; background: #2c2e33; border-color: #868e96; }
+:root[data-theme="dark"] .t-config > rect, :root[data-theme="dark"] i.t-config { fill: #3a2a1a; stroke: #f08c4b; background: #3a2a1a; border-color: #f08c4b; }
+:root[data-theme="dark"] .t-task > rect, :root[data-theme="dark"] i.t-task { fill: #1b2f45; stroke: #4dabf7; background: #1b2f45; border-color: #4dabf7; }
+:root[data-theme="dark"] .t-pipeline > rect, :root[data-theme="dark"] i.t-pipeline { fill: #2a2347; stroke: #9775fa; background: #2a2347; border-color: #9775fa; }
+:root[data-theme="dark"] .t-bronze > rect, :root[data-theme="dark"] i.t-bronze { fill: #3d2614; stroke: #ff922b; background: #3d2614; border-color: #ff922b; }
+:root[data-theme="dark"] .t-silver > rect, :root[data-theme="dark"] i.t-silver { fill: #30343a; stroke: #adb5bd; background: #30343a; border-color: #adb5bd; }
+:root[data-theme="dark"] .t-gold > rect, :root[data-theme="dark"] i.t-gold { fill: #3a3215; stroke: #fcc419; background: #3a3215; border-color: #fcc419; }
+:root[data-theme="dark"] .t-relatorio > rect, :root[data-theme="dark"] i.t-relatorio { fill: #163338; stroke: #3bc9db; background: #163338; border-color: #3bc9db; }
+:root[data-theme="dark"] .t-resultado > rect, :root[data-theme="dark"] i.t-resultado { fill: #17331d; stroke: #51cf66; background: #17331d; border-color: #51cf66; }
+:root[data-theme="dark"] .t-alerta > rect, :root[data-theme="dark"] i.t-alerta { fill: #3d1d1d; stroke: #ff6b6b; background: #3d1d1d; border-color: #ff6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--pagina); color: var(--tinta);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 24px 8px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+header p { margin: 0; color: var(--tinta-2); max-width: 1100px; }
+.barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 24px; }
+.leg { display: inline-flex; align-items: center; gap: 6px; color: var(--tinta-2); font-size: 12.5px; }
+.leg i { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid; display: inline-block; }
+.leg svg { vertical-align: middle; }
+button { font: inherit; font-size: 12.5px; background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--borda); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 0; border-top: 1px solid var(--borda); }
+.tela { overflow: auto; height: calc(100vh - 150px); background: var(--superficie); }
+.tela svg { display: block; }
+aside { border-left: 1px solid var(--borda); padding: 16px 20px; overflow: auto; height: calc(100vh - 150px);
+  background: var(--pagina); }
+aside h2 { font-size: 17px; margin: 0 0 2px; }
+aside .tipo { color: var(--muda); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; }
+aside table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 8px 0; }
+aside th, aside td { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+aside td.n, aside th.n { text-align: right; font-variant-numeric: tabular-nums; }
+aside code { font-size: 12px; }
+aside ul { padding-left: 18px; }
+.vazio { color: var(--muda); }
+.no, .grupo { cursor: pointer; }
+.no > rect { stroke-width: 1.5; }
+.grupo > rect { fill-opacity: .25; stroke-dasharray: 6 4; stroke-width: 1.2; }
+.no:hover > rect, .no:focus > rect, .no.ativo > rect { stroke-width: 3; }
+.grupo.ativo > rect { stroke-width: 2.5; }
+.titulo { font-weight: 600; font-size: 13.5px; fill: var(--tinta); }
+.grupo .titulo { font-size: 14px; }
+.linha { font-size: 12px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.cab-col { font-size: 13px; font-weight: 600; fill: var(--muda); text-transform: uppercase; letter-spacing: .05em; }
+.aresta { fill: none; stroke: var(--aresta); stroke-width: 1.3; }
+.aresta.dado { stroke-dasharray: 5 4; }
+.aresta.dep { stroke: var(--dep); stroke-width: 2; }
+.aresta.ativa { stroke: var(--destaque); stroke-width: 2.6; }
+.rotulo-aresta { font-size: 11px; fill: var(--muda); paint-order: stroke; stroke: var(--superficie); stroke-width: 4px; }
+.apagado { opacity: .25; }
+footer { padding: 10px 24px 18px; color: var(--muda); font-size: 12px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .tela, aside { height: auto; max-height: 70vh; }
+  aside { border-left: 0; border-top: 1px solid var(--borda); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>V3 · Fase 3.2 — scorecard de comitê com o Yggdrasil</h1>
+  <p>Gini no holdout 0,623; SQL idêntico ao predict; boostings da V2 como desafiantes.</p>
+</header>
+<div class="barra">
+  <span class="leg"><i class="t-task"></i>Task do Job (notebook)</span><span class="leg"><i class="t-gold"></i>Tabela gold</span><span class="leg"><i class="t-relatorio"></i>Tabela de relatório</span><span class="leg"><i class="t-resultado"></i>Resultado verificado</span>
+  <span class="leg"><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--dep)" stroke-width="2"/></svg>dependência entre tasks</span>
+  <span class="leg"><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--aresta)" stroke-width="1.3" stroke-dasharray="5 4"/></svg>leitura / escrita de dados</span>
+  <button id="ajustar" type="button">Ajustar à tela</button>
+  <button id="tema" type="button">Alternar tema</button>
+</div>
+<div class="layout">
+  <div class="tela" id="tela">
+    <svg id="svg" width="1160" height="451" viewBox="0 0 1160 451" role="img" aria-label="V3 · Fase 3.2 — scorecard de comitê com o Yggdrasil">
+      <defs>
+        <marker id="seta-dado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--aresta)"/></marker>
+        <marker id="seta-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--dep)"/></marker>
+      </defs>
+      <text class="cab-col" x="40" y="88">Entradas</text><text class="cab-col" x="430" y="88">Yggdrasil</text><text class="cab-col" x="820" y="88">Saídas</text>
+      <g id="arestas"><path class="aresta dado" data-o="cand" data-d="sel" d="M340,137.5 C385.0,137.5 385.0,146.0 430,146.0" marker-end="url(#seta-dado)"/><path class="aresta dep" data-o="sel" data-d="rat" d="M580.0,182 L580.0,198" marker-end="url(#seta-dep)"/><path class="aresta dep" data-o="sel" data-d="arv" d="M580.0,182 L580.0,269" marker-end="url(#seta-dep)"/><path class="aresta dado" data-o="rat" data-d="hold" d="M730,225.5 C775.0,225.5 775.0,146.0 820,146.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="v2" data-d="hold" d="M340,208.5 C580.0,208.5 580.0,146.0 820,146.0" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="rat" data-d="sql" d="M730,225.5 C775.0,225.5 775.0,225.5 820,225.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="sel" data-d="ml" d="M730,146.0 C775.0,146.0 775.0,296.5 820,296.5" marker-end="url(#seta-dado)"/><path class="aresta dado" data-o="rat" data-d="hp" d="M730,225.5 C775.0,225.5 775.0,367.5 820,367.5" marker-end="url(#seta-dado)"/></g>
+      <g id="nos"><g class="no t-resultado" data-id="cand" tabindex="0" role="button" aria-label="Candidatas da 3.1"><rect x="40" y="110" width="300" height="55" rx="8"/><text class="titulo" x="52" y="130">Candidatas da 3.1</text><text class="linha" x="52" y="149">124 variáveis</text></g><g class="no t-gold" data-id="v2" tabindex="0" role="button" aria-label="PDs da V2"><rect x="40" y="181" width="300" height="55" rx="8"/><text class="titulo" x="52" y="201">PDs da V2</text><text class="linha" x="52" y="220">6 modelos</text></g><g class="no t-task" data-id="sel" tabindex="0" role="button" aria-label="Seleção de comitê"><rect x="430" y="110" width="300" height="72" rx="8"/><text class="titulo" x="442" y="130">Seleção de comitê</text><text class="linha" x="442" y="149">→ 44 variáveis</text><text class="linha" x="442" y="166">VIF ≤ 5, β &lt; 0, p ≤ 0,05</text></g><g class="no t-task" data-id="rat" tabindex="0" role="button" aria-label="Ratings"><rect x="430" y="198" width="300" height="55" rx="8"/><text class="titulo" x="442" y="218">Ratings</text><text class="linha" x="442" y="237">11 faixas</text></g><g class="no t-task" data-id="arv" tabindex="0" role="button" aria-label="Árvore"><rect x="430" y="269" width="300" height="55" rx="8"/><text class="titulo" x="442" y="289">Árvore</text><text class="linha" x="442" y="308">3 níveis</text></g><g class="no t-resultado" data-id="hold" tabindex="0" role="button" aria-label="Holdout 2020"><rect x="820" y="110" width="300" height="72" rx="8"/><text class="titulo" x="832" y="130">Holdout 2020</text><text class="linha" x="832" y="149">Gini 0,623</text><text class="linha" x="832" y="166">+0,020 vs V2 scorecard</text></g><g class="no t-resultado" data-id="sql" tabindex="0" role="button" aria-label="Régua em SQL"><rect x="820" y="198" width="300" height="55" rx="8"/><text class="titulo" x="832" y="218">Régua em SQL</text><text class="linha" x="832" y="237">idêntica ao predict</text></g><g class="no t-relatorio" data-id="ml" tabindex="0" role="button" aria-label="MLflow"><rect x="820" y="269" width="300" height="55" rx="8"/><text class="titulo" x="832" y="289">MLflow</text><text class="linha" x="832" y="308">artefato registrado</text></g><g class="no t-gold" data-id="hp" tabindex="0" role="button" aria-label="holdout_pontuado"><rect x="820" y="340" width="300" height="55" rx="8"/><text class="titulo" x="832" y="360">holdout_pontuado</text><text class="linha" x="832" y="379">para a 3.3</text></g></g>
+    </svg>
+  </div>
+  <aside id="painel" aria-live="polite">
+    <h2>Clique num elemento</h2>
+    <div class="tipo">detalhes</div>
+    <p class="vazio">Cada caixa do grafo tem uma explicação: o que lê, o que grava, a lógica e os números
+    medidos no workspace. As arestas do elemento selecionado ficam destacadas.</p>
+  </aside>
+</div>
+<footer>Relatório: fase_3_2_relatorio.html.</footer>
+<script>
+const DETALHES = {"cand": {"titulo": "Candidatas da 3.1", "tipo": "Resultado verificado", "html": ""}, "v2": {"titulo": "PDs da V2", "tipo": "Tabela gold", "html": ""}, "sel": {"titulo": "Seleção de comitê", "tipo": "Task do Job (notebook)", "html": ""}, "rat": {"titulo": "Ratings", "tipo": "Task do Job (notebook)", "html": ""}, "arv": {"titulo": "Árvore", "tipo": "Task do Job (notebook)", "html": ""}, "hold": {"titulo": "Holdout 2020", "tipo": "Resultado verificado", "html": ""}, "sql": {"titulo": "Régua em SQL", "tipo": "Resultado verificado", "html": ""}, "ml": {"titulo": "MLflow", "tipo": "Tabela de relatório", "html": ""}, "hp": {"titulo": "holdout_pontuado", "tipo": "Tabela gold", "html": ""}};
+const painel = document.getElementById('painel');
+function selecionar(id) {
+  document.querySelectorAll('.ativo').forEach(n => n.classList.remove('ativo'));
+  document.querySelectorAll('.aresta').forEach(a => {
+    const liga = a.dataset.o === id || a.dataset.d === id;
+    a.classList.toggle('ativa', liga);
+    a.classList.toggle('apagado', !liga);
+  });
+  const g = document.querySelector('[data-id="' + id + '"]');
+  if (g) g.classList.add('ativo');
+  const d = DETALHES[id];
+  painel.innerHTML = '<h2></h2><div class="tipo"></div><div class="corpo"></div>';
+  painel.querySelector('h2').textContent = d.titulo;
+  painel.querySelector('.tipo').textContent = d.tipo;
+  painel.querySelector('.corpo').innerHTML = d.html || '<p class="vazio">Sem detalhes adicionais.</p>';
+}
+document.querySelectorAll('.no, .grupo').forEach(g => {
+  g.addEventListener('click', ev => { ev.stopPropagation(); selecionar(g.dataset.id); });
+  g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selecionar(g.dataset.id); } });
+});
+const svg = document.getElementById('svg');
+let ajustado = false;
+document.getElementById('ajustar').addEventListener('click', () => {
+  ajustado = !ajustado;
+  svg.setAttribute('width', ajustado ? '100%' : '1160');
+  svg.setAttribute('height', ajustado ? 'auto' : '451');
+  document.getElementById('ajustar').textContent = ajustado ? 'Tamanho real' : 'Ajustar à tela';
+});
+document.getElementById('tema').addEventListener('click', () => {
+  const r = document.documentElement;
+  const escuroAgora = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = escuroAgora ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

@@ -24,7 +24,8 @@ Cadeia da skill: **PD → perda esperada em valor → margem unitária em NPV �
 - **Corte decidido pela perda esperada** (forward, PD do modelo, sem olhar o target) e **conferido pela perda realizada**
   (backtest, target do holdout). Toda tabela diz qual das duas é.
 - Faixas: decis de PD com cortes fixados em **DES** (V2) e os ratings do Yggdrasil (V3); **faixa 1 = pior**.
-- Fora da conta de parcelas: contratos sem prazo ou parcela (rotativo REL sem `pmtnum`); a fatia é reportada."""
+- Fora da conta de parcelas: **todo o rotativo (REL)** — parcela × prazo não é o total do contrato no rotativo (em 16% dos REL
+  ela fica abaixo do principal) — e contratos sem prazo ou parcela; a fatia é reportada (`credito.md`)."""
 
 CELULAS = [
     ("## 1. Imports", r'''import json
@@ -94,9 +95,10 @@ def resultado_realizado(pnl_bt: pl.DataFrame, aprova: pl.Expr) -> dict:
 def aprova_apetite(df: pl.DataFrame, pd_col: str) -> pl.Expr:
     """Política de apetite: recusa os RECUSA_APETITE de maior PD do próprio modelo (só a PD decide; o target não entra).
 
-    Posição ordinal, não quantil: o scorecard tem PDs empatadas e um corte por valor aprovaria menos que 90%; o desempate é
-    pela ordem das linhas (case_id), determinística."""
-    return pl.col(pd_col).rank("ordinal") <= int(round(df.height * (1 - RECUSA_APETITE)))
+    Posição, não quantil, para todos aprovarem exatamente o mesmo número; empates de PD são desempatados por HASH do case_id
+    (regra do empresa.md), nunca pela ordem das linhas — a ordem de case_id não é aleatória (apontamento do agente revisor)."""
+    posicao = pl.int_range(pl.len()).sort_by(pl.col(pd_col), pl.col("case_id").hash(7)).arg_sort()
+    return posicao < int(round(df.height * (1 - RECUSA_APETITE)))
 
 
 def ganho_swap(df: pl.DataFrame, prem: Premissas, nome_b: str = DESAFIANTE) -> float:
@@ -123,7 +125,8 @@ pds_des = pl.read_parquet(ARQ_BASE, columns=["particao"] + [p for p, f in POLITI
 cortes_des = {p: [float(x) for x in np.quantile(pds_des[p].to_numpy(), np.linspace(0.1, 0.9, 9))]
               for p, f in POLITICAS.values() if f == "decil_des"}
 
-com_contrato = pl.all_horizontal([pl.col(c).is_not_null() for c in CONTRATO]) & (pl.col("st__pmtnum_254L") > 0) & (pl.col("st__credamount_770A") > 0)
+com_contrato = (pl.all_horizontal([pl.col(c).is_not_null() for c in CONTRATO]) & (pl.col("st__pmtnum_254L") > 0)
+                & (pl.col("st__credamount_770A") > 0) & (pl.col("st__credtype_322L") != "REL"))   # rotativo fora da conta de parcelas
 fora = df_holdout.filter(~com_contrato).group_by("st__credtype_322L").agg(pl.len().alias("contratos"), pl.col("target").mean().alias("taxa_maus"))
 df = df_holdout.filter(com_contrato)
 df = df.with_columns(*[faixa_decil(p, cortes_des[p]) for p in cortes_des], faixa_rating(df))
@@ -192,12 +195,13 @@ for nome, (pd_col, _) in POLITICAS.items():
     bt = politicas[nome]["backtest"]
     taxas = [b["actual_unit_risk"] for b in sorted(bt, key=lambda b: b[f"faixa__{pd_col}"])]
     assert taxas[0] > taxas[-1], f"{nome}: a faixa 1 deveria ter mais maus que a melhor (direção da escala)"
-    assert all(b["total_contracts"] > PREMISSAS.minimo_faixa for b in bt), f"{nome}: faixa abaixo do mínimo"
+    n_faixas = df[f"faixa__{pd_col}"].n_unique()        # _band_aggregate descarta faixa <= mínimo sem avisar
+    assert len(bt) == n_faixas and len(politicas[nome]["forward"]) == n_faixas, f"{nome}: faixa descartada pelo mínimo de contratos"
 assert abs(pnl_bt["unit_cash_margin"].sum() - sum(r["total_margin"] for r in swaps[f"{nomes[0]} → {nomes[1]}"]["tabela"])) < 1e-3 * abs(pnl_bt["unit_cash_margin"].sum()), "quadrantes do swap não somam a base"
 assert tornado.height == len(CHOQUES) + 1, "tornado sem todas as premissas"
 assert len({a["aprovados"] for a in apetite.values()}) == 1, "políticas de apetite com números de aprovados diferentes"
 assert abs(next(iter(apetite.values()))["taxa_aprovacao"] - (1 - RECUSA_APETITE)) < 1e-4, "política de apetite fora da taxa alvo"
-assert df["case_id"].is_sorted(), "desempate ordinal depende da ordem por case_id"
+assert df.filter(pl.col("st__credtype_322L") == "REL").is_empty(), "rotativo entrou na conta de parcelas"
 assert all(e["lgd_equilibrio"] > 0 for eq in equilibrio.values() for e in eq), "LGD de equilíbrio negativa: receita menor que funding"'''),
 ]
 
