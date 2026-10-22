@@ -84,10 +84,10 @@ saíram, ficando sempre a de maior IV.</li>
                   [(f"<code>{e(c['conjunto'])}__</code>", num(c["features"]), num(c["candidatas"]), num(c["iv_max"], 3)) for c in TRI["por_conjunto"]],
                   numericas=[1, 2, 3])
     top = TRI["top"][:25]
-    tab_top = tabela(["#", "Variável", "Recomendação", "IV", "KS", "Gini DES", "Gini OOS", "gap (p.p.)", "cv_iv", "% nulo"],
+    tab_top = tabela(["#", "Variável", "Recomendação", "IV", "KS", "Gini DES", "Gini OOS", "gap (p.p.)", "% nulo"],
                      [(str(t["ranking"]), f"<code>{e(t['variavel'])}</code>", e(t["recomendacao"]), num(t["iv"], 3), num(t["ks"], 3),
-                       num(t["gini_woe"], 3), num(t["gini_validacao"], 3), num(t["gap_gini"], 2), num(t["cv_iv"], 2), num(t["pct_nulo"], 1))
-                      for t in top], numericas=[3, 4, 5, 6, 7, 8, 9], classe="compacta")
+                       num(t["gini_woe"], 3), num(t["gini_validacao"], 3), num(t["gap_gini"], 2), num(t["pct_nulo"], 1))
+                      for t in top], numericas=[3, 4, 5, 6, 7, 8], classe="compacta")
     grafico_iv = barras_horizontais([t["variavel"][:46] for t in top[:20]], [t["iv"] for t in top[:20]], "IV das 20 primeiras (DES)",
                                     fmt=lambda v: num(v, 3))
     tab_susp = tabela(["Variável", "IV", "AUC bruta", "AUC WoE", "IV < 0,5", "AUC < 0,85", "Liberada"],
@@ -114,7 +114,11 @@ da teórica (tarifa/seguro). O mix muda no tempo (REL 12,9% → 9,4%; CAL 21,1% 
 fonte", e o pacote mede o poder do nulo. O padrão de 5% descartaria quase todo o bureau antes de medir (ensaio da fase 3.0).</p>"""),
                ("poder", "Poder preditivo", recomendacao + classes + conj + grafico_iv + tab_top +
                 f"""<p class="sub">Binning ótimo (optbinning, monotonicidade automática) ajustado em DES e reaplicado na OOS. KS/Gini em 0–1;
-<code>gap</code> = Gini DES − Gini OOS em p.p. Tempo por lote: {num(min(tempos_lote), 0)}–{num(max(tempos_lote), 0)} s.</p>"""),
+<code>gap</code> = Gini DES − Gini OOS em p.p. Tempo por lote: {num(min(tempos_lote), 0)}–{num(max(tempos_lote), 0)} s.</p>
+<p>Os cortes saem da <strong>DES inteira</strong> (sem safra de referência): com referência em jan/2019, 150 variáveis sem dado no mês
+ficavam com IV de "tem/não tem dado" (apontamento do agente revisor). Por isso as colunas de estabilidade por safra do pacote
+(<code>cv_iv</code>, <code>psi_faixas_max</code>) não são calculadas aqui: a estabilidade entra na fase 3.2, na etapa de PSI da seleção do
+Yggdrasil e no PSI de rating por safra, e na descrição por safra do <code>profile</code>.</p>"""),
                ("vazamento", "Investigação das suspeitas de vazamento", f"""<p>A regra do pacote marca por nome; a skill manda investigar antes
 de seguir. A evidência vem dos dados, em três frentes:</p>
 <ol><li>limites do próprio pacote para vazamento por dado: IV &gt; 0,5 ou AUC &gt; 0,85 — nenhuma das {len(susp)} chega perto;</li>

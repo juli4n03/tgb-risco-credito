@@ -35,10 +35,27 @@ Cada fase termina com relatório descritivo, grafo HTML e `.excalidraw` em `docu
 | Fase | Conteúdo | Estado |
 |---|---|---|
 | 3.0 | Contexto, ambiente e plano | concluída: [`documentacao/fase_3_0/fase_3_0_relatorio.html`](documentacao/fase_3_0/fase_3_0_relatorio.html) |
-| 3.1 | Triagem com o `data-profiler` | código pronto (`pipeline/31_triagem.py`, Job `tgb_v3_31_triagem`); aguardando a cota do Free Edition |
-| 3.2 | Modelagem com o Yggdrasil | — |
-| 3.3 | Economia de crédito e política | — |
-| 3.4 | Revisão e relatório final V1 × V2 × V3 | — |
+| 3.1 | Triagem com o `data-profiler` | concluída: [`documentacao/fase_3_1/fase_3_1_relatorio.html`](documentacao/fase_3_1/fase_3_1_relatorio.html) — 124 candidatas |
+| 3.2 | Scorecard de comitê com o Yggdrasil | concluída: [`documentacao/fase_3_2/fase_3_2_relatorio.html`](documentacao/fase_3_2/fase_3_2_relatorio.html) — Gini 0,623 no holdout |
+| 3.3 | Economia de crédito e política | concluída: [`documentacao/fase_3_3/fase_3_3_relatorio.html`](documentacao/fase_3_3/fase_3_3_relatorio.html) |
+| 3.4 | Revisão (agente `revisor`) e relatório final V1 × V2 × V3 | concluída: [`documentacao/fase_3_4/v3_relatorio_final.html`](documentacao/fase_3_4/v3_relatorio_final.html) |
+
+## Resultado (holdout de 2020, 455.897 casos)
+
+| Modelo | Gini | KS | Δ Gini V3 − modelo [IC pareado] |
+|---|---|---|---|
+| **V3 · scorecard de comitê (44 variáveis, Yggdrasil)** | **0,623** | **0,477** | — |
+| V2 · XGBoost sem restrição | 0,627 | 0,477 | −0,004 [−0,008; 0,002] — empate |
+| V2 · XGBoost monotônico (@challenger) | 0,617 | 0,469 | +0,006 [0,002; 0,011] |
+| V2 · scorecard (@champion) | 0,603 | 0,458 | +0,020 [0,017; 0,023] |
+
+Política (`analise-credito`): com as premissas-base nenhuma faixa dá prejuízo (corte econômico = aprovar todos); com a mesma
+aprovação de 90%, trocar o scorecard da V2 pelo XGBoost monotônico vale +253 mi u.m. no holdout, e nenhuma premissa do tornado
+inverte o sinal. Escopo: os boostings não foram retreinados (decisão de 22/10/2026); a V3 compara contra as PDs da V2.
+
+**Por que a triagem roda local:** o backend Spark do `data_profiler` monta uma agregação única com 16 estatísticas por coluna e não
+terminou em 95 min no Free Edition; a base da V2 é exportada uma vez (`lib/exportar_base.py`, retomável) e o pacote roda em Polars
+por lotes de colunas. `pipeline/31_triagem.py` e o Job `tgb_v3_31_triagem` ficam como registro dessa tentativa.
 
 ## Estrutura
 
@@ -47,9 +64,10 @@ Cada fase termina com relatório descritivo, grafo HTML e `.excalidraw` em `docu
 | [`contexto/`](contexto) | `empresa.md` e `credito.md`: o contexto que as skills leem (fontes, sentinelas, premissas) |
 | [`lib/`](lib) | `extracao.py` (`extrai()`: SQL do Databricks → Polars via Arrow) e `kit.py` (clone e versões do kit) |
 | [`pipeline/`](pipeline) + [`resources/`](resources) | notebooks e Jobs do Databricks (bundle `tgb_v3` em [`databricks.yml`](databricks.yml)) |
-| `notebooks/` | notebooks locais no padrão da `estilo-analise` (a partir da 3.1) |
+| [`notebooks/`](notebooks) | os 3 notebooks (triagem, modelagem, economia) no padrão da `estilo-analise`, sem output; gerados por `_construtores/` |
+| [`tests/`](tests) | testes da P&L (`lib/economia.py`) contra o `credit_analytics` |
 | [`documentacao/`](documentacao) | relatório, grafo e `.excalidraw` de cada fase, e os geradores em `_gerador/` |
-| `dados/` | extrações e amostras locais (fora do git) |
+| dados | fora do git, em `G:/Meu Drive/Projetos/TCC_Risco_Credito/dados/v3` (`TGB_V3_DADOS` sobrescreve) |
 
 ## Como rodar
 
@@ -57,8 +75,12 @@ Cada fase termina com relatório descritivo, grafo HTML e `.excalidraw` em `docu
 # ambiente: venv da skill data-science (Yggdrasil 0.0.22, data_profiler, credit_analytics, kernel "data-science")
 ~/.claude-local/venvs/data-science/Scripts/python -c "import sys; sys.path.insert(0, '.'); from v3.lib import kit; print(kit.confere())"
 
-# Databricks (a partir de v3/)
-cd v3 && databricks bundle deploy -t dev -p DEFAULT && databricks bundle run tgb_v3_triagem -t dev -p DEFAULT
+# base da V2 (uma vez; precisa do SQL warehouse do Databricks)
+~/.claude-local/venvs/data-science/Scripts/python v3/lib/exportar_base.py
+
+# triagem → modelagem → economia (notebooks executados com nbclient) e documentação das fases 3.1–3.4
+~/.claude-local/venvs/data-science/Scripts/python v3/notebooks/_construtores/rodar_tudo.py
+~/.claude-local/venvs/data-science/Scripts/python -m pytest v3/tests -q
 
 # documentação da fase 3.0
 ~/.claude-local/venvs/data-science/Scripts/python v3/documentacao/_gerador/exportar_fase_3_0.py
