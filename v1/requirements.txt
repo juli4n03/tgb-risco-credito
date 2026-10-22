@@ -1,0 +1,25 @@
+# Processamento
+pyspark
+pandas
+numpy
+pyarrow
+polars            # apenas no notebook 01 (versão POLARS)
+
+# Modelagem e seleção de variáveis
+scikit-learn
+xgboost
+optbinning
+pydantic
+
+# Visualização e saídas
+matplotlib
+seaborn
+openpyxl
+python-dateutil
+
+# Dados e ambiente
+kaggle            # scripts/download_data.py
+jupyter
+
+# Pacote local (src/tgb)
+-e .

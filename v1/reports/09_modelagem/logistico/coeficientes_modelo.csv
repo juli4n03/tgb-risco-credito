@@ -1,0 +1,688 @@
+Variável;Coeficiente;Efeito
+Categoria_mais_frequente_status_219L_6_0M_ohe_R;4.98;Aumenta Risco
+education_88M1M_ohe_c8e1a1d0;-3.46;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_P140_48_169;-2.39;Diminui Risco
+Categoria_mais_frequente_status_219L_3_0M_ohe_P;-2.31;Diminui Risco
+Categoria_mais_frequente_status_219L_6_0M_ohe_L;1.65;Aumenta Risco
+Categoria_mais_frequente_profession_152M_3_0M_ohe_P19_109_56;-1.61;Diminui Risco
+Categoria_mais_frequente_profession_152M_6_0M_ohe_P19_109_56;-1.61;Diminui Risco
+Categoria_mais_frequente_profession_152M_6_0M_ohe_P30_22_19;-1.50;Diminui Risco
+Categoria_mais_frequente_profession_152M_3_0M_ohe_P30_22_19;-1.50;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_P140_48_169;-1.49;Diminui Risco
+Categoria_mais_frequente_status_219L_6_0M_ohe_P;-1.48;Diminui Risco
+Categoria_mais_frequente_status_219L_3_0M_ohe_R;-1.11;Diminui Risco
+Categoria_mais_frequente_profession_152M_6_0M_ohe_P141_77_135;-1.10;Diminui Risco
+Categoria_mais_frequente_profession_152M_3_0M_ohe_P141_77_135;-1.10;Diminui Risco
+maritalst_893M6M_ohe_ecd83604;1.10;Aumenta Risco
+maritalst_893M1M_ohe_ecd83604;0.98;Aumenta Risco
+Categoria_mais_frequente_education_1138M_6_0M_ohe_P17_36_170;-0.83;Diminui Risco
+Categoria_mais_frequente_status_219L_3_0M_ohe_S;0.79;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_P217_110_186;0.71;Aumenta Risco
+maritalst_893M3M_ohe_ecd83604;-0.67;Diminui Risco
+education_88M3M_ohe_a34a13c8;-0.59;Diminui Risco
+education_88M1M_ohe_a34a13c8;0.54;Aumenta Risco
+Categoria_mais_frequente_education_1138M_3_0M_ohe_P157_18_172;-0.53;Diminui Risco
+education_1103M6M_ohe_c8e1a1d0;0.52;Aumenta Risco
+Categoria_mais_frequente_education_1138M_6_0M_ohe_P157_18_172;0.49;Aumenta Risco
+Categoria_mais_frequente_rejectreason_755M_3_0M_ohe_P45_84_106;0.48;Aumenta Risco
+Categoria_mais_frequente_rejectreason_755M_3_0M_ohe_P48_22_32;-0.48;Diminui Risco
+Categoria_mais_frequente_education_1138M_6_0M_ohe_P33_146_175;-0.46;Diminui Risco
+maritalst_385M6M_ohe_ecd83604;0.45;Aumenta Risco
+Categoria_mais_frequente_rejectreason_755M_3_0M_ohe_P94_109_143;-0.41;Diminui Risco
+education_1103M6M_ohe_39a0853f;0.40;Aumenta Risco
+maritalst_893M6M_ohe_46b968c3;0.39;Aumenta Risco
+Categoria_mais_frequente_rejectreason_755M_3_0M_ohe_P198_131_9;-0.37;Diminui Risco
+Categoria_mais_frequente_status_219L_6_0M_ohe_N;0.35;Aumenta Risco
+maritalst_893M1M_ohe_977b2a70;0.34;Aumenta Risco
+maritalst_385M1M_ohe_ecd83604;-0.34;Diminui Risco
+Categoria_mais_frequente_status_219L_6_0M_ohe_K;-0.33;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_P217_110_186;-0.31;Diminui Risco
+diff_assignmentdate_4527235D6M_binned_ohe_Missing;0.31;Aumenta Risco
+diff_assignmentdate_4527235D6M_binned_ohe_(-inf, inf);-0.31;Diminui Risco
+diff_firstclxcampaign_1125D6M_binned_ohe_Missing;0.31;Aumenta Risco
+diff_firstclxcampaign_1125D6M_binned_ohe_(-inf, inf);-0.31;Diminui Risco
+education_88M3M_ohe_c8e1a1d0;0.30;Aumenta Risco
+education_88M6M_ohe_c8e1a1d0;-0.30;Diminui Risco
+maritalst_893M6M_ohe_1a19667c;0.28;Aumenta Risco
+Categoria_mais_frequente_rejectreason_755M_3_0M_ohe_P121_60_164;-0.27;Diminui Risco
+diff_lastdelinqdate_224D6M_binned_ohe_(-inf, inf);0.27;Aumenta Risco
+diff_lastdelinqdate_224D6M_binned_ohe_Missing;-0.27;Diminui Risco
+education_88M6M_ohe_a34a13c8;0.25;Aumenta Risco
+education_88M6M_ohe_6b2ae0fa;-0.25;Diminui Risco
+Categoria_mais_frequente_status_219L_6_0M_ohe_S;-0.24;Diminui Risco
+education_1103M6M_ohe_6b2ae0fa;-0.21;Diminui Risco
+Max_num_letras_inittransactioncode_279L_6_0M_binned_ohe_[3.50, inf);0.20;Aumenta Risco
+Categoria_mais_frequente_credtype_587L_6_0M_ohe_REL;-0.20;Diminui Risco
+education_88M1M_ohe_717ddd49;0.20;Aumenta Risco
+maritalst_893M1M_ohe_1a19667c;0.20;Aumenta Risco
+Categoria_mais_frequente_status_219L_6_0M_ohe_D;0.19;Aumenta Risco
+maritalst_385M6M_ohe_b6cabe76;0.19;Aumenta Risco
+Categoria_mais_frequente_education_1138M_6_0M_ohe_P97_36_170;0.18;Aumenta Risco
+Categoria_mais_frequente_education_1138M_6_0M_ohe_P106_81_188;-0.18;Diminui Risco
+Categoria_mais_frequente_credtype_587L_3_0M_ohe_REL;-0.18;Diminui Risco
+Categoria_mais_frequente_credtype_587L_6_0M_ohe_COL;0.18;Aumenta Risco
+diff_lastrejectdate_50D6M_binned_ohe_Missing;-0.16;Diminui Risco
+diff_lastrejectdate_50D6M_binned_ohe_(-inf, inf);0.16;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_P67_102_161;0.16;Aumenta Risco
+maritalst_893M6M_ohe_e18430ff;0.15;Aumenta Risco
+Categoria_mais_frequente_education_1138M_3_0M_ohe_P17_36_170;-0.14;Diminui Risco
+Num_categorias_distintas_rejectreason_755M_6_0M_binned_ohe_[1.50, inf);0.14;Aumenta Risco
+maritalst_893M3M_ohe_e18430ff;0.14;Aumenta Risco
+maritalst_893M3M_ohe_1a19667c;0.14;Aumenta Risco
+maritalst_893M1M_ohe_46b968c3;0.13;Aumenta Risco
+diff_lastapplicationdate_877D6M_binned_ohe_Missing;-0.13;Diminui Risco
+diff_lastapplicationdate_877D6M_binned_ohe_(-inf, inf);0.13;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_P60_146_156;0.13;Aumenta Risco
+diff_dtlastpmtallstes_4499206D6M_binned_ohe_[17.50, inf);0.12;Aumenta Risco
+Categoria_mais_frequente_status_219L_6_0M_ohe_T;-0.12;Diminui Risco
+Categoria_mais_frequente_education_1138M_3_0M_ohe_P106_81_188;0.12;Aumenta Risco
+diff_lastapprdate_640D6M_binned_ohe_[179.50, inf);-0.12;Diminui Risco
+diff_maxdpdinstldate_3546855D6M_binned_ohe_(-inf, inf);0.12;Aumenta Risco
+diff_maxdpdinstldate_3546855D6M_binned_ohe_Missing;-0.12;Diminui Risco
+maritalst_385M1M_ohe_b6cabe76;-0.11;Diminui Risco
+education_1103M6M_ohe_a55475b1;0.11;Aumenta Risco
+diff_responsedate_4527233D3M_binned_ohe_(-inf, 20.50);-0.10;Diminui Risco
+education_1103M3M_ohe_c8e1a1d0;-0.10;Diminui Risco
+diff_lastapprdate_640D6M_binned_ohe_Missing;0.10;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_P169_115_83;0.10;Aumenta Risco
+diff_dtlastpmtallstes_4499206D6M_binned_ohe_(-inf, 17.50);-0.10;Diminui Risco
+maritalst_385M6M_ohe_a7fcb6e5;0.09;Aumenta Risco
+Categoria_mais_frequente_status_219L_3_0M_ohe_T;-0.09;Diminui Risco
+diff_responsedate_1012D6M_binned_ohe_(-inf, 42.50);-0.09;Diminui Risco
+education_88M3M_ohe_717ddd49;-0.09;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_P149_40_170;0.09;Aumenta Risco
+education_1103M6M_ohe_717ddd49;0.09;Aumenta Risco
+diff_lastapprdate_640D6M_binned_ohe_(-inf, 179.50);-0.08;Diminui Risco
+Max_num_letras_inittransactioncode_279L_6_0M_binned_ohe_(-inf, 3.50);-0.08;Diminui Risco
+maritalst_385M6M_ohe_38c061ee;0.07;Aumenta Risco
+maritalst_385M1M_ohe_38c061ee;0.07;Aumenta Risco
+diff_lastactivateddate_801D6M_binned_ohe_(-inf, 176.50);-0.07;Diminui Risco
+education_88M1M_ohe_6b2ae0fa;0.07;Aumenta Risco
+education_88M3M_ohe_6b2ae0fa;0.07;Aumenta Risco
+diff_lastactivateddate_801D6M_binned_ohe_Missing;0.07;Aumenta Risco
+Max_num_letras_education_1138M_6_0M_binned_ohe_[9.00, inf);0.07;Aumenta Risco
+Categoria_mais_frequente_inittransactioncode_279L_6_0M_ohe_POS;0.06;Aumenta Risco
+Max_num_letras_rejectreason_755M_3_0M_binned_ohe_[9.50, inf);-0.06;Diminui Risco
+maritalst_893M3M_ohe_46b968c3;0.06;Aumenta Risco
+Categoria_mais_frequente_credtype_587L_3_0M_ohe_COL;0.06;Aumenta Risco
+diff_responsedate_4527233D3M_binned_ohe_[20.50, inf);0.06;Aumenta Risco
+Max_num_letras_cancelreason_3545846M_3_0M_binned_ohe_(-inf, 8.50);-0.06;Diminui Risco
+diff_lastapprdate_640D3M_binned_ohe_[91.50, inf);-0.06;Diminui Risco
+maritalst_385M3M_ohe_38c061ee;0.06;Aumenta Risco
+Categoria_mais_frequente_education_1138M_3_0M_ohe_P97_36_170;0.05;Aumenta Risco
+education_1103M1M_ohe_6b2ae0fa;0.05;Aumenta Risco
+diff_responsedate_1012D6M_binned_ohe_Missing;0.05;Aumenta Risco
+Categoria_mais_frequente_status_219L_3_0M_ohe_N;-0.05;Diminui Risco
+diff_lastrejectdate_50D3M_binned_ohe_Missing;-0.05;Diminui Risco
+diff_lastrejectdate_50D3M_binned_ohe_(-inf, inf);0.05;Aumenta Risco
+Min_num_letras_credtype_587L_6_0M_binned_ohe_(-inf, inf);0.05;Aumenta Risco
+Max_num_letras_credtype_587L_6_0M_binned_ohe_(-inf, inf);0.05;Aumenta Risco
+Max_num_letras_inittransactioncode_279L_6_0M_binned_ohe_Missing;-0.05;Diminui Risco
+Min_num_letras_credtype_587L_6_0M_binned_ohe_Missing;-0.05;Diminui Risco
+Max_num_letras_credtype_587L_6_0M_binned_ohe_Missing;-0.05;Diminui Risco
+Min_num_letras_inittransactioncode_279L_6_0M_binned_ohe_Missing;-0.05;Diminui Risco
+Min_num_letras_inittransactioncode_279L_6_0M_binned_ohe_(-inf, 3.50);0.05;Aumenta Risco
+Categoria_mais_frequente_status_219L_3_0M_ohe_A;0.05;Aumenta Risco
+Max_num_letras_rejectreason_755M_3_0M_binned_ohe_(-inf, 9.50);0.05;Aumenta Risco
+maritalst_385M6M_ohe_3439d993;-0.05;Diminui Risco
+Categoria_mais_frequente_inittransactioncode_279L_3_0M_ohe_NDF;0.05;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_P177_117_192;-0.05;Diminui Risco
+Max_num_letras_cancelreason_3545846M_3_0M_binned_ohe_[8.50, inf);0.04;Aumenta Risco
+education_1103M1M_ohe_717ddd49;0.04;Aumenta Risco
+Min_num_letras_rejectreason_755M_6_0M_binned_ohe_[8.50, inf);0.04;Aumenta Risco
+amount_4527230A_desvio_padrao1M_binned_ohe_(-inf, inf);-0.04;Diminui Risco
+recorddate_4527225D_grupo_desvio_padrao1M_binned_ohe_(-inf, inf);-0.04;Diminui Risco
+amount_4527230A_desvio_padrao1M_binned_ohe_Missing;0.04;Aumenta Risco
+recorddate_4527225D_grupo_desvio_padrao1M_binned_ohe_Missing;0.04;Aumenta Risco
+diff_lastapprdate_640D3M_binned_ohe_(-inf, 91.50);0.04;Aumenta Risco
+Total_registros_inittransactioncode_279L_6_0M_binned_ohe_[1.50, inf);0.04;Aumenta Risco
+Total_registros_credtype_587L_6_0M_binned_ohe_[1.50, inf);0.04;Aumenta Risco
+diff_lastactivateddate_801D6M_binned_ohe_[176.50, inf);-0.04;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_P46_145_78;0.04;Aumenta Risco
+Num_categorias_distintas_rejectreason_755M_6_0M_binned_ohe_(-inf, 1.50);-0.04;Diminui Risco
+Min_num_letras_cancelreason_3545846M_3_0M_binned_ohe_(-inf, 8.50);0.04;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_P46_145_78;0.04;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_P169_115_83;0.04;Aumenta Risco
+Min_num_letras_cancelreason_3545846M_3_0M_binned_ohe_[8.50, inf);-0.03;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_P177_117_192;-0.03;Diminui Risco
+maritalst_893M3M_ohe_977b2a70;0.03;Aumenta Risco
+Categoria_mais_frequente_status_219L_3_0M_ohe_K;-0.03;Diminui Risco
+diff_lastapplicationdate_877D3M_binned_ohe_Missing;-0.03;Diminui Risco
+diff_lastapplicationdate_877D3M_binned_ohe_(-inf, inf);0.03;Aumenta Risco
+Categoria_mais_frequente_status_219L_6_0M_ohe_A;-0.03;Diminui Risco
+maritalst_385M1M_ohe_a7fcb6e5;0.03;Aumenta Risco
+Num_categorias_distintas_status_219L_6_0M_binned_ohe_[1.50, inf);-0.03;Diminui Risco
+0_Minimo_mainoccupationinc_437A_6_0M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+0_Primeiro_Valor_mainoccupationinc_437A_6_0M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+0_Soma_mainoccupationinc_437A_6_0M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+0_Media__mainoccupationinc_437A_6_0M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+0_Maximo_mainoccupationinc_437A_6_0M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+0_Media__mainoccupationinc_437A_6_0M_binned_ohe_Missing;0.03;Aumenta Risco
+0_Minimo_mainoccupationinc_437A_6_0M_binned_ohe_Missing;0.03;Aumenta Risco
+0_Primeiro_Valor_mainoccupationinc_437A_6_0M_binned_ohe_Missing;0.03;Aumenta Risco
+0_Maximo_mainoccupationinc_437A_6_0M_binned_ohe_Missing;0.03;Aumenta Risco
+0_Soma_mainoccupationinc_437A_6_0M_binned_ohe_Missing;0.03;Aumenta Risco
+recorddate_4527225D_grupo_desvio_padrao3M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+amount_4527230A_desvio_padrao6M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+recorddate_4527225D_grupo_desvio_padrao6M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+amount_4527230A_desvio_padrao3M_binned_ohe_(-inf, inf);-0.03;Diminui Risco
+recorddate_4527225D_grupo_desvio_padrao6M_binned_ohe_Missing;0.03;Aumenta Risco
+amount_4527230A_desvio_padrao3M_binned_ohe_Missing;0.03;Aumenta Risco
+amount_4527230A_desvio_padrao6M_binned_ohe_Missing;0.03;Aumenta Risco
+recorddate_4527225D_grupo_desvio_padrao3M_binned_ohe_Missing;0.03;Aumenta Risco
+education_1103M3M_ohe_39a0853f;0.03;Aumenta Risco
+maritalst_893M6M_ohe_977b2a70;0.03;Aumenta Risco
+diff_responsedate_1012D6M_binned_ohe_[42.50, inf);-0.03;Diminui Risco
+Min_num_letras_inittransactioncode_279L_6_0M_binned_ohe_[3.50, inf);0.03;Aumenta Risco
+education_1103M1M_ohe_39a0853f;0.03;Aumenta Risco
+maritalst_893M1M_ohe_e18430ff;0.03;Aumenta Risco
+education_1103M1M_ohe_c8e1a1d0;-0.03;Diminui Risco
+education_88M6M_ohe_a55475b1;0.03;Aumenta Risco
+amount_4527230A_minimo1M_binned_ohe_(-inf, 321.10);0.03;Aumenta Risco
+Max_num_letras_education_1138M_6_0M_binned_ohe_(-inf, 9.00);-0.03;Diminui Risco
+Categoria_mais_frequente_inittransactioncode_279L_3_0M_ohe_POS;-0.03;Diminui Risco
+Categoria_mais_frequente_rejectreason_755M_3_0M_ohe_P99_56_166;-0.03;Diminui Risco
+diff_dtlastpmtallstes_4499206D6M_binned_ohe_Missing;-0.02;Diminui Risco
+Max_num_letras_inittransactioncode_279L_3_0M_binned_ohe_[3.50, inf);-0.02;Diminui Risco
+0_Media__credamount_590A_6_0M_binned_ohe_(-inf, 13881.50);-0.02;Diminui Risco
+0_Soma_credamount_590A_6_0M_binned_ohe_(-inf, 13881.50);-0.02;Diminui Risco
+0_Primeiro_Valor_credamount_590A_6_0M_binned_ohe_(-inf, 13881.50);-0.02;Diminui Risco
+0_Minimo_credamount_590A_6_0M_binned_ohe_(-inf, 13881.50);-0.02;Diminui Risco
+0_Maximo_credamount_590A_6_0M_binned_ohe_(-inf, 13881.50);-0.02;Diminui Risco
+0_Contagem_credamount_590A_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Contagem_mainoccupationinc_437A_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Contagem_annuity_853A_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Contagem_actualdpd_943P_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Contagem_credacc_credlmt_575A_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Contagem_downpmt_134A_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Contagem_annuity_853A_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Contagem_downpmt_134A_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Contagem_actualdpd_943P_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Contagem_credamount_590A_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Contagem_mainoccupationinc_437A_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Contagem_credacc_credlmt_575A_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+diff_lastactivateddate_801D3M_binned_ohe_(-inf, 85.50);-0.02;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_P60_146_156;-0.02;Diminui Risco
+diff_responsedate_4527233D1M_binned_ohe_[7.50, inf);0.02;Aumenta Risco
+maritalst_385M1M_ohe_3439d993;0.02;Aumenta Risco
+num_letras_maritalst_893M6M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_description_5085714M6M_binned_ohe_Missing;-0.02;Diminui Risco
+diff_responsedate_4527233D6M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_education_88M6M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_education_1103M6M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_maritalst_385M6M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_maritalst_893M6M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_description_5085714M6M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_education_1103M6M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_maritalst_385M6M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_education_88M6M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+diff_responsedate_4527233D6M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+0_Media__actualdpd_943P_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Primeiro_Valor_actualdpd_943P_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Minimo_actualdpd_943P_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Soma_actualdpd_943P_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Maximo_actualdpd_943P_6_0M_binned_ohe_Missing;0.02;Aumenta Risco
+0_Minimo_actualdpd_943P_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Maximo_actualdpd_943P_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Primeiro_Valor_actualdpd_943P_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Media__actualdpd_943P_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Soma_actualdpd_943P_6_0M_binned_ohe_(-inf, inf);-0.02;Diminui Risco
+0_Soma_credamount_590A_6_0M_binned_ohe_[58832.20, inf);0.02;Aumenta Risco
+0_Primeiro_Valor_credamount_590A_6_0M_binned_ohe_[58832.20, inf);0.02;Aumenta Risco
+0_Maximo_credamount_590A_6_0M_binned_ohe_[58832.20, inf);0.02;Aumenta Risco
+0_Media__credamount_590A_6_0M_binned_ohe_[58832.20, inf);0.02;Aumenta Risco
+0_Minimo_credamount_590A_6_0M_binned_ohe_[58832.20, inf);0.02;Aumenta Risco
+maritalst_385M3M_ohe_ecd83604;0.02;Aumenta Risco
+Total_registros_credtype_587L_6_0M_binned_ohe_(-inf, 1.50);-0.02;Diminui Risco
+Total_registros_inittransactioncode_279L_6_0M_binned_ohe_(-inf, 1.50);-0.02;Diminui Risco
+Categoria_mais_frequente_status_219L_3_0M_ohe_D;0.02;Aumenta Risco
+maritalst_385M3M_ohe_a7fcb6e5;0.02;Aumenta Risco
+Max_num_letras_cancelreason_3545846M_6_0M_binned_ohe_[10.50, inf);0.02;Aumenta Risco
+0_Media__mainoccupationinc_437A_3_0M_binned_ohe_Missing;-0.02;Diminui Risco
+0_Primeiro_Valor_mainoccupationinc_437A_3_0M_binned_ohe_Missing;-0.02;Diminui Risco
+0_Maximo_mainoccupationinc_437A_3_0M_binned_ohe_Missing;-0.02;Diminui Risco
+0_Minimo_mainoccupationinc_437A_3_0M_binned_ohe_Missing;-0.02;Diminui Risco
+0_Soma_mainoccupationinc_437A_3_0M_binned_ohe_Missing;-0.02;Diminui Risco
+0_Maximo_mainoccupationinc_437A_3_0M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+0_Soma_mainoccupationinc_437A_3_0M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+0_Primeiro_Valor_mainoccupationinc_437A_3_0M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+0_Minimo_mainoccupationinc_437A_3_0M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+0_Media__mainoccupationinc_437A_3_0M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_maritalst_385M1M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_education_88M1M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_description_5085714M1M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_maritalst_893M1M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_education_1103M1M_binned_ohe_(-inf, inf);0.02;Aumenta Risco
+num_letras_maritalst_893M1M_binned_ohe_Missing;-0.02;Diminui Risco
+diff_responsedate_4527233D1M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_education_88M1M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_description_5085714M1M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_maritalst_385M1M_binned_ohe_Missing;-0.02;Diminui Risco
+num_letras_education_1103M1M_binned_ohe_Missing;-0.02;Diminui Risco
+Categoria_mais_frequente_inittransactioncode_279L_6_0M_ohe_CASH;0.02;Aumenta Risco
+education_88M1M_ohe_a55475b1;0.02;Aumenta Risco
+maritalst_385M1M_ohe_a55475b1;0.02;Aumenta Risco
+maritalst_893M1M_ohe_a55475b1;0.01;Aumenta Risco
+Num_categorias_distintas_status_219L_6_0M_binned_ohe_(-inf, 1.50);0.01;Aumenta Risco
+amount_4527230A_minimo1M_binned_ohe_[321.10, inf);-0.01;Diminui Risco
+diff_firstdatedue_489D3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+diff_firstdatedue_489D3M_binned_ohe_Missing;-0.01;Diminui Risco
+maritalst_385M3M_ohe_b6cabe76;0.01;Aumenta Risco
+diff_lastactivateddate_801D3M_binned_ohe_[85.50, inf);0.01;Aumenta Risco
+Categoria_mais_frequente_rejectreason_755M_3_0M_ohe_a55475b1;0.01;Aumenta Risco
+Categoria_mais_frequente_education_1138M_6_0M_ohe_a55475b1;0.01;Aumenta Risco
+Min_num_letras_credtype_587L_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+Max_num_letras_credtype_587L_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+Min_num_letras_inittransactioncode_279L_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+Max_num_letras_inittransactioncode_279L_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+Min_num_letras_inittransactioncode_279L_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+Min_num_letras_credtype_587L_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+Max_num_letras_credtype_587L_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+Categoria_mais_frequente_credtype_587L_3_0M_ohe_CAL;-0.01;Diminui Risco
+Min_num_letras_cancelreason_3545846M_6_0M_binned_ohe_[10.50, inf);0.01;Aumenta Risco
+diff_dateofbirth_337D1M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+diff_dateofbirth_337D1M_binned_ohe_Missing;0.01;Aumenta Risco
+Min_num_letras_rejectreason_755M_6_0M_binned_ohe_(-inf, 8.50);-0.01;Diminui Risco
+diff_firstdatedue_489D6M_binned_ohe_Missing;0.01;Aumenta Risco
+diff_firstdatedue_489D6M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+amount_4527230A_minimo3M_binned_ohe_(-inf, 321.10);-0.01;Diminui Risco
+amount_4527230A_minimo6M_binned_ohe_(-inf, 321.10);-0.01;Diminui Risco
+0_Minimo_credamount_590A_3_0M_binned_ohe_(-inf, 48779.70);-0.01;Diminui Risco
+0_Soma_credamount_590A_3_0M_binned_ohe_(-inf, 48779.70);-0.01;Diminui Risco
+0_Primeiro_Valor_credamount_590A_3_0M_binned_ohe_(-inf, 48779.70);-0.01;Diminui Risco
+0_Media__credamount_590A_3_0M_binned_ohe_(-inf, 48779.70);-0.01;Diminui Risco
+0_Maximo_credamount_590A_3_0M_binned_ohe_(-inf, 48779.70);-0.01;Diminui Risco
+Categoria_mais_frequente_inittransactioncode_279L_6_0M_ohe_NDF;-0.01;Diminui Risco
+Categoria_mais_frequente_credtype_587L_6_0M_ohe_CAL;-0.01;Diminui Risco
+Num_categorias_distintas_credtype_587L_6_0M_binned_ohe_[1.50, inf);0.01;Aumenta Risco
+amount_4527230A_minimo6M_binned_ohe_[321.10, inf);0.01;Aumenta Risco
+amount_4527230A_minimo3M_binned_ohe_[321.10, inf);0.01;Aumenta Risco
+Categoria_mais_frequente_education_1138M_3_0M_ohe_P33_146_175;0.01;Aumenta Risco
+Max_num_letras_cancelreason_3545846M_6_0M_binned_ohe_(-inf, 10.50);-0.01;Diminui Risco
+Categoria_mais_frequente_inittransactioncode_279L_3_0M_ohe_CASH;-0.01;Diminui Risco
+0_Minimo_annuity_853A_3_0M_binned_ohe_[2071.50, inf);-0.01;Diminui Risco
+0_Primeiro_Valor_annuity_853A_3_0M_binned_ohe_[2071.50, inf);-0.01;Diminui Risco
+0_Media__annuity_853A_3_0M_binned_ohe_[2071.50, inf);-0.01;Diminui Risco
+0_Maximo_annuity_853A_3_0M_binned_ohe_[2071.50, inf);-0.01;Diminui Risco
+0_Soma_annuity_853A_3_0M_binned_ohe_[2071.50, inf);-0.01;Diminui Risco
+recorddate_4527225D_grupo_maximo1M_binned_ohe_(-inf, 24.50);-0.01;Diminui Risco
+recorddate_4527225D_grupo_media1M_binned_ohe_(-inf, 24.50);-0.01;Diminui Risco
+recorddate_4527225D_grupo_minimo1M_binned_ohe_(-inf, 24.50);-0.01;Diminui Risco
+diff_responsedate_4527233D1M_binned_ohe_(-inf, 7.50);0.01;Aumenta Risco
+education_1103M1M_ohe_a55475b1;-0.01;Diminui Risco
+0_Minimo_credamount_590A_3_0M_binned_ohe_[48779.70, inf);0.01;Aumenta Risco
+0_Media__credamount_590A_3_0M_binned_ohe_[48779.70, inf);0.01;Aumenta Risco
+0_Primeiro_Valor_credamount_590A_3_0M_binned_ohe_[48779.70, inf);0.01;Aumenta Risco
+0_Soma_credamount_590A_3_0M_binned_ohe_[48779.70, inf);0.01;Aumenta Risco
+0_Maximo_credamount_590A_3_0M_binned_ohe_[48779.70, inf);0.01;Aumenta Risco
+0_Media__credacc_credlmt_575A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Primeiro_Valor_credacc_credlmt_575A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Maximo_credacc_credlmt_575A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Soma_credacc_credlmt_575A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Minimo_credacc_credlmt_575A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Maximo_credacc_credlmt_575A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Media__credacc_credlmt_575A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Primeiro_Valor_credacc_credlmt_575A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Soma_credacc_credlmt_575A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Minimo_credacc_credlmt_575A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_3_0M_ohe_a55475b1;-0.01;Diminui Risco
+maritalst_385M3M_ohe_3439d993;-0.01;Diminui Risco
+recorddate_4527225D_grupo_media3M_binned_ohe_[77.50, 84.50);0.01;Aumenta Risco
+recorddate_4527225D_grupo_maximo3M_binned_ohe_[77.50, 84.50);0.01;Aumenta Risco
+recorddate_4527225D_grupo_media6M_binned_ohe_[167.50, 174.50);0.01;Aumenta Risco
+recorddate_4527225D_grupo_minimo6M_binned_ohe_[167.50, 174.50);0.01;Aumenta Risco
+recorddate_4527225D_grupo_minimo3M_binned_ohe_[77.50, 84.50);0.01;Aumenta Risco
+recorddate_4527225D_grupo_maximo6M_binned_ohe_[167.50, 174.50);0.01;Aumenta Risco
+Categoria_mais_frequente_education_1138M_3_0M_ohe_a55475b1;-0.01;Diminui Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_P67_102_161;-0.01;Diminui Risco
+maritalst_385M3M_ohe_a55475b1;-0.01;Diminui Risco
+education_88M6M_ohe_717ddd49;0.01;Aumenta Risco
+amount_4527230A_soma6M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_range6M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_minimo3M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_soma6M_binned_ohe_Missing;-0.01;Diminui Risco
+name_4527232M_frequencia_modo6M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_minimo6M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_media3M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_range3M_binned_ohe_Missing;-0.01;Diminui Risco
+name_4527232M_contagem_total3M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_soma3M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_minimo6M_binned_ohe_Missing;-0.01;Diminui Risco
+name_4527232M_contagem_distintos3M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_media6M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_media3M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_minimo3M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_maximo3M_binned_ohe_Missing;-0.01;Diminui Risco
+name_4527232M_contagem_total6M_binned_ohe_Missing;-0.01;Diminui Risco
+name_4527232M_frequencia_modo3M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_maximo6M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_media6M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_maximo3M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_range6M_binned_ohe_Missing;-0.01;Diminui Risco
+name_4527232M_contagem_distintos6M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_range3M_binned_ohe_Missing;-0.01;Diminui Risco
+recorddate_4527225D_grupo_maximo6M_binned_ohe_Missing;-0.01;Diminui Risco
+amount_4527230A_soma3M_binned_ohe_Missing;-0.01;Diminui Risco
+name_4527232M_frequencia_modo6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+amount_4527230A_soma6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+amount_4527230A_range6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+amount_4527230A_maximo3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+name_4527232M_contagem_total6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+amount_4527230A_maximo6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+name_4527232M_contagem_total3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+recorddate_4527225D_grupo_soma3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+amount_4527230A_media3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+recorddate_4527225D_grupo_soma6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+recorddate_4527225D_grupo_range3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+name_4527232M_contagem_distintos6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+name_4527232M_frequencia_modo3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+amount_4527230A_media6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+name_4527232M_contagem_distintos3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+amount_4527230A_soma3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+amount_4527230A_range3M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+recorddate_4527225D_grupo_range6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_P149_40_170;0.01;Aumenta Risco
+maritalst_893M6M_ohe_a55475b1;0.01;Aumenta Risco
+diff_dateofbirth_337D6M_binned_ohe_Missing;-0.01;Diminui Risco
+diff_dateofbirth_337D6M_binned_ohe_(-inf, inf);0.01;Aumenta Risco
+0_Contagem_downpmt_134A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Contagem_credamount_590A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Contagem_annuity_853A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Contagem_actualdpd_943P_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Contagem_mainoccupationinc_437A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Contagem_credacc_credlmt_575A_3_0M_binned_ohe_Missing;0.01;Aumenta Risco
+0_Contagem_downpmt_134A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Contagem_credacc_credlmt_575A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Contagem_annuity_853A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Contagem_credamount_590A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Contagem_mainoccupationinc_437A_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+0_Contagem_actualdpd_943P_3_0M_binned_ohe_(-inf, inf);-0.01;Diminui Risco
+maritalst_385M6M_ohe_a55475b1;-0.01;Diminui Risco
+Num_categorias_distintas_cancelreason_3545846M_6_0M_binned_ohe_[1.50, inf);0.01;Aumenta Risco
+0_Soma_annuity_853A_3_0M_binned_ohe_(-inf, 2071.50);0.00;Aumenta Risco
+0_Maximo_annuity_853A_3_0M_binned_ohe_(-inf, 2071.50);0.00;Aumenta Risco
+0_Primeiro_Valor_annuity_853A_3_0M_binned_ohe_(-inf, 2071.50);0.00;Aumenta Risco
+0_Minimo_annuity_853A_3_0M_binned_ohe_(-inf, 2071.50);0.00;Aumenta Risco
+0_Media__annuity_853A_3_0M_binned_ohe_(-inf, 2071.50);0.00;Aumenta Risco
+recorddate_4527225D_grupo_media1M_binned_ohe_Missing;0.00;Aumenta Risco
+amount_4527230A_media1M_binned_ohe_Missing;0.00;Aumenta Risco
+recorddate_4527225D_grupo_range1M_binned_ohe_Missing;0.00;Aumenta Risco
+amount_4527230A_minimo1M_binned_ohe_Missing;0.00;Aumenta Risco
+recorddate_4527225D_grupo_minimo1M_binned_ohe_Missing;0.00;Aumenta Risco
+amount_4527230A_soma1M_binned_ohe_Missing;0.00;Aumenta Risco
+name_4527232M_contagem_distintos1M_binned_ohe_Missing;0.00;Aumenta Risco
+amount_4527230A_range1M_binned_ohe_Missing;0.00;Aumenta Risco
+name_4527232M_frequencia_modo1M_binned_ohe_Missing;0.00;Aumenta Risco
+recorddate_4527225D_grupo_maximo1M_binned_ohe_Missing;0.00;Aumenta Risco
+name_4527232M_contagem_total1M_binned_ohe_Missing;0.00;Aumenta Risco
+recorddate_4527225D_grupo_soma1M_binned_ohe_Missing;0.00;Aumenta Risco
+amount_4527230A_maximo1M_binned_ohe_Missing;0.00;Aumenta Risco
+amount_4527230A_media1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+name_4527232M_contagem_total1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+recorddate_4527225D_grupo_range1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+recorddate_4527225D_grupo_soma1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+name_4527232M_frequencia_modo1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+amount_4527230A_range1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+name_4527232M_contagem_distintos1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+amount_4527230A_soma1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+amount_4527230A_maximo1M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+diff_lastactivateddate_801D3M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Media__annuity_853A_6_0M_binned_ohe_[1037.90, inf);0.00;Aumenta Risco
+0_Primeiro_Valor_annuity_853A_6_0M_binned_ohe_[1037.90, inf);0.00;Aumenta Risco
+0_Minimo_annuity_853A_6_0M_binned_ohe_[1037.90, inf);0.00;Aumenta Risco
+0_Maximo_annuity_853A_6_0M_binned_ohe_[1037.90, inf);0.00;Aumenta Risco
+0_Soma_annuity_853A_6_0M_binned_ohe_[1037.90, inf);0.00;Aumenta Risco
+0_Primeiro_Valor_credamount_590A_6_0M_binned_ohe_[13881.50, 58832.20);0.00;Aumenta Risco
+0_Minimo_credamount_590A_6_0M_binned_ohe_[13881.50, 58832.20);0.00;Aumenta Risco
+0_Media__credamount_590A_6_0M_binned_ohe_[13881.50, 58832.20);0.00;Aumenta Risco
+0_Maximo_credamount_590A_6_0M_binned_ohe_[13881.50, 58832.20);0.00;Aumenta Risco
+0_Soma_credamount_590A_6_0M_binned_ohe_[13881.50, 58832.20);0.00;Aumenta Risco
+0_Soma_downpmt_134A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Maximo_credamount_590A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Media__downpmt_134A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Media__annuity_853A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Maximo_downpmt_134A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Soma_annuity_853A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Minimo_credamount_590A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Primeiro_Valor_annuity_853A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Minimo_annuity_853A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Media__credamount_590A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Maximo_annuity_853A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Soma_credamount_590A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Primeiro_Valor_credamount_590A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Primeiro_Valor_downpmt_134A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Minimo_downpmt_134A_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Minimo_downpmt_134A_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Primeiro_Valor_downpmt_134A_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Media__downpmt_134A_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Maximo_downpmt_134A_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Soma_downpmt_134A_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+recorddate_4527225D_grupo_maximo6M_binned_ohe_[174.50, inf);0.00;Aumenta Risco
+recorddate_4527225D_grupo_maximo3M_binned_ohe_[84.50, inf);0.00;Aumenta Risco
+recorddate_4527225D_grupo_minimo1M_binned_ohe_[24.50, inf);0.00;Aumenta Risco
+recorddate_4527225D_grupo_media6M_binned_ohe_[174.50, inf);0.00;Aumenta Risco
+recorddate_4527225D_grupo_maximo1M_binned_ohe_[24.50, inf);0.00;Aumenta Risco
+recorddate_4527225D_grupo_media1M_binned_ohe_[24.50, inf);0.00;Aumenta Risco
+recorddate_4527225D_grupo_minimo3M_binned_ohe_[84.50, inf);0.00;Aumenta Risco
+recorddate_4527225D_grupo_media3M_binned_ohe_[84.50, inf);0.00;Aumenta Risco
+recorddate_4527225D_grupo_minimo6M_binned_ohe_[174.50, inf);0.00;Aumenta Risco
+Max_num_letras_inittransactioncode_279L_3_0M_binned_ohe_(-inf, 3.50);0.00;Diminui Risco
+Min_num_letras_postype_4733339M_6_0M_binned_ohe_(-inf, 9.00);0.00;Aumenta Risco
+Categoria_mais_frequente_postype_4733339M_6_0M_ohe_a55475b1;0.00;Aumenta Risco
+Max_num_letras_postype_4733339M_6_0M_binned_ohe_(-inf, 9.00);0.00;Aumenta Risco
+Total_registros_postype_4733339M_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+Total_registros_district_544M_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+Total_registros_cancelreason_3545846M_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+Total_registros_isbidproduct_390L_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+Total_registros_status_219L_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+Total_registros_rejectreason_755M_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+Total_registros_profession_152M_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+Total_registros_education_1138M_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+0_Maximo_annuity_853A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Media__downpmt_134A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Soma_annuity_853A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Maximo_downpmt_134A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Primeiro_Valor_credamount_590A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Minimo_downpmt_134A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Minimo_credamount_590A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Primeiro_Valor_downpmt_134A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Soma_credamount_590A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Media__annuity_853A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Soma_downpmt_134A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Primeiro_Valor_annuity_853A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Minimo_annuity_853A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Maximo_credamount_590A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Media__credamount_590A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Primeiro_Valor_downpmt_134A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Minimo_downpmt_134A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Media__downpmt_134A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Soma_downpmt_134A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Maximo_downpmt_134A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+education_1103M3M_ohe_717ddd49;0.00;Aumenta Risco
+maritalst_893M3M_ohe_a55475b1;0.00;Diminui Risco
+Categoria_mais_frequente_profession_152M_6_0M_ohe_a55475b1;0.00;Aumenta Risco
+Total_registros_district_544M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_education_1138M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_cancelreason_3545846M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_education_1138M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_profession_152M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_credtype_587L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_education_1138M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_cancelreason_3545846M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_district_544M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_profession_152M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_postype_4733339M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_status_219L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_cancelreason_3545846M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_rejectreason_755M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_postype_4733339M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_rejectreason_755M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_inittransactioncode_279L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_isbidproduct_390L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_isbidproduct_390L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_district_544M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_status_219L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_inittransactioncode_279L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_rejectreason_755M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_district_544M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_profession_152M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_isbidproduct_390L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_postype_4733339M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_education_1138M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_cancelreason_3545846M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_status_219L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_status_219L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_rejectreason_755M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_isbidproduct_390L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_credtype_587L_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_postype_4733339M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_profession_152M_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_isbidproduct_390L_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_profession_152M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_isbidproduct_390L_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_status_219L_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_postype_4733339M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_district_544M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_inittransactioncode_279L_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_education_1138M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_profession_152M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_district_544M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_profession_152M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_isbidproduct_390L_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_district_544M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_education_1138M_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_status_219L_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_rejectreason_755M_6_0M_binned_ohe_(-inf, 9.50);0.00;Aumenta Risco
+Categoria_mais_frequente_profession_152M_3_0M_ohe_a55475b1;0.00;Aumenta Risco
+Max_num_letras_rejectreason_755M_6_0M_binned_ohe_[9.50, inf);0.00;Aumenta Risco
+Min_num_letras_cancelreason_3545846M_6_0M_binned_ohe_(-inf, 10.50);0.00;Diminui Risco
+Max_num_letras_cancelreason_3545846M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_profession_152M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_status_219L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_inittransactioncode_279L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_isbidproduct_390L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_cancelreason_3545846M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_isbidproduct_390L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_rejectreason_755M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_education_1138M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_rejectreason_755M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_isbidproduct_390L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_rejectreason_755M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_isbidproduct_390L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_rejectreason_755M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_status_219L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_district_544M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_postype_4733339M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_status_219L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_credtype_587L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_postype_4733339M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_cancelreason_3545846M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_status_219L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_credtype_587L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_district_544M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_postype_4733339M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_profession_152M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_education_1138M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_profession_152M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_profession_152M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_education_1138M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_postype_4733339M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_district_544M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Num_categorias_distintas_cancelreason_3545846M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_education_1138M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Max_num_letras_district_544M_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Total_registros_inittransactioncode_279L_3_0M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_status_219L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_postype_4733339M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_isbidproduct_390L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_rejectreason_755M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_isbidproduct_390L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_cancelreason_3545846M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_status_219L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_status_219L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_isbidproduct_390L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_postype_4733339M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_status_219L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_district_544M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_postype_4733339M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_inittransactioncode_279L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_profession_152M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_education_1138M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_credtype_587L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_profession_152M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_district_544M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_profession_152M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_district_544M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_rejectreason_755M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_district_544M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_inittransactioncode_279L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_isbidproduct_390L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_education_1138M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_cancelreason_3545846M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_profession_152M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_rejectreason_755M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Total_registros_credtype_587L_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Max_num_letras_postype_4733339M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_education_1138M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Min_num_letras_education_1138M_3_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Maximo_actualdpd_943P_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Minimo_actualdpd_943P_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Soma_actualdpd_943P_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Media__actualdpd_943P_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Primeiro_Valor_actualdpd_943P_3_0M_binned_ohe_Missing;0.00;Aumenta Risco
+0_Media__actualdpd_943P_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Maximo_actualdpd_943P_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Soma_actualdpd_943P_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Minimo_actualdpd_943P_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Primeiro_Valor_actualdpd_943P_3_0M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+education_1103M3M_ohe_6b2ae0fa;0.00;Diminui Risco
+recorddate_4527225D_grupo_maximo3M_binned_ohe_(-inf, 77.50);0.00;Aumenta Risco
+recorddate_4527225D_grupo_media6M_binned_ohe_(-inf, 167.50);0.00;Aumenta Risco
+recorddate_4527225D_grupo_maximo6M_binned_ohe_(-inf, 167.50);0.00;Aumenta Risco
+recorddate_4527225D_grupo_media3M_binned_ohe_(-inf, 77.50);0.00;Aumenta Risco
+recorddate_4527225D_grupo_minimo6M_binned_ohe_(-inf, 167.50);0.00;Aumenta Risco
+recorddate_4527225D_grupo_minimo3M_binned_ohe_(-inf, 77.50);0.00;Aumenta Risco
+education_1103M3M_ohe_a55475b1;0.00;Diminui Risco
+diff_lastapprdate_640D3M_binned_ohe_Missing;0.00;Diminui Risco
+Min_num_letras_postype_4733339M_6_0M_binned_ohe_[9.00, inf);0.00;Diminui Risco
+Max_num_letras_postype_4733339M_6_0M_binned_ohe_[9.00, inf);0.00;Diminui Risco
+diff_dateofbirth_337D3M_binned_ohe_Missing;0.00;Diminui Risco
+diff_dateofbirth_337D3M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+Num_categorias_distintas_cancelreason_3545846M_6_0M_binned_ohe_(-inf, 1.50);0.00;Aumenta Risco
+education_88M3M_ohe_a55475b1;0.00;Diminui Risco
+0_Maximo_credacc_credlmt_575A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Media__credacc_credlmt_575A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Minimo_credacc_credlmt_575A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Soma_credacc_credlmt_575A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Primeiro_Valor_credacc_credlmt_575A_6_0M_binned_ohe_(-inf, inf);0.00;Aumenta Risco
+0_Minimo_credacc_credlmt_575A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Maximo_credacc_credlmt_575A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Media__credacc_credlmt_575A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Soma_credacc_credlmt_575A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+0_Primeiro_Valor_credacc_credlmt_575A_6_0M_binned_ohe_Missing;0.00;Diminui Risco
+num_letras_maritalst_385M3M_binned_ohe_Missing;0.00;Aumenta Risco
+diff_responsedate_4527233D3M_binned_ohe_Missing;0.00;Aumenta Risco
+num_letras_description_5085714M3M_binned_ohe_Missing;0.00;Aumenta Risco
+num_letras_education_1103M3M_binned_ohe_Missing;0.00;Aumenta Risco
+num_letras_maritalst_893M3M_binned_ohe_Missing;0.00;Aumenta Risco
+num_letras_education_88M3M_binned_ohe_Missing;0.00;Aumenta Risco
+num_letras_education_88M3M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+description_5085714M3M_ohe_a55475b1;0.00;Diminui Risco
+num_letras_education_1103M3M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+num_letras_description_5085714M3M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+num_letras_maritalst_385M3M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+num_letras_maritalst_893M3M_binned_ohe_(-inf, inf);0.00;Diminui Risco
+0_Primeiro_Valor_annuity_853A_6_0M_binned_ohe_(-inf, 1037.90);0.00;Diminui Risco
+0_Minimo_annuity_853A_6_0M_binned_ohe_(-inf, 1037.90);0.00;Diminui Risco
+0_Media__annuity_853A_6_0M_binned_ohe_(-inf, 1037.90);0.00;Diminui Risco
+0_Soma_annuity_853A_6_0M_binned_ohe_(-inf, 1037.90);0.00;Diminui Risco
+0_Maximo_annuity_853A_6_0M_binned_ohe_(-inf, 1037.90);0.00;Diminui Risco
+Num_categorias_distintas_credtype_587L_6_0M_binned_ohe_(-inf, 1.50);0.00;Diminui Risco
+Total_registros_district_544M_6_0M_binned_ohe_[1.50, inf);0.00;Diminui Risco
+Total_registros_education_1138M_6_0M_binned_ohe_[1.50, inf);0.00;Diminui Risco
+Total_registros_postype_4733339M_6_0M_binned_ohe_[1.50, inf);0.00;Diminui Risco
+Total_registros_profession_152M_6_0M_binned_ohe_[1.50, inf);0.00;Diminui Risco
+Total_registros_isbidproduct_390L_6_0M_binned_ohe_[1.50, inf);0.00;Diminui Risco
+Total_registros_cancelreason_3545846M_6_0M_binned_ohe_[1.50, inf);0.00;Diminui Risco
+Total_registros_status_219L_6_0M_binned_ohe_[1.50, inf);0.00;Diminui Risco
+Total_registros_rejectreason_755M_6_0M_binned_ohe_[1.50, inf);0.00;Diminui Risco
