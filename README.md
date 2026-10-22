@@ -8,12 +8,13 @@ Este repositório reúne as três versões do projeto, cada uma numa pasta, com 
 |---|---|---|---|---|
 | **V1** | [`v1/`](v1) | PySpark local (Windows) | Pipeline original do TCC: engenharia, amostra, features, binning, logística | Congelada. Diagnóstico de 72 problemas em [`v1/TCC_Recomendacoes_Melhorias.md`](v1/TCC_Recomendacoes_Melhorias.md) |
 | **V2** | [`v2/`](v2) | Databricks (bundle, Jobs serverless, Unity Catalog, MLflow) | Reconstrução sem vazamento: spine por caso, features point-in-time, funil em DES, seis modelos avaliados no holdout de 2020 | Concluída. Comece por [`v2/Projeto_V2/documentacao/fase_4/fase4_relatorio_final.html`](v2/Projeto_V2/documentacao/fase_4/fase4_relatorio_final.html) |
-| **V3** | [`v3/`](v3) | Databricks + local | As skills de data science do kit [`claude-agents`](https://github.com/juli4n03/claude-agents) aplicadas sobre a base da V2 | Em andamento. Plano em [`v3/README.md`](v3/README.md) |
+| **V3** | [`v3/`](v3) | local (Polars/pandas) sobre a base da V2 | As skills de data science do kit [`claude-agents`](https://github.com/juli4n03/claude-agents) aplicadas sobre a base da V2: triagem, scorecard de comitê, política em dinheiro | Concluída. Comece por [`v3/documentacao/fase_3_4/v3_relatorio_final.html`](v3/documentacao/fase_3_4/v3_relatorio_final.html) |
 
-## Resultado até aqui (V2, holdout fora do tempo, safras de 2020)
+## Resultado (holdout fora do tempo, safras de 2020)
 
 | Modelo | Gini | KS |
 |---|---|---|
+| **V3 · scorecard de comitê (44 variáveis, Yggdrasil)** | **0,623** | **0,477** |
 | XGBoost sem restrição | 0,627 | 0,477 |
 | LightGBM monotônico | 0,617 | 0,468 |
 | XGBoost monotônico (`@challenger`) | 0,617 | 0,469 |

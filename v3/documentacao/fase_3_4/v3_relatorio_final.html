@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TGB — relatório final V1 × V2 × V3</title>
+<style>
+:root {
+  color-scheme: light;
+  --pagina: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --muda: #898781;
+  --grade: #e1e0d9; --base: #c3c2b7; --borda: rgba(11,11,11,0.10); --vazio: #f0efec; --zero: #eef3fa;
+  --alerta-fundo: #fff4e6; --alerta-borda: #e8590c; --ok-fundo: #ebfbee; --ok-borda: #2b8a3e;
+  --serie-1: #2a78d6; --serie-2: #eb6834; --serie-3: #1baf7a; --serie-4: #eda100; --serie-5: #e87ba4; --serie-6: #008300; --serie-7: #6250d6; --serie-8: #e34948; 
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+    --grade: #2c2c2a; --base: #383835; --borda: rgba(255,255,255,0.10); --vazio: #262624; --zero: #1f2a38;
+    --alerta-fundo: #3a2a1a; --alerta-borda: #f08c4b; --ok-fundo: #17331d; --ok-borda: #51cf66;
+    --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300; --serie-7: #9085e9; --serie-8: #e66767; 
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+  --grade: #2c2c2a; --base: #383835; --borda: rgba(255,255,255,0.10); --vazio: #262624; --zero: #1f2a38;
+  --alerta-fundo: #3a2a1a; --alerta-borda: #f08c4b; --ok-fundo: #17331d; --ok-borda: #51cf66;
+  --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300; --serie-7: #9085e9; --serie-8: #e66767; 
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--pagina); color: var(--tinta);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topo { padding: 28px 16px 8px; max-width: 1180px; margin: 0 auto; }
+.topo h1 { font-size: 28px; margin: 0 0 6px; line-height: 1.2; }
+.topo p { margin: 0; color: var(--tinta-2); }
+.topo button { float: right; font: inherit; font-size: 13px; background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--borda); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+nav { max-width: 1180px; margin: 12px auto 0; padding: 0 16px; }
+nav ol { columns: 2; column-gap: 32px; margin: 0; padding: 12px 16px 12px 36px; background: var(--superficie);
+  border: 1px solid var(--borda); border-radius: 10px; font-size: 14px; }
+nav a { color: var(--tinta); }
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 60px; }
+section { margin-top: 36px; }
+h2 { font-size: 22px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--borda); }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+h4 { font-size: 15px; margin: 16px 0 4px; }
+p, li { color: var(--tinta); max-width: 980px; }
+.sub { color: var(--tinta-2); font-size: 13.5px; }
+code { font-size: 13px; background: var(--vazio); padding: 1px 4px; border-radius: 4px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+.cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
+.cartao .rotulo { font-size: 12.5px; color: var(--tinta-2); }
+.cartao .valor { font-size: 24px; font-weight: 600; margin: 2px 0; }
+.cartao .nota { font-size: 12px; color: var(--muda); }
+.figura { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 14px; margin: 12px 0; }
+.figura h4 { margin: 0 0 2px; }
+.figura .sub { margin: 0 0 8px; }
+.grafico { width: 100%; height: auto; display: block; }
+.grade { stroke: var(--grade); stroke-width: 1; }
+.base { stroke: var(--base); stroke-width: 1; }
+.marco { stroke: var(--tinta-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.eixo { font-size: 11px; fill: var(--muda); font-variant-numeric: tabular-nums; }
+.eixo.forte { fill: var(--tinta-2); font-weight: 600; }
+.valor { font-size: 11px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.serie-linha { fill: none; stroke-width: 2; }
+.ponto { stroke: var(--superficie); stroke-width: 2; }
+.alvo { fill: transparent; }
+.marca:hover { stroke: var(--tinta); stroke-width: 1.5; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--tinta-2); margin: 4px 0 8px; }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.escala { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--muda); margin: 6px 0; }
+.escala i { width: 22px; height: 10px; display: inline-block; }
+.escala span { margin: 0 6px; }
+.tabela-rolagem { overflow-x: auto; margin: 8px 0; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { position: sticky; top: 0; background: var(--superficie); text-align: left; font-weight: 600;
+  color: var(--tinta-2); border-bottom: 1px solid var(--base); padding: 6px 8px; white-space: nowrap; }
+td { padding: 5px 8px; border-bottom: 1px solid var(--grade); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+table.compacta td, table.compacta th { padding: 3px 6px; font-size: 12.5px; }
+.busca { font: inherit; font-size: 13px; padding: 6px 10px; width: min(420px, 100%); border-radius: 6px;
+  border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta); margin-top: 6px; }
+details { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; margin: 10px 0; }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details > div { padding: 0 14px 12px; }
+.caixa { border-left: 4px solid var(--alerta-borda); background: var(--alerta-fundo); padding: 10px 14px;
+  border-radius: 6px; margin: 10px 0; }
+.caixa.ok { border-color: var(--ok-borda); background: var(--ok-fundo); }
+.caixa p { margin: 4px 0; }
+.etq { display: inline-block; font-size: 11.5px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--borda);
+  color: var(--tinta-2); white-space: nowrap; }
+.barra-pct { display: inline-block; height: 8px; background: var(--serie-1); border-radius: 2px; vertical-align: middle; }
+#dica { position: fixed; pointer-events: none; z-index: 10; background: var(--tinta); color: var(--pagina);
+  font-size: 12.5px; padding: 5px 8px; border-radius: 6px; max-width: 360px; display: none; }
+@media (max-width: 700px) { nav ol { columns: 1; } .topo h1 { font-size: 23px; } }
+@media print { .topo button, .busca { display: none; } details { break-inside: avoid; } details:not([open]) > div { display: block; } }
+</style>
+</head>
+<body>
+<div class="topo">
+  <button id="tema" type="button">Alternar tema</button>
+  <h1>TGB — relatório final V1 × V2 × V3</h1>
+  <p>Risco de crédito (Home Credit): do pipeline original ao modelo de comitê e à política em dinheiro.</p>
+</div>
+<nav><ol><li><a href="#resumo">1. Resumo</a></li><li><a href="#comparacao">2. V1 × V2 × V3</a></li><li><a href="#skills">3. As skills aplicadas</a></li><li><a href="#revisao">4. Revisão (agente revisor)</a></li><li><a href="#achados">5. Achados</a></li><li><a href="#fases">6. Documentação por fase</a></li></ol></nav>
+<main><section id="resumo"><h2>1. Resumo</h2><div class="cartoes"><div class="cartao"><div class="rotulo">V1</div><div class="valor">AUC treino 0,624</div><div class="nota">grão errado, vazamento</div></div><div class="cartao"><div class="rotulo">V2 · melhor (XGBoost)</div><div class="valor">0,627</div><div class="nota">Gini holdout 2020</div></div><div class="cartao"><div class="rotulo">V3 · scorecard de comitê</div><div class="valor">0,623</div><div class="nota">44 variáveis, SQL validado</div></div><div class="cartao"><div class="rotulo">Troca de política</div><div class="valor">253 mi</div><div class="nota">u.m. no holdout</div></div></div><p>Três versões do mesmo trabalho: a V1 (PySpark local) com os problemas de grão e vazamento catalogados; a V2 (Databricks) que
+refez o pipeline sem vazamento e avaliou seis modelos fora do tempo; e a V3, que aplicou as skills de data science do kit
+<code>claude-agents</code> sobre a base da V2 e respondeu a pergunta que faltava: quanto vale, em dinheiro, a escolha do modelo.</p></section><section id="comparacao"><h2>2. V1 × V2 × V3</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class=""></th><th class="">V1</th><th class="">V2</th><th class="">V3</th></tr></thead><tbody><tr><td class="">Onde roda</td><td class="">PySpark local (Windows)</td><td class="">Databricks (bundle, Jobs, UC, MLflow)</td><td class="">Polars/pandas local + Databricks como fonte</td></tr><tr><td class="">Base</td><td class="">3,28 mi linhas para 1,53 mi casos</td><td class="">1 linha por caso, 1.232 features point-in-time</td><td class="">a da V2 (exportada e conferida)</td></tr><tr><td class="">Seleção</td><td class="">na base inteira, não aplicada</td><td class="">funil em DES (Spark + optbinning)</td><td class="">data_profiler na base inteira + seleção de comitê do Yggdrasil</td></tr><tr><td class="">Validação</td><td class="">split aleatório por linha</td><td class="">holdout fora do tempo (2020)</td><td class="">o mesmo holdout, IC pareado contra a V2</td></tr><tr><td class="">Melhor scorecard (Gini holdout)</td><td class="">—</td><td class="">0,603</td><td class="">0,623</td></tr><tr><td class="">Produção</td><td class="">não persistido</td><td class="">MLflow + Unity Catalog</td><td class="">régua em SQL idêntica ao predict, motivos por cliente</td></tr><tr><td class="">Política e valor</td><td class="">—</td><td class="">—</td><td class="">swap campeã → desafiante 253 mi u.m.; sem corte econômico</td></tr></tbody></table></div></section><section id="skills"><h2>3. As skills aplicadas</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Skill / agente</th><th class="">Onde</th><th class="">O que entregou</th></tr></thead><tbody><tr><td class="">setup-empresa</td><td class="">3.0</td><td class="">contexto do projeto em <code>v3/contexto/</code></td></tr><tr><td class="">estilo-analise</td><td class="">3.1–3.3</td><td class="">3 notebooks com 5 células, asserts, sem output, aprovados no <code>check_nb</code></td></tr><tr><td class="">agente dados</td><td class="">3.1</td><td class="">perfil de grão, sentinelas e a taxa anual do contrato</td></tr><tr><td class="">data-profiler</td><td class="">3.1</td><td class="">124 candidatas; 152 suspeitas de vazamento liberadas por evidência; 232 redundantes</td></tr><tr><td class="">data-science</td><td class="">3.2</td><td class="">scorecard de 44 variáveis, ratings, backtest, calibração, motivos, SQL</td></tr><tr><td class="">analise-credito</td><td class="">3.3</td><td class="">margem em NPV por faixa, apetite, swap, tornado, LGD de equilíbrio</td></tr><tr><td class="">agente revisor</td><td class="">3.4</td><td class="">revisão dos três notebooks com contexto limpo: 1ª rodada: os três notebooks voltaram com &#x27;corrigir&#x27; (10 apontamentos, 7 que mudavam número); todos corrigidos, a cascata rodou de novo e a 2ª rodada aprovou os três</td></tr></tbody></table></div></section><section id="revisao"><h2>4. Revisão (agente revisor)</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Notebook</th><th class="">Veredito</th><th class="">Apontamentos</th><th class="">Ação</th></tr></thead><tbody><tr><td class=""><code>20261022_triagem_data_profiler.ipynb</code></td><td class="">corrigir → aprovado</td><td class="">(1) cortes do binning só de jan/2019 (150 variáveis sem dado no mês); (2) remoção de redundância em cadeia (13 saíram sem par mantido); (3) pares eta/ponto-bisserial fora da regra; (4) mínimo dos &#x27;dias desde&#x27; incluía o holdout</td><td class="">poder preditivo na DES inteira; guloso por IV sem cadeias, com assert; eta incluído; mínimos só em 2019; candidatas restritas às avaliadas na redundância</td></tr><tr><td class=""><code>20261022_modelagem_yggdrasil.ipynb</code></td><td class="">corrigir → aprovado</td><td class="">(1) calibração da V3 com a PD do rating (escala mestre), não a do cliente — favorecia a V3; (2) métricas por período sobre -score (brier/logloss sem sentido); (3) Hosmer-Lemeshow &#x27;da validação&#x27; calculado em DES+validação</td><td class="">PD individual = 1 − score/1000 em calibração, confiabilidade e por período; PD do rating gravada à parte; HL com sample=&#x27;OOT&#x27;; asserts que distinguem as duas PDs</td></tr><tr><td class=""><code>20261022_economia_credito.ipynb</code></td><td class="">corrigir → aprovado</td><td class="">(1) desempate da política de apetite pela ordem do case_id (invertia o swap campeã → V3); (2) rotativo REL com pmtnum na conta de parcelas; (3) assert de faixa mínima que nunca falhava</td><td class="">desempate por hash do case_id (regra do empresa.md); REL fora da conta; assert de faixa descartada</td></tr></tbody></table></div></section><section id="achados"><h2>5. Achados</h2><ol>
+<li><strong>Kit:</strong> o backend Spark do <code>data_profiler</code> não escala para tabelas largas (agregação única por coluna); o padrão de
+5% de nulos para eleger descarta o bureau; o Yggdrasil 0.0.22 desalinha a monotonicidade na CV temporal quando há categóricas (one-hot por
+dobra) e a etapa <code>vif</code> exige modelo ajustado.</li>
+<li><strong>Base da V2:</strong> features duplicadas (nascimento em duas fontes, <code>tenor</code> = <code>pmtnum</code>, <code>ap2</code> = <code>ap</code>);
+taxa do contrato anual; regras próprias por tipo de crédito (REL sem prazo, COL com juro zero, CAL com tarifa embutida).</li>
+<li><strong>Modelo:</strong> o scorecard de comitê ganha de o XGBoost monotônico da V2
+(Δ Gini 0,0063 [0,0015; 0,0107]); a variável de sexo volta a entrar
+— decisão pendente para uso real.</li>
+<li><strong>Política:</strong> a precificação cobre o risco em todas as faixas; com a mesma aprovação, trocar o scorecard da V2 pelo XGBoost
+monotônico vale 253 mi u.m. no holdout.</li>
+<li><strong>Free Edition:</strong> a cota de compute cai sem aviso e resultados grandes da API de SQL expiram no meio do download — por isso a V3
+roda local sobre uma exportação retomável.</li></ol></section><section id="fases"><h2>6. Documentação por fase</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Fase</th><th class="">Relatório</th><th class="">Grafo</th></tr></thead><tbody><tr><td class="">3.0</td><td class=""><code>v3/documentacao/fase_3_0/fase_3_0_relatorio.html</code></td><td class=""><code>fase_3_0_grafo.html</code> + <code>.excalidraw</code></td></tr><tr><td class="">3.1</td><td class=""><code>v3/documentacao/fase_3_1/fase_3_1_relatorio.html</code></td><td class=""><code>fase_3_1_grafo.html</code> + <code>.excalidraw</code></td></tr><tr><td class="">3.2</td><td class=""><code>v3/documentacao/fase_3_2/fase_3_2_relatorio.html</code></td><td class=""><code>fase_3_2_grafo.html</code> + <code>.excalidraw</code></td></tr><tr><td class="">3.3</td><td class=""><code>v3/documentacao/fase_3_3/fase_3_3_relatorio.html</code></td><td class=""><code>fase_3_3_grafo.html</code> + <code>.excalidraw</code></td></tr></tbody></table></div></section></main>
+<div id="dica" role="tooltip"></div>
+<script>
+const dica = document.getElementById('dica');
+document.addEventListener('mousemove', ev => {
+  const alvo = ev.target.closest('[data-dica]');
+  if (!alvo) { dica.style.display = 'none'; return; }
+  dica.textContent = alvo.dataset.dica;
+  dica.style.display = 'block';
+  const x = Math.min(ev.clientX + 14, innerWidth - dica.offsetWidth - 8);
+  const y = ev.clientY + 16 + dica.offsetHeight > innerHeight ? ev.clientY - dica.offsetHeight - 10 : ev.clientY + 16;
+  dica.style.left = x + 'px'; dica.style.top = y + 'px';
+});
+document.querySelectorAll('.busca').forEach(campo => {
+  campo.addEventListener('input', () => {
+    const termo = campo.value.trim().toLowerCase();
+    document.querySelectorAll('#' + campo.dataset.alvo + ' tbody tr').forEach(tr => {
+      tr.style.display = !termo || tr.textContent.toLowerCase().includes(termo) ? '' : 'none';
+    });
+  });
+});
+document.getElementById('tema').addEventListener('click', () => {
+  const r = document.documentElement;
+  const escuro = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = escuro ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

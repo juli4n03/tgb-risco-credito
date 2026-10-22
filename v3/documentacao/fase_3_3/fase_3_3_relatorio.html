@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3 · Fase 3.3: economia de crédito e política</title>
+<style>
+:root {
+  color-scheme: light;
+  --pagina: #f9f9f7; --superficie: #fcfcfb; --tinta: #0b0b0b; --tinta-2: #52514e; --muda: #898781;
+  --grade: #e1e0d9; --base: #c3c2b7; --borda: rgba(11,11,11,0.10); --vazio: #f0efec; --zero: #eef3fa;
+  --alerta-fundo: #fff4e6; --alerta-borda: #e8590c; --ok-fundo: #ebfbee; --ok-borda: #2b8a3e;
+  --serie-1: #2a78d6; --serie-2: #eb6834; --serie-3: #1baf7a; --serie-4: #eda100; --serie-5: #e87ba4; --serie-6: #008300; --serie-7: #6250d6; --serie-8: #e34948; 
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+    --grade: #2c2c2a; --base: #383835; --borda: rgba(255,255,255,0.10); --vazio: #262624; --zero: #1f2a38;
+    --alerta-fundo: #3a2a1a; --alerta-borda: #f08c4b; --ok-fundo: #17331d; --ok-borda: #51cf66;
+    --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300; --serie-7: #9085e9; --serie-8: #e66767; 
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pagina: #0d0d0d; --superficie: #1a1a19; --tinta: #f0efec; --tinta-2: #c3c2b7; --muda: #898781;
+  --grade: #2c2c2a; --base: #383835; --borda: rgba(255,255,255,0.10); --vazio: #262624; --zero: #1f2a38;
+  --alerta-fundo: #3a2a1a; --alerta-borda: #f08c4b; --ok-fundo: #17331d; --ok-borda: #51cf66;
+  --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300; --serie-7: #9085e9; --serie-8: #e66767; 
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--pagina); color: var(--tinta);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topo { padding: 28px 16px 8px; max-width: 1180px; margin: 0 auto; }
+.topo h1 { font-size: 28px; margin: 0 0 6px; line-height: 1.2; }
+.topo p { margin: 0; color: var(--tinta-2); }
+.topo button { float: right; font: inherit; font-size: 13px; background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--borda); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+nav { max-width: 1180px; margin: 12px auto 0; padding: 0 16px; }
+nav ol { columns: 2; column-gap: 32px; margin: 0; padding: 12px 16px 12px 36px; background: var(--superficie);
+  border: 1px solid var(--borda); border-radius: 10px; font-size: 14px; }
+nav a { color: var(--tinta); }
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 60px; }
+section { margin-top: 36px; }
+h2 { font-size: 22px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--borda); }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+h4 { font-size: 15px; margin: 16px 0 4px; }
+p, li { color: var(--tinta); max-width: 980px; }
+.sub { color: var(--tinta-2); font-size: 13.5px; }
+code { font-size: 13px; background: var(--vazio); padding: 1px 4px; border-radius: 4px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+.cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
+.cartao .rotulo { font-size: 12.5px; color: var(--tinta-2); }
+.cartao .valor { font-size: 24px; font-weight: 600; margin: 2px 0; }
+.cartao .nota { font-size: 12px; color: var(--muda); }
+.figura { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; padding: 14px; margin: 12px 0; }
+.figura h4 { margin: 0 0 2px; }
+.figura .sub { margin: 0 0 8px; }
+.grafico { width: 100%; height: auto; display: block; }
+.grade { stroke: var(--grade); stroke-width: 1; }
+.base { stroke: var(--base); stroke-width: 1; }
+.marco { stroke: var(--tinta-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.eixo { font-size: 11px; fill: var(--muda); font-variant-numeric: tabular-nums; }
+.eixo.forte { fill: var(--tinta-2); font-weight: 600; }
+.valor { font-size: 11px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.serie-linha { fill: none; stroke-width: 2; }
+.ponto { stroke: var(--superficie); stroke-width: 2; }
+.alvo { fill: transparent; }
+.marca:hover { stroke: var(--tinta); stroke-width: 1.5; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--tinta-2); margin: 4px 0 8px; }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.escala { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--muda); margin: 6px 0; }
+.escala i { width: 22px; height: 10px; display: inline-block; }
+.escala span { margin: 0 6px; }
+.tabela-rolagem { overflow-x: auto; margin: 8px 0; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { position: sticky; top: 0; background: var(--superficie); text-align: left; font-weight: 600;
+  color: var(--tinta-2); border-bottom: 1px solid var(--base); padding: 6px 8px; white-space: nowrap; }
+td { padding: 5px 8px; border-bottom: 1px solid var(--grade); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+table.compacta td, table.compacta th { padding: 3px 6px; font-size: 12.5px; }
+.busca { font: inherit; font-size: 13px; padding: 6px 10px; width: min(420px, 100%); border-radius: 6px;
+  border: 1px solid var(--borda); background: var(--superficie); color: var(--tinta); margin-top: 6px; }
+details { background: var(--superficie); border: 1px solid var(--borda); border-radius: 10px; margin: 10px 0; }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details > div { padding: 0 14px 12px; }
+.caixa { border-left: 4px solid var(--alerta-borda); background: var(--alerta-fundo); padding: 10px 14px;
+  border-radius: 6px; margin: 10px 0; }
+.caixa.ok { border-color: var(--ok-borda); background: var(--ok-fundo); }
+.caixa p { margin: 4px 0; }
+.etq { display: inline-block; font-size: 11.5px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--borda);
+  color: var(--tinta-2); white-space: nowrap; }
+.barra-pct { display: inline-block; height: 8px; background: var(--serie-1); border-radius: 2px; vertical-align: middle; }
+#dica { position: fixed; pointer-events: none; z-index: 10; background: var(--tinta); color: var(--pagina);
+  font-size: 12.5px; padding: 5px 8px; border-radius: 6px; max-width: 360px; display: none; }
+@media (max-width: 700px) { nav ol { columns: 1; } .topo h1 { font-size: 23px; } }
+@media print { .topo button, .busca { display: none; } details { break-inside: avoid; } details:not([open]) > div { display: block; } }
+</style>
+</head>
+<body>
+<div class="topo">
+  <button id="tema" type="button">Alternar tema</button>
+  <h1>V3 · Fase 3.3: economia de crédito e política</h1>
+  <p>Skill analise-credito + credit_analytics sobre o holdout de 2020; corte decidido pela perda esperada e conferido pela realizada.</p>
+</div>
+<nav><ol><li><a href="#resumo">1. Resumo</a></li><li><a href="#metodo">2. Método e premissas</a></li><li><a href="#faixas">3. Margem por faixa e corte econômico</a></li><li><a href="#apetite">4. Política de apetite e swap</a></li><li><a href="#tornado">5. Tornado: qual premissa inverte a recomendação?</a></li><li><a href="#mix">6. Mix por tipo de crédito</a></li></ol></nav>
+<main><section id="resumo"><h2>1. Resumo</h2><div class="cartoes"><div class="cartao"><div class="rotulo">Contratos no holdout</div><div class="valor">401.296</div><div class="nota">de 455.897 (rotativo REL fora)</div></div><div class="cartao"><div class="rotulo">Corte econômico</div><div class="valor">nenhum</div><div class="nota">toda faixa tem margem positiva</div></div><div class="cartao"><div class="rotulo">Campeã → desafiante</div><div class="valor">253 mi</div><div class="nota">u.m., mesma aprovação (90%)</div></div><div class="cartao"><div class="rotulo">Premissas que invertem</div><div class="valor">0</div><div class="nota">no tornado</div></div></div><p>Cadeia da skill <code>analise-credito</code>: PD → perda esperada em valor → margem unitária em NPV → corte → swap, em unidades
+monetárias da base (u.m.). Premissas ao mês: hurdle 1,0%, funding 0,6%, imposto 0%, LGD
+75% — todas no tornado. A perda segue o método da skill (PD × LGD × EAD, EAD = parcela × prazo, com juros); a do
+<code>contract_pnl</code> do pacote não foi usada porque o multiplicador dela é calibrado para outra carteira.</p>
+<ul><li><strong>Nenhuma faixa dá prejuízo.</strong> Com a precificação da Home Credit, até a pior faixa de cada modelo, com
+12,9% a 13,2% de maus, tem margem realizada de 15,2% a
+18,7%. A LGD de equilíbrio da pior faixa fica entre 1,81
+e 2,25 (perder mais de 100% da exposição): o corte econômico aprova todos. Recusar
+aqui é decisão de apetite de risco, não de margem.</li>
+<li><strong>Com a mesma aprovação (cada modelo recusa os seus 10% de maior PD), trocar a campeã (scorecard da V2) pela desafiante (XGBoost
+monotônico) ganha 253 mi u.m.</strong> no holdout; nenhuma premissa do tornado inverte o sinal.</li>
+<li>Campeã → scorecard da V3: 33 mi u.m.; os 11.359 clientes que a V3 aprova no lugar dos da campeã têm 7,98% de maus contra 9,07% e ticket médio de 92.208 contra 86.486 u.m..</li></ul></section><section id="metodo"><h2>2. Método e premissas</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Componente</th><th class="">Como</th><th class="">Fonte</th></tr></thead><tbody><tr><td class="">Receita de juros (NPV)</td><td class="">(parcela × prazo − principal) ÷ prazo × fator de anuidade(hurdle)</td><td class=""><code>contract_pnl</code>, linha a linha</td></tr><tr><td class="">Funding (NPV)</td><td class="">empréstimo espelho: PMT(principal, funding, prazo) × prazo − principal</td><td class="">regra da skill</td></tr><tr><td class="">Perda</td><td class="">PD (forward) ou target (backtest) × LGD × EAD; EAD = parcela × prazo</td><td class="">regra da skill</td></tr><tr><td class="">Métrica de corte</td><td class="">margem ÷ total do contrato, por faixa, mínimo 100 contratos</td><td class=""><code>_band_aggregate</code>, <code>find_cutoff</code></td></tr><tr><td class="">Faixas</td><td class="">decis de PD com cortes de DES (V2); ratings do Yggdrasil (V3); faixa 1 = pior</td><td class="">—</td></tr></tbody></table></div><p class='sub'>Fora da conta: 54.601 REL sem prazo ou parcela.</p></section><section id="faixas"><h2>3. Margem por faixa e corte econômico</h2><h3>V2 · scorecard (@champion)</h3><div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Faixa (1 = pior)</th><th class="n">Contratos</th><th class="n">Maus (realizado)</th><th class="n">Ticket médio</th><th class="n">Margem rel. forward</th><th class="n">Margem rel. backtest</th><th class="n">LGD de equilíbrio</th></tr></thead><tbody><tr><td class="">1</td><td class="n">43.378</td><td class="n">13,15%</td><td class="n">88.048</td><td class="n">19,93%</td><td class="n">18,71%</td><td class="n">2,25</td></tr><tr><td class="">2</td><td class="n">37.445</td><td class="n">6,40%</td><td class="n">90.199</td><td class="n">25,35%</td><td class="n">23,67%</td><td class="n">5,35</td></tr><tr><td class="">3</td><td class="n">36.532</td><td class="n">4,30%</td><td class="n">87.813</td><td class="n">25,75%</td><td class="n">24,37%</td><td class="n">7,82</td></tr><tr><td class="">4</td><td class="n">37.045</td><td class="n">3,10%</td><td class="n">87.726</td><td class="n">26,34%</td><td class="n">25,07%</td><td class="n">10,77</td></tr><tr><td class="">5</td><td class="n">37.034</td><td class="n">2,21%</td><td class="n">84.434</td><td class="n">25,62%</td><td class="n">24,58%</td><td class="n">13,72</td></tr><tr><td class="">6</td><td class="n">38.297</td><td class="n">1,43%</td><td class="n">86.294</td><td class="n">25,77%</td><td class="n">25,37%</td><td class="n">17,87</td></tr><tr><td class="">7</td><td class="n">40.785</td><td class="n">1,03%</td><td class="n">81.175</td><td class="n">24,87%</td><td class="n">24,66%</td><td class="n">22,56</td></tr><tr><td class="">8</td><td class="n">43.028</td><td class="n">0,67%</td><td class="n">76.049</td><td class="n">23,36%</td><td class="n">23,21%</td><td class="n">28,20</td></tr><tr><td class="">9</td><td class="n">43.236</td><td class="n">0,42%</td><td class="n">72.594</td><td class="n">22,12%</td><td class="n">22,01%</td><td class="n">37,33</td></tr><tr><td class="">10</td><td class="n">44.516</td><td class="n">0,20%</td><td class="n">63.989</td><td class="n">18,28%</td><td class="n">18,32%</td><td class="n">53,83</td></tr></tbody></table></div><h3>V2 · XGBoost monotônico (@challenger)</h3><div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Faixa (1 = pior)</th><th class="n">Contratos</th><th class="n">Maus (realizado)</th><th class="n">Ticket médio</th><th class="n">Margem rel. forward</th><th class="n">Margem rel. backtest</th><th class="n">LGD de equilíbrio</th></tr></thead><tbody><tr><td class="">1</td><td class="n">50.287</td><td class="n">12,89%</td><td class="n">72.182</td><td class="n">15,81%</td><td class="n">15,17%</td><td class="n">1,81</td></tr><tr><td class="">2</td><td class="n">41.714</td><td class="n">5,64%</td><td class="n">80.928</td><td class="n">24,01%</td><td class="n">22,32%</td><td class="n">5,01</td></tr><tr><td class="">3</td><td class="n">40.032</td><td class="n">3,57%</td><td class="n">84.032</td><td class="n">25,24%</td><td class="n">24,02%</td><td class="n">7,89</td></tr><tr><td class="">4</td><td class="n">39.176</td><td class="n">2,59%</td><td class="n">85.998</td><td class="n">26,10%</td><td class="n">24,80%</td><td class="n">11,47</td></tr><tr><td class="">5</td><td class="n">39.561</td><td class="n">1,68%</td><td class="n">87.244</td><td class="n">26,32%</td><td class="n">25,55%</td><td class="n">16,09</td></tr><tr><td class="">6</td><td class="n">40.055</td><td class="n">1,23%</td><td class="n">86.463</td><td class="n">26,11%</td><td class="n">25,35%</td><td class="n">22,20</td></tr><tr><td class="">7</td><td class="n">41.643</td><td class="n">0,85%</td><td class="n">82.644</td><td class="n">26,03%</td><td class="n">25,61%</td><td class="n">30,63</td></tr><tr><td class="">8</td><td class="n">39.765</td><td class="n">0,54%</td><td class="n">82.933</td><td class="n">25,06%</td><td class="n">24,72%</td><td class="n">41,62</td></tr><tr><td class="">9</td><td class="n">38.544</td><td class="n">0,30%</td><td class="n">79.185</td><td class="n">23,13%</td><td class="n">23,00%</td><td class="n">62,58</td></tr><tr><td class="">10</td><td class="n">30.519</td><td class="n">0,17%</td><td class="n">72.468</td><td class="n">18,24%</td><td class="n">18,08%</td><td class="n">112,13</td></tr></tbody></table></div><h3>V3 · scorecard WoE (Yggdrasil)</h3><div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Faixa (1 = pior)</th><th class="n">Contratos</th><th class="n">Maus (realizado)</th><th class="n">Ticket médio</th><th class="n">Margem rel. forward</th><th class="n">Margem rel. backtest</th><th class="n">LGD de equilíbrio</th></tr></thead><tbody><tr><td class="">1</td><td class="n">46.737</td><td class="n">13,19%</td><td class="n">86.428</td><td class="n">18,40%</td><td class="n">18,30%</td><td class="n">1,99</td></tr><tr><td class="">2</td><td class="n">36.319</td><td class="n">6,37%</td><td class="n">87.769</td><td class="n">24,81%</td><td class="n">23,29%</td><td class="n">4,93</td></tr><tr><td class="">3</td><td class="n">34.014</td><td class="n">4,28%</td><td class="n">88.139</td><td class="n">25,95%</td><td class="n">24,71%</td><td class="n">7,39</td></tr><tr><td class="">4</td><td class="n">32.860</td><td class="n">2,91%</td><td class="n">86.954</td><td class="n">26,18%</td><td class="n">24,94%</td><td class="n">9,95</td></tr><tr><td class="">5</td><td class="n">33.806</td><td class="n">2,22%</td><td class="n">85.168</td><td class="n">26,04%</td><td class="n">25,25%</td><td class="n">12,85</td></tr><tr><td class="">6</td><td class="n">35.336</td><td class="n">1,50%</td><td class="n">84.452</td><td class="n">25,93%</td><td class="n">25,55%</td><td class="n">16,49</td></tr><tr><td class="">7</td><td class="n">35.729</td><td class="n">1,02%</td><td class="n">81.196</td><td class="n">25,23%</td><td class="n">24,96%</td><td class="n">20,68</td></tr><tr><td class="">8</td><td class="n">37.183</td><td class="n">0,74%</td><td class="n">81.423</td><td class="n">24,67%</td><td class="n">24,57%</td><td class="n">26,31</td></tr><tr><td class="">9</td><td class="n">38.213</td><td class="n">0,49%</td><td class="n">75.758</td><td class="n">23,08%</td><td class="n">22,99%</td><td class="n">33,10</td></tr><tr><td class="">10</td><td class="n">37.668</td><td class="n">0,32%</td><td class="n">71.765</td><td class="n">21,20%</td><td class="n">21,23%</td><td class="n">43,79</td></tr><tr><td class="">11</td><td class="n">33.431</td><td class="n">0,15%</td><td class="n">65.329</td><td class="n">17,13%</td><td class="n">17,13%</td><td class="n">62,86</td></tr></tbody></table></div><p>A margem relativa não é monotônica: as faixas de menor risco rendem
+menos que as do meio, porque bom cliente toma crédito mais barato — o efeito que a skill antecipa ("GH não é monotônico em NPV").</p></section><section id="apetite"><h2>4. Política de apetite e swap</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Política (recusa os 10% de maior PD)</th><th class="n">Aprovação</th><th class="n">Maus aprovados</th><th class="n">Margem total (u.m.)</th><th class="n">Margem relativa</th></tr></thead><tbody><tr><td class="">V2 · scorecard (@champion)</td><td class="n">90,0%</td><td class="n">2,136%</td><td class="n">6.856 mi</td><td class="n">23,54%</td></tr><tr><td class="">V2 · XGBoost monotônico (@challenger)</td><td class="n">90,0%</td><td class="n">2,073%</td><td class="n">7.109 mi</td><td class="n">23,84%</td></tr><tr><td class="">V3 · scorecard WoE (Yggdrasil)</td><td class="n">90,0%</td><td class="n">2,102%</td><td class="n">6.889 mi</td><td class="n">23,60%</td></tr></tbody></table></div><p class='sub'>Sem política: maus 3,281%, margem 7.506 mi u.m.</p><h3>V2 · scorecard (@champion) → V2 · XGBoost monotônico (@challenger): ganho 253 mi u.m.</h3><div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Quadrante</th><th class="n">Contratos</th><th class="n">Maus</th><th class="n">Ticket médio</th><th class="n">Margem total</th></tr></thead><tbody><tr><td class="">ambos aprovam</td><td class="n">347.200</td><td class="n">1,83%</td><td class="n">81.351</td><td class="n">6.722 mi</td></tr><tr><td class="">ambos recusam</td><td class="n">26.164</td><td class="n">16,53%</td><td class="n">74.703</td><td class="n">262 mi</td></tr><tr><td class="">só A aprova</td><td class="n">13.966</td><td class="n">9,69%</td><td class="n">63.048</td><td class="n">134 mi</td></tr><tr><td class="">só B aprova</td><td class="n">13.966</td><td class="n">8,08%</td><td class="n">112.872</td><td class="n">388 mi</td></tr></tbody></table></div><h3>V2 · scorecard (@champion) → V3 · scorecard WoE (Yggdrasil): ganho 33 mi u.m.</h3><div class="tabela-rolagem"><table class="compacta" id=""><thead><tr><th class="">Quadrante</th><th class="n">Contratos</th><th class="n">Maus</th><th class="n">Ticket médio</th><th class="n">Margem total</th></tr></thead><tbody><tr><td class="">ambos aprovam</td><td class="n">349.807</td><td class="n">1,91%</td><td class="n">80.453</td><td class="n">6.651 mi</td></tr><tr><td class="">ambos recusam</td><td class="n">28.771</td><td class="n">15,80%</td><td class="n">86.320</td><td class="n">412 mi</td></tr><tr><td class="">só A aprova</td><td class="n">11.359</td><td class="n">9,07%</td><td class="n">86.486</td><td class="n">206 mi</td></tr><tr><td class="">só B aprova</td><td class="n">11.359</td><td class="n">7,98%</td><td class="n">92.208</td><td class="n">238 mi</td></tr></tbody></table></div></section><section id="tornado"><h2>5. Tornado: qual premissa inverte a recomendação?</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Premissa</th><th class="n">Baixo</th><th class="n">Ganho (baixo)</th><th class="n">Alto</th><th class="n">Ganho (alto)</th><th class="n">Amplitude</th></tr></thead><tbody><tr><td class="">discount_rate</td><td class="n">0,005</td><td class="n">284 mi</td><td class="n">0,015</td><td class="n">227 mi</td><td class="n">57 mi</td></tr><tr><td class="">base_funding_rate</td><td class="n">0,003</td><td class="n">271 mi</td><td class="n">0,010</td><td class="n">229 mi</td><td class="n">42 mi</td></tr><tr><td class="">tax_rate</td><td class="n">0,000</td><td class="n">253 mi</td><td class="n">0,100</td><td class="n">220 mi</td><td class="n">33 mi</td></tr><tr><td class="">lgd</td><td class="n">0,500</td><td class="n">268 mi</td><td class="n">1,000</td><td class="n">238 mi</td><td class="n">30 mi</td></tr></tbody></table></div><p><strong>Pergunta de comitê:</strong> nenhuma das premissas,
+nos intervalos testados, inverte o ganho da troca campeã → desafiante (base 253 mi u.m.). A recomendação é robusta às premissas
+econômicas; o que pode invertê-la é a discriminação (as PDs), medida na fase 3.2.</p></section><section id="mix"><h2>6. Mix por tipo de crédito</h2><div class="tabela-rolagem"><table class="" id=""><thead><tr><th class="">Tipo</th><th class="">Aprovado (campeã)</th><th class="n">Contratos</th><th class="n">Maus</th><th class="n">Ticket médio</th><th class="n">Margem total</th><th class="n">Margem relativa</th></tr></thead><tbody><tr><td class="">CAL</td><td class="">sim</td><td class="n">119.619</td><td class="n">3,41%</td><td class="n">155.412</td><td class="n">5.865 mi</td><td class="n">31,55%</td></tr><tr><td class="">COL</td><td class="">sim</td><td class="n">281.677</td><td class="n">3,22%</td><td class="n">49.938</td><td class="n">1.641 mi</td><td class="n">11,67%</td></tr></tbody></table></div><p class='sub'>Rotativo (REL) fora da conta de parcelas. Agregados sempre por tipo: o mix muda entre 2019 e 2020.</p></section></main>
+<div id="dica" role="tooltip"></div>
+<script>
+const dica = document.getElementById('dica');
+document.addEventListener('mousemove', ev => {
+  const alvo = ev.target.closest('[data-dica]');
+  if (!alvo) { dica.style.display = 'none'; return; }
+  dica.textContent = alvo.dataset.dica;
+  dica.style.display = 'block';
+  const x = Math.min(ev.clientX + 14, innerWidth - dica.offsetWidth - 8);
+  const y = ev.clientY + 16 + dica.offsetHeight > innerHeight ? ev.clientY - dica.offsetHeight - 10 : ev.clientY + 16;
+  dica.style.left = x + 'px'; dica.style.top = y + 'px';
+});
+document.querySelectorAll('.busca').forEach(campo => {
+  campo.addEventListener('input', () => {
+    const termo = campo.value.trim().toLowerCase();
+    document.querySelectorAll('#' + campo.dataset.alvo + ' tbody tr').forEach(tr => {
+      tr.style.display = !termo || tr.textContent.toLowerCase().includes(termo) ? '' : 'none';
+    });
+  });
+});
+document.getElementById('tema').addEventListener('click', () => {
+  const r = document.documentElement;
+  const escuro = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = escuro ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>
