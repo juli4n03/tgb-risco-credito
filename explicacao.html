@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TGB · Risco de crédito Home Credit — explicação</title>
+<style>
+  body { font-family: Segoe UI, sans-serif; background:#121212; color:#e4e4e4; margin:0; padding:24px; max-width:1200px; }
+  h1 { margin:0 0 4px; } .sub { color:#999; margin-bottom:24px; }
+  h2 { border-bottom:1px solid #333; padding-bottom:6px; margin-top:36px; }
+  .data { color:#6c9bd2; font-size:14px; font-weight:600; }
+  .step { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px; }
+  pre { background:#0a0a0a; color:#e0e0e0; border:1px solid #2a2a2a; padding:14px; border-radius:8px; margin:0; font-size:13px; overflow:auto; }
+  .exp { background:#1e1e1e; border-left:5px solid #6c9bd2; border-radius:8px; padding:12px 16px; }
+  .exp h3 { margin:0 0 6px; font-size:16px; } .why { color:#aaa; font-size:14px; margin-top:6px; }
+  .n { display:inline-block; background:#6c9bd2; color:#121212; border-radius:50%; width:24px; height:24px; text-align:center; line-height:24px; margin-right:6px; }
+  .toc { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:8px; padding:10px 16px; margin-bottom:20px; font-size:14px; }
+  .toc a { color:#6c9bd2; }
+  table { border-collapse:collapse; font-size:14px; } td, th { border:1px solid #333; padding:5px 10px; } th { background:#1e1e1e; }
+  .best { color:#9fd29f; font-weight:700; }
+</style>
+</head>
+<body>
+<h1>TGB · Behaviour Scoring em Big Data</h1>
+<div class="sub">Página única de explicação do projeto. Cada pedido novo entra como seção no topo; as anteriores descem como linha do tempo.</div>
+
+<div class="toc"><b>Linha do tempo</b><br>
+<a href="#s2026-12-22">22/12/2026 · Panorama do projeto: V1 → V2 → V3 e como as peças se conectam</a>
+</div>
+
+<!-- ===================== SEÇÃO 22/12/2026 ===================== -->
+<section id="s2026-12-22">
+<div class="data">22/12/2026</div>
+<h2>Panorama do projeto</h2>
+<p>Pergunta do TCC: qual modelo de PD (probabilidade de mau pagador) funciona na base Home Credit, com que evidência, e — na V3 — quanto ele vale em dinheiro. Base: 1.526.659 contratos, taxa de evento de 3,04%, 243 milhões de linhas brutas em 15 tabelas.</p>
+
+<svg viewBox="0 0 1150 470" style="width:100%;font-family:Segoe UI,sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6c9bd2"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e07a7a"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fd29f"/></marker>
+  </defs>
+  <text x="10" y="20" fill="#6c9bd2" font-size="12">━ fluxo de dados</text>
+  <text x="130" y="20" fill="#e07a7a" font-size="12">━ problema que motivou a versão seguinte</text>
+  <text x="400" y="20" fill="#9fd29f" font-size="12">verde = resultado</text>
+  <text x="530" y="20" fill="#f0c674" font-size="12">amarelo = skill ou agente do kit claude-agents</text>
+
+  <!-- fonte -->
+  <rect x="10" y="45" width="200" height="120" rx="10" fill="#1e1e1e" stroke="#888" stroke-dasharray="5 4"/>
+  <text x="110" y="70" fill="#e4e4e4" font-weight="700" text-anchor="middle">Kaggle · Home Credit</text>
+  <text x="110" y="93" fill="#aaa" font-size="12" text-anchor="middle">15 tabelas, 243 mi linhas</text>
+  <text x="110" y="113" fill="#aaa" font-size="12" text-anchor="middle">base, nível 0, 1 e 2</text>
+  <text x="110" y="133" fill="#aaa" font-size="12" text-anchor="middle">target: 1 = mau pagador</text>
+  <text x="110" y="153" fill="#aaa" font-size="12" text-anchor="middle">rótulos anonimizados</text>
+
+  <!-- V1 -->
+  <rect x="250" y="45" width="250" height="120" rx="10" fill="#1e1e1e" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="375" y="70" fill="#e4e4e4" font-weight="700" text-anchor="middle">V1 · PySpark local (Windows)</text>
+  <text x="375" y="93" fill="#aaa" font-size="12" text-anchor="middle">engenharia → amostra → features</text>
+  <text x="375" y="113" fill="#aaa" font-size="12" text-anchor="middle">→ IV/Cramér → logística</text>
+  <text x="375" y="133" fill="#9fd29f" font-size="12" text-anchor="middle">AUC treino 0,624 · KS 0,178</text>
+  <text x="375" y="153" fill="#777" font-size="11" text-anchor="middle">congelada</text>
+
+  <!-- V2 -->
+  <rect x="540" y="45" width="290" height="120" rx="10" fill="#1e1e1e" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="685" y="70" fill="#e4e4e4" font-weight="700" text-anchor="middle">V2 · Databricks + Unity Catalog</text>
+  <text x="685" y="93" fill="#aaa" font-size="12" text-anchor="middle">bronze → spine por caso → 1.217 features</text>
+  <text x="685" y="113" fill="#aaa" font-size="12" text-anchor="middle">point-in-time → 6 modelos no MLflow</text>
+  <text x="685" y="133" fill="#9fd29f" font-size="12" text-anchor="middle">melhor: XGBoost Gini 0,627</text>
+  <text x="685" y="153" fill="#777" font-size="11" text-anchor="middle">Jobs serverless em bundle</text>
+
+  <!-- V3 -->
+  <rect x="870" y="45" width="270" height="120" rx="10" fill="#1e1e1e" stroke="#6c9bd2" stroke-width="2"/>
+  <text x="1005" y="70" fill="#e4e4e4" font-weight="700" text-anchor="middle">V3 · local (Polars) sobre a V2</text>
+  <text x="1005" y="93" fill="#f0c674" font-size="12" text-anchor="middle">skills do kit, uma por fase</text>
+  <text x="1005" y="113" fill="#aaa" font-size="12" text-anchor="middle">triagem → scorecard → dinheiro</text>
+  <text x="1005" y="133" fill="#9fd29f" font-size="12" text-anchor="middle">scorecard Gini 0,623 · KS 0,477</text>
+  <text x="1005" y="153" fill="#9fd29f" font-size="12" text-anchor="middle">swap +253 mi u.m.</text>
+
+  <line x1="210" y1="105" x2="248" y2="105" stroke="#6c9bd2" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="500" y1="105" x2="538" y2="105" stroke="#6c9bd2" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="830" y1="105" x2="868" y2="105" stroke="#6c9bd2" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- problemas -->
+  <path d="M375,165 L375,195 L640,195" fill="none" stroke="#e07a7a" stroke-width="2" marker-end="url(#r)"/>
+  <text x="385" y="187" fill="#e07a7a" font-size="12">grão errado, vazamento temporal, XGBoost inviável no Windows</text>
+  <path d="M685,165 L685,215 L960,215" fill="none" stroke="#e07a7a" stroke-width="2" marker-end="url(#r)"/>
+  <text x="695" y="208" fill="#e07a7a" font-size="12">faltava: qual corte de política e quanto vale</text>
+
+  <!-- detalhe V3 -->
+  <text x="10" y="262" fill="#e4e4e4" font-weight="700">Dentro da V3 (cada fase = uma skill ou agente)</text>
+  <g font-size="12">
+  <rect x="10" y="280" width="170" height="110" rx="10" fill="#1e1e1e" stroke="#f0c674"/>
+  <text x="95" y="302" fill="#e4e4e4" font-weight="700" text-anchor="middle">3.0 contexto</text>
+  <text x="95" y="324" fill="#f0c674" text-anchor="middle">setup-empresa</text>
+  <text x="95" y="344" fill="#aaa" text-anchor="middle">empresa.md, credito.md</text>
+  <text x="95" y="364" fill="#aaa" text-anchor="middle">sentinelas, premissas</text>
+
+  <rect x="210" y="280" width="200" height="110" rx="10" fill="#1e1e1e" stroke="#f0c674"/>
+  <text x="310" y="302" fill="#e4e4e4" font-weight="700" text-anchor="middle">3.1 triagem</text>
+  <text x="310" y="324" fill="#f0c674" text-anchor="middle">@dados + data-profiler</text>
+  <text x="310" y="344" fill="#aaa" text-anchor="middle">IV, KS, PSI, vazamento, VIF</text>
+  <text x="310" y="364" fill="#9fd29f" text-anchor="middle">1.217 → 124 candidatas</text>
+
+  <rect x="440" y="280" width="210" height="110" rx="10" fill="#1e1e1e" stroke="#f0c674"/>
+  <text x="545" y="302" fill="#e4e4e4" font-weight="700" text-anchor="middle">3.2 modelagem</text>
+  <text x="545" y="324" fill="#f0c674" text-anchor="middle">data-science (Yggdrasil)</text>
+  <text x="545" y="344" fill="#aaa" text-anchor="middle">WoE + VIF/backward, ratings</text>
+  <text x="545" y="364" fill="#9fd29f" text-anchor="middle">44 variáveis · Gini 0,623</text>
+
+  <rect x="680" y="280" width="220" height="110" rx="10" fill="#1e1e1e" stroke="#f0c674"/>
+  <text x="790" y="302" fill="#e4e4e4" font-weight="700" text-anchor="middle">3.3 economia</text>
+  <text x="790" y="324" fill="#f0c674" text-anchor="middle">analise-credito</text>
+  <text x="790" y="344" fill="#aaa" text-anchor="middle">PD × LGD × EAD, NPV, corte, swap</text>
+  <text x="790" y="364" fill="#9fd29f" text-anchor="middle">aprovação 90%: +253 mi u.m.</text>
+
+  <rect x="930" y="280" width="210" height="110" rx="10" fill="#1e1e1e" stroke="#e07a7a"/>
+  <text x="1035" y="302" fill="#e4e4e4" font-weight="700" text-anchor="middle">3.4 revisão</text>
+  <text x="1035" y="324" fill="#f0c674" text-anchor="middle">@revisor + check_nb</text>
+  <text x="1035" y="344" fill="#aaa" text-anchor="middle">contexto limpo, 2 rodadas</text>
+  <text x="1035" y="364" fill="#9fd29f" text-anchor="middle">3 notebooks aprovados</text>
+  </g>
+  <line x1="180" y1="335" x2="208" y2="335" stroke="#6c9bd2" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="410" y1="335" x2="438" y2="335" stroke="#6c9bd2" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="650" y1="335" x2="678" y2="335" stroke="#6c9bd2" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="900" y1="335" x2="928" y2="335" stroke="#6c9bd2" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- amostras -->
+  <rect x="10" y="410" width="1130" height="50" rx="10" fill="#161616" stroke="#444"/>
+  <text x="25" y="432" fill="#e4e4e4" font-size="13" font-weight="700">Partições (iguais em V2 e V3, para comparar):</text>
+  <text x="25" y="452" fill="#aaa" font-size="12">DES = 70% de 2019 (treino e binning) · OOS = 30% de 2019 (tuning, chamada de "OOT" na skill) · OOT = 2020 inteiro, 455.897 casos (holdout final, nunca tocado no ajuste)</text>
+</svg>
+
+<h3>Resultado no holdout de 2020</h3>
+<table>
+<tr><th>Modelo</th><th>Gini</th><th>KS</th><th>Leitura</th></tr>
+<tr><td class="best">V3 · scorecard de comitê (44 var.)</td><td class="best">0,623</td><td class="best">0,477</td><td>interpretável e empata com o melhor boosting</td></tr>
+<tr><td>V2 · XGBoost sem restrição</td><td>0,627</td><td>0,477</td><td>diferença −0,004, IC pareado inclui zero: empate</td></tr>
+<tr><td>V2 · XGBoost monotônico (@challenger)</td><td>0,617</td><td>0,469</td><td>V3 ganha +0,006</td></tr>
+<tr><td>V2 · scorecard WoE (@champion)</td><td>0,603</td><td>0,458</td><td>V3 ganha +0,020</td></tr>
+<tr><td>V1 · logística</td><td colspan="2">AUC 0,624 treino · KS 0,178</td><td>não comparável: grão errado e vazamento</td></tr>
+</table>
+<p style="color:#777;font-size:12px">Fonte: README da raiz e v3/README.md do repositório.</p>
+
+<h3>Peças de código que seguram a V3</h3>
+
+<div class="step">
+<pre>def extrai(sql: str) -> pl.DataFrame:
+    # SQL só faz SELECT + filtro
+    # resultado vem da API de SQL Statements
+    # como Arrow, direto para Polars
+    ...
+
+df_spine = extrai(
+  "SELECT case_id, particao, target "
+  "FROM workspace.tcc_silver.spine "
+  "WHERE particao = 'DES'")</pre>
+<div class="exp"><h3><span class="n">1</span>v3/lib/extracao.py · a ponte Databricks → local</h3>
+Busca os dados que a V2 deixou no Unity Catalog e entrega um DataFrame Polars, sem passar por pandas. Se a cota do Free Edition acaba, levanta ComputeIndisponivel em vez de um erro genérico.
+<div class="why">Por quê: a regra da estilo-analise é SQL só para extrair e lógica em Polars. E o Spark do data_profiler não terminou em 95 minutos no Free Edition, então a triagem tinha de rodar local.</div></div>
+</div>
+
+<div class="step">
+<pre>receita  = (total − principal)·(1 − imposto)/n
+           · fator_anuidade(n, hurdle)
+funding  = (PMT(principal, funding, n)·n − principal)/n
+           · fator_anuidade(n, hurdle)
+perda    = PD · LGD · EAD     # EAD = parcela · n
+margem   = receita − perda − funding
+corte    = margem ÷ total do contrato</pre>
+<div class="exp"><h3><span class="n">2</span>v3/lib/economia.py · do risco ao dinheiro</h3>
+pnl_contratos calcula a margem de cada contrato em valor presente; swap compara duas políticas: quem entra, quem sai e o efeito líquido.
+<div class="why">Por quê: o contract_pnl do credit_analytics usa um multiplicador de perda calibrado para outra operação. Aqui a conta é a mesma linha a linha, mas com PD × LGD × EAD, e as colunas têm os mesmos nomes, para reaproveitar o find_cutoff do pacote. Testes em v3/tests/test_economia.py.</div></div>
+</div>
+
+<div class="step">
+<pre>v3/notebooks/
+  20261022_triagem_data_profiler.ipynb
+  20261022_modelagem_yggdrasil.ipynb
+  20261022_economia_credito.ipynb
+  _construtores/rodar_tudo.py</pre>
+<div class="exp"><h3><span class="n">3</span>Notebooks gerados por código</h3>
+Os três notebooks são montados por construtores em Python e executados em sequência pelo rodar_tudo.py, sem output no git.
+<div class="why">Por quê: dá para refazer a V3 inteira com um comando e revisar o notebook como código, e o check_nb confere o padrão antes de cada entrega.</div></div>
+</div>
+
+<div class="step">
+<pre>Premissas(hurdle_am, funding_am,
+          imposto, lgd, minimo_faixa=100)
+# nenhuma vem da base:
+# todas entram no tornado</pre>
+<div class="exp"><h3><span class="n">4</span>Premissas explícitas e tornado</h3>
+Taxas, imposto e LGD não existem na Home Credit, então ficam declaradas numa estrutura só e cada uma é variada no gráfico tornado.
+<div class="why">Por quê: o resultado de +253 milhões depende de premissas inventadas; o tornado mostra que nenhuma delas, sozinha, inverte o sinal da troca de política.</div></div>
+</div>
+
+<p><b>Por onde continuar:</b> relatório final da V3 em <code>v3/documentacao/fase_3_4/v3_relatorio_final.html</code>; os boostings não foram retreinados na V3 (decisão de 22/10/2026), então ela compara contra as PDs da V2.</p>
+</section>
+
+</body>
+</html>
