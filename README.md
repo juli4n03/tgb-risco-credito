@@ -36,5 +36,5 @@ A V1 reportava AUC de treino 0,624 e KS de teste 0,178, com grão errado e vazam
 ## Origem
 
 V1 e V2 foram importadas com `git subtree` a partir de `juli4n03/tcc-risco-credito` e `juli4n03/tcc-risco-credito-v2`,
-que continuam existindo sem alteração. Material de terceiros (relatório terceiro em `v1/docs/`) mantém este repositório
-**privado**.
+que continuam existindo sem alteração. O relatório corporativo de terceiro que a V1 usava como modelo de formato foi
+removido de todo o histórico (22/12/2026); o diagnóstico ENG-31 da V1 registra o motivo.
